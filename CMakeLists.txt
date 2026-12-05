@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.16)
+project(3D_render_3D_DDA C ASM_NASM)
+
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(SDL2 REQUIRED IMPORTED_TARGET sdl2)
+
+add_executable(3D_render_3D_DDA src/main.c asm/fill.asm
+        src/arena.c
+        src/arena.h
+        src/world.c
+        src/world.h
+        src/raycast.c
+        src/raycast.h
+        src/render.c
+        src/render.h)
+target_compile_options(3D_render_3D_DDA PRIVATE -Wall -Wextra)
+target_link_libraries(3D_render_3D_DDA PRIVATE PkgConfig::SDL2 m)
+
+find_package(Doxygen)
+if(DOXYGEN_FOUND)
+    set(DOXYGEN_OPTIMIZE_OUTPUT_FOR_C YES)
+    set(DOXYGEN_EXTRACT_ALL YES)
+    set(DOXYGEN_GENERATE_LATEX NO)
+    doxygen_add_docs(docs src COMMENT "Генерация документации")
+endif()
