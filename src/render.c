@@ -1,5 +1,5 @@
 #include <math.h>
-#include "render.h"
+#include "include/render.h"
 
 #define MAX_DIST 64.0f
 
@@ -31,15 +31,15 @@ uint64_t render_frame(uint32_t *fb, int W, int H, const World *w, const Camera *
     uint64_t total_steps = 0;
 
     for (int y = 0; y < H; y++) {
-        float v = (1.0f - 2.0f * (y + 0.5f) / H) * tan_half;       /* от +tan до -tan */
+        float v = (1.0f - 2.0f * (y + 0.5f) / H) * tan_half;
+        Vec3 row = {fwd.x + up.x * v,               /* общая часть луча для всей строки */
+                    fwd.y + up.y * v,
+                    fwd.z + up.z * v};
         for (int x = 0; x < W; x++) {
             float u = (2.0f * (x + 0.5f) / W - 1.0f) * aspect * tan_half;
-
-            Vec3 d = {fwd.x + right.x * u + up.x * v,
-                      fwd.y + right.y * u + up.y * v,
-                      fwd.z + right.z * u + up.z * v};
-            float len = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
-            d.x /= len; d.y /= len; d.z /= len;
+            Vec3 d = {row.x + right.x * u, row.y + right.y * u, row.z + right.z * u};
+            float inv_len = 1.0f / sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
+            d.x *= inv_len;  d.y *= inv_len;  d.z *= inv_len;
 
             Hit h;
             fb[y * W + x] = raycast(w, c->pos, d, MAX_DIST, &h)

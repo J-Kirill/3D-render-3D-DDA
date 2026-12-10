@@ -2,18 +2,24 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include "arena.h"
-#include "world.h"
-#include "render.h"
+#include <time.h>
+#include "include/arena.h"
+#include "include/player.h"
+#include "include/world.h"
+#include "include/render.h"
 
 #define W 320
 #define H 200
 #define SCALE 8
 
 extern void fill_row_asm(uint32_t *dst, uint32_t color, int count);
+
+static double diff_ms(struct timespec start, struct timespec end) {
+    return (end.tv_sec - start.tv_sec) * 1000.0 +
+           (end.tv_nsec - start.tv_nsec) / 1e6;
+}
 /** @file main.c
  *  @brief Точка входа: окно SDL2, кадровый буфер и главный цикл. */
-
 int main() {
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
         fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());
@@ -44,20 +50,37 @@ int main() {
     for (int x = 30; x < 41; x++) world_set(&world, x, 40, 4, 3);        /* низкая стена */
 
     Camera cam = {{32.0f, 32.0f, 6.0f}, 0.0f, -0.2f, 1.2f};
+    SDL_SetRelativeMouseMode(SDL_TRUE);          /* захват мыши, курсор скрыт */
+    SDL_GetRelativeMouseState(NULL, NULL);       /* сбросить накопленный сдвиг, чтобы камера не дёрнулась */
+    SDL_StopTextInput();
+    Player player;
+    player_init(&player, (Vec3){32.0f, 32.0f, 4.5f});   /* ноги на 0.5 над травой */
     float dt = 0.0f; uint64_t total_steps = 0;
 
     uint64_t freq = SDL_GetPerformanceFrequency(), last = SDL_GetPerformanceCounter();
     double acc = 0; int frames = 0, running = 1;
 
+    double sum_full = 0.0, sum_render = 0.0;
+
     while (running) {
+        struct timespec start, end, before, after;
+
+        clock_gettime(CLOCK_MONOTONIC, &start);
         SDL_Event e;
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_QUIT) running = 0;
             if (e.type == SDL_KEYDOWN && e.key.keysym.sym == SDLK_ESCAPE) running = 0;
+            if (e.type == SDL_KEYDOWN && !e.key.repeat) {
+                if (e.key.keysym.scancode == SDL_SCANCODE_F) { player.fly = !player.fly; player.vel.z = 0.0f; }
+                if (e.key.keysym.sym == SDLK_TAB)
+                    SDL_SetRelativeMouseMode(SDL_GetRelativeMouseMode() ? SDL_FALSE : SDL_TRUE);
+            }
         }
 
-        cam.yaw += 0.5f * dt;                                  /* камера медленно вращается */
+        player_update(&player, &cam, &world, dt);
+        clock_gettime(CLOCK_MONOTONIC, &before);
         total_steps += render_frame(fb, W, H, &world, &cam);
+        clock_gettime(CLOCK_MONOTONIC, &after);
 
         SDL_UpdateTexture(tex, NULL, fb, W * (int)sizeof(uint32_t));
         SDL_RenderClear(ren);
@@ -67,10 +90,14 @@ int main() {
         uint64_t now = SDL_GetPerformanceCounter();
         dt = (float)((double)(now - last) / freq);
         acc += dt; last = now; frames++;
+        clock_gettime(CLOCK_MONOTONIC, &end);
+        sum_full += diff_ms(start, end);
+        sum_render += diff_ms(before, after);
         if (acc >= 1.0) {
-            printf("%d FPS, %.1f шагов DDA на луч\n", frames,
-                   (double)total_steps / ((double)frames * W * H));
+            printf("%d FPS, %.1f шагов DDA на луч; full: %.3f render: %.3f\n", frames,
+                   (double)total_steps / ((double)frames * W * H), sum_full / frames, sum_render / frames);
             frames = 0; acc = 0; total_steps = 0;
+            sum_full = 0.0; sum_render = 0.0;
         }
     }
 

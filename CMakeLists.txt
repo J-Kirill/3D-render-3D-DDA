@@ -9,13 +9,15 @@ pkg_check_modules(SDL2 REQUIRED IMPORTED_TARGET sdl2)
 
 add_executable(3D_render_3D_DDA src/main.c asm/fill.asm
         src/arena.c
-        src/arena.h
+        src/include/arena.h
         src/world.c
-        src/world.h
+        src/include/world.h
         src/raycast.c
-        src/raycast.h
+        src/include/raycast.h
         src/render.c
-        src/render.h)
+        src/include/render.h
+        src/include/player.h
+        src/player.c)
 target_compile_options(3D_render_3D_DDA PRIVATE -Wall -Wextra)
 target_link_libraries(3D_render_3D_DDA PRIVATE PkgConfig::SDL2 m)
 
