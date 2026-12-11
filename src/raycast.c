@@ -3,91 +3,180 @@
 #include "include/raycast.h"
 
 /**
- * @brief Подготовка одной оси: направление шага, t_delta, t_max.
- * @param pos     координата источника по этой оси
+ * @brief Подготовка одной оси: направление шага и обратная величина компоненты направления.
  * @param dir     компонента направления луча по этой оси
- * @param cell    ячейка источника по этой оси
  * @param step    [out] +1, -1 или 0 (луч параллелен оси)
- * @param t_delta [out] прирост t на одну ячейку по этой оси
- * @param t_max   [out] t, при котором луч пересечёт ближайшую границу
+ * @param inv_dir [out] 1 / dir (для параллельной оси INFINITY, не используется)
  */
-static inline void axis_setup(float pos, float dir, int cell,
-                              int *step, float *t_delta, float *t_max) {
-    if (dir > 0.0f) {
-        *step    = 1;
-        *t_delta = 1.0f / dir;
-        *t_max   = ((float)(cell + 1) - pos) * *t_delta;
-    } else if (dir < 0.0f) {
-        *step    = -1;
-        *t_delta = -1.0f / dir;
-        *t_max   = (pos - (float)cell) * *t_delta;
-    } else {
-        *step    = 0;
-        *t_delta = INFINITY;
-        *t_max   = INFINITY;
-    }
+static inline void axis_setup(float dir, int *step, float *inv_dir) {
+    if (dir > 0.0f)      { *step =  1; *inv_dir = 1.0f / dir; }
+    else if (dir < 0.0f) { *step = -1; *inv_dir = 1.0f / dir; }
+    else                 { *step =  0; *inv_dir = INFINITY; }
+}
+
+/**
+ * @brief Момент t, когда луч пересечёт ближайшую границу ячейки по одной оси.
+ * @param step    направление шага по оси: +1, -1 или 0
+ * @param index   номер текущей ячейки по этой оси (блока или кирпича)
+ * @param unit    размер ячейки в блоках (1 для блока, BRICK_SIZE для кирпича)
+ * @param origin  координата источника луча по этой оси
+ * @param inv_dir 1 / (компонента направления по этой оси)
+ * @return t до границы или INFINITY, если луч параллелен оси
+ */
+static inline float boundary_time(int step, int index, int unit, float origin, float inv_dir) {
+    if (step == 0) return INFINITY;
+    int boundary = (step > 0 ? index + 1 : index) * unit;   /* координата плоскости границы */
+    return ((float)boundary - origin) * inv_dir;
+}
+
+/**
+ * @brief Блок входа в кирпич по одной оси.
+ * @param is_entry_axis true, если луч вошёл в кирпич именно через эту ось
+ * @param step          направление шага по оси
+ * @param brick         номер кирпича по оси
+ * @param origin, dir   источник и направление луча по оси
+ * @param t             момент входа в кирпич
+ */
+static inline int entry_cell(bool is_entry_axis, int step, int brick, float origin, float dir, float t) {
+    int low = brick * BRICK_SIZE;                 /* первый блок кирпича по оси */
+    int high = low + BRICK_SIZE - 1;              /* последний блок кирпича по оси */
+    if (is_entry_axis) return (step > 0) ? low : high;
+    int c = (int)floorf(origin + dir * t);        /* блок, где луч в момент t; зажимаем в границы кирпича */
+    return (c < low) ? low : (c > high ? high : c);
 }
 
 bool raycast(const World *w, Vec3 o, Vec3 d, float max_t, Hit *hit) {
-    const int size_x = w->sx, size_y = w->sy, size_z = w->sz;
+    const int bricks_x = w->bx, bricks_y = w->by, bricks_z = w->bz;
+    const int size_x = w->sx, size_y = w->sy;
 
-    /* Источник внутри мира, координаты не отрицательные, поэтому (int) = floor. */
-    int cell_x = (int)o.x, cell_y = (int)o.y, cell_z = (int)o.z;
+    int step_x, step_y, step_z;                   /* направление шага по осям: +1, -1, 0 */
+    float inv_x, inv_y, inv_z;                    /* 1 / компонента направления */
+    axis_setup(d.x, &step_x, &inv_x);
+    axis_setup(d.y, &step_y, &inv_y);
+    axis_setup(d.z, &step_z, &inv_z);
 
-    int step_x, step_y, step_z;
-    float t_delta_x, t_delta_y, t_delta_z;
-    float t_max_x, t_max_y, t_max_z;
-    axis_setup(o.x, d.x, cell_x, &step_x, &t_delta_x, &t_max_x);
-    axis_setup(o.y, d.y, cell_y, &step_y, &t_delta_y, &t_max_y);
-    axis_setup(o.z, d.z, cell_z, &step_z, &t_delta_z, &t_max_z);
+    int cell_x = (int)o.x, cell_y = (int)o.y, cell_z = (int)o.z;       /* текущий блок */
+    int brick_x = cell_x >> BRICK_SHIFT, brick_y = cell_y >> BRICK_SHIFT, brick_z = cell_z >> BRICK_SHIFT;
 
-    /* Индекс блока в плоском массиве и его изменение при шаге по каждой оси. */
+    /* t до ближайшей границы блока (tc) и кирпича (tb) по каждой оси */
+    float tc_x = boundary_time(step_x, cell_x, 1, o.x, inv_x);
+    float tc_y = boundary_time(step_y, cell_y, 1, o.y, inv_y);
+    float tc_z = boundary_time(step_z, cell_z, 1, o.z, inv_z);
+    float tb_x = boundary_time(step_x, brick_x, BRICK_SIZE, o.x, inv_x);
+    float tb_y = boundary_time(step_y, brick_y, BRICK_SIZE, o.y, inv_y);
+    float tb_z = boundary_time(step_z, brick_z, BRICK_SIZE, o.z, inv_z);
+
+    /* Выше z = top блоков нет: луч, идущий вверх, дальше этой плоскости ничего не встретит. */
+    if (step_z > 0) {
+        float t_top = ((float)w->top - o.z) * inv_z;   /* t, когда луч достигнет плоскости z = top */
+        if (t_top < max_t) max_t = t_top;              /* дальше этого t искать бессмысленно */
+    }
+
+    /* индекс блока в массиве blocks и его изменение при шаге по осям */
     ptrdiff_t idx = ((ptrdiff_t)cell_z * size_y + cell_y) * size_x + cell_x;
     const ptrdiff_t idx_step_x = step_x;
     const ptrdiff_t idx_step_y = (ptrdiff_t)step_y * size_x;
     const ptrdiff_t idx_step_z = (ptrdiff_t)step_z * size_x * size_y;
 
+    ptrdiff_t brick_idx = ((ptrdiff_t)brick_z * w->by + brick_y) * w->bx + brick_x;
+    bool in_brick = (w->bricks[brick_idx] != 0);  /* true: идём по блокам; false: прыгаем по кирпичам */
+
+    int axis = 0, sign = 0;                       /* ось и знак последнего шага */
+    float t = 0.0f;                               /* расстояние до последней пересечённой границы */
     int steps = 0;
+
     for (;;) {
-        int axis;                                   /* ось ближайшей границы */
-        if (t_max_x < t_max_y) axis = (t_max_x < t_max_z) ? 0 : 2;
-        else                   axis = (t_max_y < t_max_z) ? 1 : 2;
+        if (in_brick) {
+            /* мелкий шаг по блокам внутри непустого кирпича */
+            if (tc_x < tc_y) axis = (tc_x < tc_z) ? 0 : 2;
+            else             axis = (tc_y < tc_z) ? 1 : 2;
+            switch (axis) {
+            case 0:
+                t = tc_x;  if (t > max_t) goto miss;
+                cell_x += step_x;  idx += idx_step_x;  sign = step_x;  steps++;
+                if ((cell_x >> BRICK_SHIFT) != brick_x) {              /* вышли из кирпича */
+                    brick_x += step_x;
+                    if ((unsigned)brick_x >= (unsigned)bricks_x) goto miss;
+                    tb_x = boundary_time(step_x, brick_x, BRICK_SIZE, o.x, inv_x);
+                    brick_idx = ((ptrdiff_t)brick_z * w->by + brick_y) * w->bx + brick_x;
+                    if (w->bricks[brick_idx] == 0) { in_brick = false; continue; }
+                }
+                tc_x = boundary_time(step_x, cell_x, 1, o.x, inv_x);
+                break;
+            case 1:
+                t = tc_y;  if (t > max_t) goto miss;
+                cell_y += step_y;  idx += idx_step_y;  sign = step_y;  steps++;
+                if ((cell_y >> BRICK_SHIFT) != brick_y) {
+                    brick_y += step_y;
+                    if ((unsigned)brick_y >= (unsigned)bricks_y) goto miss;
+                    tb_y = boundary_time(step_y, brick_y, BRICK_SIZE, o.y, inv_y);
+                    brick_idx = ((ptrdiff_t)brick_z * w->by + brick_y) * w->bx + brick_x;
+                    if (w->bricks[brick_idx] == 0) { in_brick = false; continue; }
+                }
+                tc_y = boundary_time(step_y, cell_y, 1, o.y, inv_y);
+                break;
+            default:
+                t = tc_z;  if (t > max_t) goto miss;
+                cell_z += step_z;  idx += idx_step_z;  sign = step_z;  steps++;
+                if ((cell_z >> BRICK_SHIFT) != brick_z) {
+                    brick_z += step_z;
+                    if ((unsigned)brick_z >= (unsigned)bricks_z) goto miss;
+                    tb_z = boundary_time(step_z, brick_z, BRICK_SIZE, o.z, inv_z);
+                    brick_idx = ((ptrdiff_t)brick_z * w->by + brick_y) * w->bx + brick_x;
+                    if (w->bricks[brick_idx] == 0) { in_brick = false; continue; }
+                }
+                tc_z = boundary_time(step_z, cell_z, 1, o.z, inv_z);
+                break;
+            }
+            if (w->blocks[idx] != 0) goto found;
+        } else {
+            /* крупный шаг по кирпичам, пока они пусты */
+            if (tb_x < tb_y) axis = (tb_x < tb_z) ? 0 : 2;
+            else             axis = (tb_y < tb_z) ? 1 : 2;
+            switch (axis) {
+            case 0:
+                t = tb_x;  if (t > max_t) goto miss;
+                brick_x += step_x;  sign = step_x;  steps++;
+                if ((unsigned)brick_x >= (unsigned)bricks_x) goto miss;
+                tb_x = boundary_time(step_x, brick_x, BRICK_SIZE, o.x, inv_x);
+                break;
+            case 1:
+                t = tb_y;  if (t > max_t) goto miss;
+                brick_y += step_y;  sign = step_y;  steps++;
+                if ((unsigned)brick_y >= (unsigned)bricks_y) goto miss;
+                tb_y = boundary_time(step_y, brick_y, BRICK_SIZE, o.y, inv_y);
+                break;
+            default:
+                t = tb_z;  if (t > max_t) goto miss;
+                brick_z += step_z;  sign = step_z;  steps++;
+                if ((unsigned)brick_z >= (unsigned)bricks_z) goto miss;
+                tb_z = boundary_time(step_z, brick_z, BRICK_SIZE, o.z, inv_z);
+                break;
+            }
+            brick_idx = ((ptrdiff_t)brick_z * w->by + brick_y) * w->bx + brick_x;
+            if (w->bricks[brick_idx] == 0) continue;                    /* кирпич пуст: дальше */
 
-        float t;                                    /* расстояние до этой границы */
-        int sign;                                   /* знак шага по этой оси */
-        switch (axis) {
-        case 0:
-            t = t_max_x;
-            if (t > max_t) goto miss;
-            cell_x += step_x;
-            if ((unsigned)cell_x >= (unsigned)size_x) goto miss;
-            idx += idx_step_x;  t_max_x += t_delta_x;  sign = step_x;
-            break;
-        case 1:
-            t = t_max_y;
-            if (t > max_t) goto miss;
-            cell_y += step_y;
-            if ((unsigned)cell_y >= (unsigned)size_y) goto miss;
-            idx += idx_step_y;  t_max_y += t_delta_y;  sign = step_y;
-            break;
-        default:
-            t = t_max_z;
-            if (t > max_t) goto miss;
-            cell_z += step_z;
-            if ((unsigned)cell_z >= (unsigned)size_z) goto miss;
-            idx += idx_step_z;  t_max_z += t_delta_z;  sign = step_z;
-            break;
-        }
-        steps++;
-
-        uint8_t block = w->blocks[idx];             /* границы уже проверены выше */
-        if (block != 0) {
-            hit->block = block;  hit->axis = axis;  hit->sign = sign;  hit->t = t;
-            hit->x = cell_x;  hit->y = cell_y;  hit->z = cell_z;
-            hit->steps = steps;
-            return true;
+            /* Вошли в непустой кирпич: найти блок входа и t до границ его блоков. */
+            cell_x = entry_cell(axis == 0, step_x, brick_x, o.x, d.x, t);
+            cell_y = entry_cell(axis == 1, step_y, brick_y, o.y, d.y, t);
+            cell_z = entry_cell(axis == 2, step_z, brick_z, o.z, d.z, t);
+            idx = ((ptrdiff_t)cell_z * size_y + cell_y) * size_x + cell_x;
+            tc_x = boundary_time(step_x, cell_x, 1, o.x, inv_x);
+            tc_y = boundary_time(step_y, cell_y, 1, o.y, inv_y);
+            tc_z = boundary_time(step_z, cell_z, 1, o.z, inv_z);
+            in_brick = true;
+            if (w->blocks[idx] != 0) goto found;
         }
     }
+
+found:
+    hit->block = w->blocks[idx];
+    hit->axis  = axis;
+    hit->sign  = sign;
+    hit->t     = t;
+    hit->x = cell_x;  hit->y = cell_y;  hit->z = cell_z;
+    hit->steps = steps;
+    return true;
 miss:
     hit->steps = steps;
     return false;

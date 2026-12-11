@@ -8,9 +8,9 @@
 #include "include/world.h"
 #include "include/render.h"
 
-#define W 320
-#define H 200
-#define SCALE 8
+#define W 640
+#define H 400
+#define SCALE 4
 
 extern void fill_row_asm(uint32_t *dst, uint32_t color, int count);
 
@@ -25,15 +25,16 @@ int main() {
         fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());
         return 1;
     }
-    SDL_Window *win = SDL_CreateWindow("voxel", SDL_WINDOWPOS_CENTERED,
-                                       SDL_WINDOWPOS_CENTERED, W * SCALE, H * SCALE,
-                                       SDL_WINDOW_SHOWN);
+    SDL_Window *win = SDL_CreateWindow("voxel", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
+                                   W * 4, H * 4, SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN_DESKTOP);
     SDL_Renderer *ren = win ? SDL_CreateRenderer(win, -1,
                           SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC) : NULL;
     SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "0");
     SDL_Texture *tex = ren ? SDL_CreateTexture(ren, SDL_PIXELFORMAT_ARGB8888,
                           SDL_TEXTUREACCESS_STREAMING, W, H) : NULL;
     if (!tex) { fprintf(stderr, "SDL: %s\n", SDL_GetError()); return 1; }
+
+    SDL_RenderSetLogicalSize(ren, W, H);   /* кадр W x H растягивается с сохранением пропорций (чёрные полосы) */
 
     Arena arena;
     if (!arena_init(&arena, 16u << 20)) return 1;            // 16 МБ под всё
@@ -74,6 +75,10 @@ int main() {
                 if (e.key.keysym.scancode == SDL_SCANCODE_F) { player.fly = !player.fly; player.vel.z = 0.0f; }
                 if (e.key.keysym.sym == SDLK_TAB)
                     SDL_SetRelativeMouseMode(SDL_GetRelativeMouseMode() ? SDL_FALSE : SDL_TRUE);
+                if (e.key.keysym.scancode == SDL_SCANCODE_F11) {
+                    Uint32 flags = SDL_GetWindowFlags(win);
+                    SDL_SetWindowFullscreen(win, (flags & SDL_WINDOW_FULLSCREEN_DESKTOP) ? 0 : SDL_WINDOW_FULLSCREEN_DESKTOP);
+                }
             }
         }
 

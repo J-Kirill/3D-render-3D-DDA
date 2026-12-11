@@ -9,7 +9,7 @@ static uint32_t shade_block(uint8_t id, int axis, int sign) {
         case 1:  r = 90;  g = 170; b = 60;  break;   /* трава */
         case 2:  r = 130; g = 90;  b = 50;  break;   /* земля */
         case 3:  r = 130; g = 130; b = 130; break;   /* камень */
-        default: r = 255; g = 0;   b = 255; break;   /* неизвестный блок: ярко-розовый */
+        default: r = 255; g = 0;   b = 255; break;   /* PICKME блок */
     }
     /* Яркость по грани: верх светлее всего, низ темнее всего.
        Шаг вниз по Z (sign < 0) означает, что мы видим верхнюю грань. */
