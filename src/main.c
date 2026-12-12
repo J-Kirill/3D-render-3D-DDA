@@ -7,6 +7,7 @@
 #include "include/player.h"
 #include "include/world.h"
 #include "include/render.h"
+#include "include/texture.h"
 
 #define W 640
 #define H 400
@@ -56,6 +57,14 @@ int main() {
     SDL_StopTextInput();
     Player player;
     player_init(&player, (Vec3){32.0f, 32.0f, 4.5f});   /* ноги на 0.5 над травой */
+
+    TextureSet textures;
+    char *base_path = SDL_GetBasePath();                  /* папка с исполняемым файлом, со слэшем на конце */
+    char assets_dir[512];
+    snprintf(assets_dir, sizeof assets_dir, "%sassets", base_path ? base_path : "./");
+    SDL_free(base_path);
+    if (!textures_init(&textures, &arena, assets_dir)) return 1;
+
     float dt = 0.0f; uint64_t total_steps = 0;
 
     uint64_t freq = SDL_GetPerformanceFrequency(), last = SDL_GetPerformanceCounter();
@@ -84,7 +93,7 @@ int main() {
 
         player_update(&player, &cam, &world, dt);
         clock_gettime(CLOCK_MONOTONIC, &before);
-        total_steps += render_frame(fb, W, H, &world, &cam);
+        total_steps += render_frame(fb, W, H, &world, &cam, &textures);
         clock_gettime(CLOCK_MONOTONIC, &after);
 
         SDL_UpdateTexture(tex, NULL, fb, W * (int)sizeof(uint32_t));

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "world.h"
 #include "raycast.h"
+#include "texture.h"
 
 /**
  * @brief Упаковывает компоненты в 32-битный цвет формата ARGB8888 (альфа 0xFF, непрозрачный).
@@ -25,9 +26,15 @@ typedef struct {
 } Camera;
 
 /**
- * @brief Рисует кадр: пускает по лучу на каждый пиксель.
+ * @brief Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман.
+ * @param fb       кадровый буфер W*H пикселей ARGB8888
+ * @param W, H     размеры буфера
+ * @param w        мир
+ * @param c        камера
+ * @param textures набор текстур (блоки без текстуры рисуются сплошным цветом)
  * @return суммарное число шагов DDA по всем лучам (для статистики)
  */
-uint64_t render_frame(uint32_t *fb, int W, int H, const World *w, const Camera *c);
+uint64_t render_frame(uint32_t *fb, int W, int H, const World *w, const Camera *c,
+                      const TextureSet *textures);
 
 #endif //INC_3D_RENDER_3D_DDA_RENDER_H
