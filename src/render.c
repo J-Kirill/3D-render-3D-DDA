@@ -1,5 +1,6 @@
 #include <math.h>
 #include "include/render.h"
+#include "include/blocks.h"
 
 #define MAX_DIST   64.0f      /* дальность луча, блоков */
 #define FOG_START  40.0f      /* с этого расстояния начинается туман; к MAX_DIST блок полностью тонет в нём */
@@ -34,18 +35,34 @@ static inline uint32_t shade(uint32_t color, int light256, int fog256) {
     return rgb((uint8_t)r, (uint8_t)g, (uint8_t)b);
 }
 
-/** @brief Сплошной цвет блока без текстуры (запасной вариант). */
+/** @brief Сплошной цвет блока без текстуры (запасной вариант, если файла текстуры нет). */
 static uint32_t flat_color(uint8_t id) {
     switch (id) {
-        case 1:  return rgb(90, 170, 60);      /* трава */
-        case 2:  return rgb(130, 90, 50);      /* земля */
-        case 3:  return rgb(130, 130, 130);    /* камень */
-        default: return rgb(255, 0, 255);      /* неизвестный блок: ярко-розовый */
+        case BLOCK_GRASS:   return rgb(90, 170, 60);
+        case BLOCK_DIRT:    return rgb(130, 90, 50);
+        case BLOCK_STONE:   return rgb(130, 130, 130);
+        case BLOCK_LOG:     return rgb(100, 75, 45);
+        case BLOCK_PLANKS:  return rgb(160, 128, 79);
+        case BLOCK_LEAVES:  return rgb(48, 99, 26);
+        case BLOCK_SAND:    return rgb(218, 207, 162);
+        case BLOCK_COBBLE:  return rgb(115, 115, 115);
+        case BLOCK_BRICKS:  return rgb(157, 102, 86);
+        case BLOCK_BEDROCK: return rgb(84, 84, 84);
+        default:            return rgb(255, 0, 255);      /* неизвестный блок: ярко-розовый */
     }
 }
 
+/** @brief Осветляет цвет: смешивает с белым, доля 77/256 (около 30%). */
+static inline uint32_t highlight(uint32_t color) {
+    int r = (int)((color >> 16) & 0xFF), g = (int)((color >> 8) & 0xFF), b = (int)(color & 0xFF);
+    r += ((255 - r) * 77) >> 8;
+    g += ((255 - g) * 77) >> 8;
+    b += ((255 - b) * 77) >> 8;
+    return rgb((uint8_t)r, (uint8_t)g, (uint8_t)b);
+}
+
 uint64_t render_frame(uint32_t *fb, int W, int H, const World *w, const Camera *c,
-                      const TextureSet *textures) {
+                      const TextureSet *textures, const BlockTarget *target) {
     /* Базис камеры из yaw и pitch: вперёд, вправо, вверх. */
     float cp = cosf(c->pitch), sp = sinf(c->pitch);
     float cyaw = cosf(c->yaw), syaw = sinf(c->yaw);
@@ -57,6 +74,10 @@ uint64_t render_frame(uint32_t *fb, int W, int H, const World *w, const Camera *
     float aspect = (float)W / (float)H;
     const float fog_scale = 256.0f / (MAX_DIST - FOG_START);   /* перевод расстояния в долю тумана */
     uint64_t total_steps = 0;
+    const bool has_target = target && target->valid;           /* есть ли что подсвечивать */
+    const int target_x = has_target ? target->hit.x : 0;       /* ячейка подсвечиваемого блока */
+    const int target_y = has_target ? target->hit.y : 0;
+    const int target_z = has_target ? target->hit.z : 0;
 
     for (int y = 0; y < H; y++) {
         float v = (1.0f - 2.0f * (y + 0.5f) / H) * tan_half;
@@ -102,7 +123,9 @@ uint64_t render_frame(uint32_t *fb, int W, int H, const World *w, const Camera *
 
             int fog = (h.t > FOG_START) ? (int)((h.t - FOG_START) * fog_scale) : 0;
             if (fog > 256) fog = 256;
-            fb[y * W + x] = shade(color, face_light(h.axis, h.sign), fog);
+            uint32_t pixel = shade(color, face_light(h.axis, h.sign), fog);
+            if (has_target && h.x == target_x && h.y == target_y && h.z == target_z) pixel = highlight(pixel);
+            fb[y * W + x] = pixel;
         }
     }
     return total_steps;

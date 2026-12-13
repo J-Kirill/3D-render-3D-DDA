@@ -5,16 +5,16 @@
 #define PLAYER_RADIUS  0.3f    /* половина ширины тела по X и Y, блоков */
 #define PLAYER_HEIGHT  1.8f    /* высота тела */
 #define EYE_HEIGHT     1.62f   /* высота глаз над ногами */
-#define WALK_SPEED     4.5f    /* блоков в секунду */
-#define SPRINT_SPEED   7.5f    /* с зажатым Ctrl */
-#define FLY_SPEED      12.0f
+#define WALK_SPEED     5.5f    /* блоков в секунду */
+#define SPRINT_SPEED   9.5f    /* с зажатым Ctrl */
+#define FLY_SPEED      20.0f
 #define GRAVITY        25.0f   /* ускорение вниз, блоков/с^2 */
-#define JUMP_SPEED     8.5f    /* начальная скорость прыжка (~1.4 блока по высоте) */
+#define JUMP_SPEED     7.5f    /* начальная скорость прыжка */
 #define MAX_FALL_SPEED 40.0f
 #define MAX_DT         0.05f   /* больше этого кадр не считаем (защита от "телепорта" через стены) */
 #define SKIN           0.001f  /* маленький зазор, чтобы касание грани не считалось пересечением */
 #define MOUSE_SENS     0.0025f /* радиан на один пиксель сдвига мыши */
-#define PITCH_LIMIT    1.5f    /* предел наклона камеры вверх/вниз, радианы */
+#define PITCH_LIMIT    1.5707f /* предел наклона камеры вверх/вниз, радианы (Pi/2)*/
 
 /**
  * @brief true, если ячейка твёрдая. Боковые границы, пол и потолок мира считаются твёрдыми.
@@ -41,6 +41,12 @@ static bool body_collides(const World *world, Vec3 feet) {
             for (int cell_x = min_x; cell_x <= max_x; cell_x++)
                 if (is_solid(world, cell_x, cell_y, cell_z)) return true;
     return false;
+}
+
+bool player_overlaps_cell(const Player *player, int cx, int cy, int cz) {
+    return player->pos.x + PLAYER_RADIUS > (float)cx && player->pos.x - PLAYER_RADIUS < (float)(cx + 1) &&
+           player->pos.y + PLAYER_RADIUS > (float)cy && player->pos.y - PLAYER_RADIUS < (float)(cy + 1) &&
+           player->pos.z + PLAYER_HEIGHT > (float)cz && player->pos.z < (float)(cz + 1);
 }
 
 void player_init(Player *player, Vec3 feet) {

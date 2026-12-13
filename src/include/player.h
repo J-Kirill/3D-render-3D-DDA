@@ -13,6 +13,8 @@ typedef struct {
     bool fly;        /**< true: режим полёта, гравитации нет */
 } Player;
 
+bool player_overlaps_cell(const Player *player, int cx, int cy, int cz);
+
 /** @brief Ставит игрока в точку feet, на земле не стоит, режим ходьбы. */
 void player_init(Player *player, Vec3 feet);
 

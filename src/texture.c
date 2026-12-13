@@ -2,13 +2,25 @@
 #include <stdlib.h>
 #include <string.h>
 #include "include/texture.h"
+#include "include/blocks.h"
 
 /** Индексы текстур в наборе (порядок совпадает с массивом texture_files). */
-enum { TEX_GRASS_TOP, TEX_GRASS_SIDE, TEX_DIRT, TEX_STONE, TEX_COUNT };
+enum {
+    TEX_GRASS_TOP, TEX_GRASS_SIDE, TEX_DIRT, TEX_STONE, TEX_LOG_SIDE, TEX_LOG_TOP, TEX_PLANKS,
+    TEX_LEAVES, TEX_SAND, TEX_COBBLE, TEX_BRICKS, TEX_BEDROCK, TEX_COUNT
+};
 
 static const char *const texture_files[TEX_COUNT] = {
-    "grass_top.bmp", "grass_side.bmp", "dirt.bmp", "stone.bmp"
+    "grass_top.bmp", "grass_side.bmp", "dirt.bmp", "stone.bmp", "log_side.bmp", "log_top.bmp",
+    "planks.bmp", "leaves.bmp", "sand.bmp", "cobblestone.bmp", "bricks.bmp", "bedrock.bmp"
 };
+
+/** @brief Задаёт текстуры граней блока: сверху, сбоку, снизу (номера из enum TEX_*). */
+static void set_block_faces(TextureSet *set, int block, int top, int side, int bottom) {
+    set->face_texture[block][FACE_TOP]    = (int16_t)top;
+    set->face_texture[block][FACE_SIDE]   = (int16_t)side;
+    set->face_texture[block][FACE_BOTTOM] = (int16_t)bottom;
+}
 
 /* В BMP числа хранятся little-endian; читаем побайтно, чтобы не зависеть от выравнивания. */
 static uint16_t read_u16(const uint8_t *p) { return (uint16_t)(p[0] | (p[1] << 8)); }
@@ -93,13 +105,16 @@ bool textures_init(TextureSet *set, Arena *arena, const char *dir) {
         set->count++;
     }
 
-    /* Таблица блоков: id 1 = трава, 2 = земля, 3 = камень */
-    set->face_texture[1][FACE_TOP]    = TEX_GRASS_TOP;
-    set->face_texture[1][FACE_SIDE]   = TEX_GRASS_SIDE;
-    set->face_texture[1][FACE_BOTTOM] = TEX_DIRT;
-    for (int face = 0; face < 3; face++) {
-        set->face_texture[2][face] = TEX_DIRT;
-        set->face_texture[3][face] = TEX_STONE;
-    }
+    /* Таблица блоков: id из blocks.h -> текстуры граней (сверху, сбоку, снизу). */
+    set_block_faces(set, BLOCK_GRASS,   TEX_GRASS_TOP, TEX_GRASS_SIDE, TEX_DIRT);
+    set_block_faces(set, BLOCK_DIRT,    TEX_DIRT,      TEX_DIRT,       TEX_DIRT);
+    set_block_faces(set, BLOCK_STONE,   TEX_STONE,     TEX_STONE,      TEX_STONE);
+    set_block_faces(set, BLOCK_LOG,     TEX_LOG_TOP,   TEX_LOG_SIDE,   TEX_LOG_TOP);
+    set_block_faces(set, BLOCK_PLANKS,  TEX_PLANKS,    TEX_PLANKS,     TEX_PLANKS);
+    set_block_faces(set, BLOCK_LEAVES,  TEX_LEAVES,    TEX_LEAVES,     TEX_LEAVES);
+    set_block_faces(set, BLOCK_SAND,    TEX_SAND,      TEX_SAND,       TEX_SAND);
+    set_block_faces(set, BLOCK_COBBLE,  TEX_COBBLE,    TEX_COBBLE,     TEX_COBBLE);
+    set_block_faces(set, BLOCK_BRICKS,  TEX_BRICKS,    TEX_BRICKS,     TEX_BRICKS);
+    set_block_faces(set, BLOCK_BEDROCK, TEX_BEDROCK,   TEX_BEDROCK,    TEX_BEDROCK);
     return true;
 }

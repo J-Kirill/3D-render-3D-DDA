@@ -19,7 +19,14 @@ add_executable(3D_render_3D_DDA src/main.c asm/fill.asm
         src/include/player.h
         src/player.c
         src/include/texture.h
-        src/texture.c)
+        src/texture.c
+        src/include/worldgen.h
+        src/worldgen.c
+        src/include/interact.h
+        src/interact.c
+        src/include/hud.h
+        src/hud.c
+        src/include/blocks.h)
 target_compile_options(3D_render_3D_DDA PRIVATE -Wall -Wextra)
 target_link_libraries(3D_render_3D_DDA PRIVATE PkgConfig::SDL2 m)
 

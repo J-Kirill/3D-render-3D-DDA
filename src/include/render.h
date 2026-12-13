@@ -1,6 +1,8 @@
 #ifndef INC_3D_RENDER_3D_DDA_RENDER_H
 #define INC_3D_RENDER_3D_DDA_RENDER_H
 
+#include <math.h>
+#include <stdbool.h>
 #include <stdint.h>
 #include "world.h"
 #include "raycast.h"
@@ -25,6 +27,18 @@ typedef struct {
     float fov;    /**< вертикальный угол обзора, радианы */
 } Camera;
 
+/** Блок под прицелом: подсвечивается при рендере. */
+typedef struct {
+    bool valid;   /**< true, если луч из центра экрана попал в блок */
+    Hit hit;      /**< результат raycast: ячейка блока (x, y, z), грань (axis, sign), расстояние t */
+} BlockTarget;
+
+/** @brief Единичный вектор взгляда камеры (центр экрана). */
+static inline Vec3 camera_forward(const Camera *c) {
+    float cp = cosf(c->pitch);
+    return (Vec3){cp * cosf(c->yaw), cp * sinf(c->yaw), sinf(c->pitch)};
+}
+
 /**
  * @brief Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман.
  * @param fb       кадровый буфер W*H пикселей ARGB8888
@@ -32,9 +46,10 @@ typedef struct {
  * @param w        мир
  * @param c        камера
  * @param textures набор текстур (блоки без текстуры рисуются сплошным цветом)
+ * @param target   блок под прицелом для подсветки или NULL
  * @return суммарное число шагов DDA по всем лучам (для статистики)
  */
 uint64_t render_frame(uint32_t *fb, int W, int H, const World *w, const Camera *c,
-                      const TextureSet *textures);
+                      const TextureSet *textures, const BlockTarget *target);
 
 #endif //INC_3D_RENDER_3D_DDA_RENDER_H
