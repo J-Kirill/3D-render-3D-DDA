@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
+
 #include "include/arena.h"
 #include "include/player.h"
 #include "include/world.h"
@@ -20,6 +22,11 @@
 #define WORLD_SIZE_Z  128
 #define WORLD_SEED    12345u  /* зерно генератора рельефа */
 #define HOTBAR_SIZE   9
+
+static double diff_ms(struct timespec start, struct timespec end) {
+    return (end.tv_sec - start.tv_sec) * 1000.0 +
+           (end.tv_nsec - start.tv_nsec) / 1e6;
+}
 
 int main(void) {
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
@@ -68,6 +75,7 @@ int main(void) {
     SDL_SetRelativeMouseMode(SDL_TRUE);                      /* захват мыши, курсор скрыт */
     SDL_GetRelativeMouseState(NULL, NULL);                   /* сбросить накопленный сдвиг */
 
+    double sum_full = 0.0, sum_render = 0.0;
     float dt = 0.0f;
     uint64_t freq = SDL_GetPerformanceFrequency(), last = SDL_GetPerformanceCounter();
     double acc = 0.0;
@@ -75,7 +83,9 @@ int main(void) {
     int frames = 0, running = 1;
 
     while (running) {
+        struct timespec start, end, before, after;
         bool want_break = false, want_place = false;         /* клики за этот кадр */
+        clock_gettime(CLOCK_MONOTONIC, &start);
 
         SDL_Event e;
         while (SDL_PollEvent(&e)) {
@@ -109,8 +119,10 @@ int main(void) {
         if (want_place && interact_place(&world, &target, hotbar[selected_slot], &player))
             target = interact_pick(&world, &cam);
 
+        clock_gettime(CLOCK_MONOTONIC, &before);
         total_steps += render_frame(fb, W, H, &world, &cam, &textures, &target);
         hud_draw(fb, W, H, &textures, hotbar, HOTBAR_SIZE, selected_slot);
+        clock_gettime(CLOCK_MONOTONIC, &after);
 
         SDL_UpdateTexture(tex, NULL, fb, W * (int)sizeof(uint32_t));
         SDL_RenderClear(ren);
@@ -120,10 +132,14 @@ int main(void) {
         uint64_t now = SDL_GetPerformanceCounter();
         dt = (float)((double)(now - last) / (double)freq);
         acc += dt; last = now; frames++;
+        clock_gettime(CLOCK_MONOTONIC, &end);
+        sum_full += diff_ms(start, end);
+        sum_render += diff_ms(before, after);
         if (acc >= 1.0) {
-            printf("%d FPS, %.1f шагов DDA на луч\n", frames,
-                   (double)total_steps / ((double)frames * W * H));
-            frames = 0; acc = 0.0; total_steps = 0;
+            printf("%d FPS, %.1f шагов DDA на луч; full: %.3f render: %.3f\n", frames,
+                   (double)total_steps / ((double)frames * W * H), sum_full / frames, sum_render / frames);
+            frames = 0; acc = 0; total_steps = 0;
+            sum_full = 0.0; sum_render = 0.0;
         }
     }
 

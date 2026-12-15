@@ -12,7 +12,7 @@
 #define PERSISTENCE    0.4f    /* во сколько раз каждый следующий слой слабее предыдущего: меньше = глаже */
 #endif
 #ifndef HEIGHT_MIN_FRAC
-#define HEIGHT_MIN_FRAC 0.20f  /* самая низкая поверхность, доля высоты мира */
+#define HEIGHT_MIN_FRAC 0.30f  /* самая низкая поверхность, доля высоты мира */
 #endif
 #ifndef HEIGHT_MAX_FRAC
 #define HEIGHT_MAX_FRAC 0.78f  /* самая высокая поверхность, доля высоты мира */
