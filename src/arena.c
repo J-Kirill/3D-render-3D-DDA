@@ -24,8 +24,12 @@ bool arena_init(Arena *a, size_t size) {
  * @return указатель на блок или NULL, если место в арене закончилось
  */
 void *arena_alloc(Arena *a, size_t n, size_t align) {
-    size_t p = (a->used + align - 1) & ~(align - 1);
-    if (p + n > a->size) return NULL;
+    if (!a->base || !align || (align & (align - 1)) || a->used > a->size) return NULL;
+    uintptr_t address = (uintptr_t)(a->base + a->used);
+    size_t padding = (size_t)(-address & (align - 1));
+    if (padding > a->size - a->used) return NULL;
+    size_t p = a->used + padding;
+    if (n > a->size - p) return NULL;
     a->used = p + n;
     return a->base + p;
 }

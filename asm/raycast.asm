@@ -19,6 +19,8 @@ section .text
 %define CELL 64
 %define BRICK 80
 %define SUPER 96
+%define SAFE_INV 256
+%define ZERO_INF 272
 %define LIMIT 160
 %define T 164
 %define AXIS 168
@@ -64,18 +66,15 @@ section .text
 %macro all_boundary 5
     movdqa xmm5, [rsp+POS]
     paddd xmm5, [rsp+%1]
+%if %5
     pslld xmm5, %5
+%endif
     cvtdq2ps xmm5, xmm5
     subps xmm5, xmm11
-    ; Для нулевых осей используем конечный множитель, затем подставляем inf.
+    mulps xmm5, [rsp+SAFE_INV]
     movaps xmm6, xmm15
-    andnps xmm6, xmm13
-    mulps xmm5, xmm6
-    movaps xmm6, xmm15
-    andps xmm6, [infs]
-    movaps xmm7, xmm15
-    andnps xmm7, xmm5
-    orps xmm6, xmm7
+    andnps xmm6, xmm5
+    orps xmm6, [rsp+ZERO_INF]
     movaps %2, xmm6
     movaps %3, xmm6
     shufps %3, %3, 0x55
@@ -84,14 +83,14 @@ section .text
 %endmacro
 %macro choose 6
     comiss %1, %2
-    jae %%not_x
-    comiss %1, %3
-    jb %4
-    jmp %6
-%%not_x:
+    jb %%try_x
     comiss %2, %3
     jb %5
     jmp %6
+%%try_x:
+    comiss %1, %3
+    jae %6
+    ; Ось X следует непосредственно за макросом.
 %endmacro
 %macro begin_step 2
     comiss %1, xmm14
@@ -108,30 +107,75 @@ section .text
     cmp edx, r8d
     jae .miss
 %endmacro
-%macro strides 3
+%macro local_strides 1
     movsxd rax, dword [rsp+STEP]
+    shl rax, 4
     mov [rsp+%1], rax
-    movzx r8d, word [rdi+%2]
     movsxd rax, dword [rsp+STEP+4]
-    imul rax, r8
+    shl rax, 2
     mov [rsp+%1+8], rax
-    movzx r9d, word [rdi+%3]
-    imul r8, r9
     movsxd rax, dword [rsp+STEP+8]
-    imul rax, r8
     mov [rsp+%1+16], rax
 %endmacro
-; Плоский индекс в rdx. %2/%3 — смещения размеров X/Y в World.
-%macro index_of 3
-    movsxd rdx, dword [rsp+%1+8]
-    movzx ecx, word [rdi+%3]
+%macro section_strides 0
+    movzx r8d, word [rdi+16]
+    movzx r9d, word [rdi+14]
+    imul r9, r8
+    movsxd rax, dword [rsp+STEP]
+    imul rax, r9
+    mov [rsp+SSTRIDE], rax
+    movsxd rax, dword [rsp+STEP+4]
+    imul rax, r8
+    mov [rsp+SSTRIDE+8], rax
+    movsxd rax, dword [rsp+STEP+8]
+    mov [rsp+SSTRIDE+16], rax
+%endmacro
+; Индекс секции по координатам секции или кирпича.
+%macro section_index 2
+    mov edx, [rsp+%1]
+    sar edx, %2
+    movzx ecx, word [rdi+14]
     imul rdx, rcx
-    movsxd rcx, dword [rsp+%1+4]
+    mov ecx, [rsp+%1+4]
+    sar ecx, %2
     add rdx, rcx
-    movzx ecx, word [rdi+%2]
+    movzx ecx, word [rdi+16]
     imul rdx, rcx
-    movsxd rcx, dword [rsp+%1]
+    mov ecx, [rsp+%1+8]
+    sar ecx, %2
     add rdx, rcx
+%endmacro
+%macro brick_index 0
+    section_index BRICK,2
+    shl rdx, 6
+    mov ecx, [rsp+BRICK]
+    and ecx, 3
+    shl ecx, 4
+    or rdx, rcx
+    mov ecx, [rsp+BRICK+4]
+    and ecx, 3
+    shl ecx, 2
+    or rdx, rcx
+    mov ecx, [rsp+BRICK+8]
+    and ecx, 3
+    or rdx, rcx
+    mov r13, rdx
+%endmacro
+; r13 — индекс родительского кирпича; координаты блока в регистрах.
+%macro cell_index 0
+    mov r12, r13
+    shl r12, 6
+    mov edx, eax
+    and edx, 3
+    shl edx, 4
+    or r12, rdx
+    mov edx, r9d
+    and edx, 3
+    shl edx, 2
+    or r12, rdx
+    mov edx, ebp
+    and edx, 3
+    or r12, rdx
 %endmacro
 ; entry_cell: переход с родительского уровня на дочерний.
 ; %3=1 означает координаты в единицах кирпичей, а не блоков.
@@ -171,7 +215,7 @@ raycast_asm:
     push r13
     push r14
     push r15
-    sub rsp, 264
+    sub rsp, 296
     xor r15d, r15d
     insertps xmm0, xmm1, 0x28
     insertps xmm2, xmm3, 0x28
@@ -217,6 +261,13 @@ raycast_asm:
     orps xmm7, xmm6
     movaps xmm13, xmm7
     movaps [rsp+INV], xmm13
+    ; Постоянные маски для расчёта границ всех уровней.
+    movaps xmm6, xmm15
+    andnps xmm6, xmm13
+    movaps [rsp+SAFE_INV], xmm6
+    movaps xmm6, xmm15
+    andps xmm6, [infs]
+    movaps [rsp+ZERO_INF], xmm6
     cvttps2dq xmm5, xmm11
     movdqa [rsp+CELL], xmm5
     psrad xmm5, 2
@@ -231,19 +282,18 @@ raycast_asm:
     minss xmm5, xmm14
     movss xmm14, xmm5
 .top_done:
-    strides STRIDE,0,2
-    strides BSTRIDE,6,8
+    local_strides STRIDE
+    local_strides BSTRIDE
     all_boundary BRICK,xmm8,xmm9,xmm10,2
-    index_of BRICK,6,8
-    mov r13, rdx
+    brick_index
     cmp qword [r11+r13*8], 0
     je .check_super
-    index_of CELL,0,2
-    mov r12, rdx
     all_boundary CELL,xmm0,xmm1,xmm2,0
     mov eax, [rsp+CELL+0]
     mov r9d, [rsp+CELL+4]
     mov ebp, [rsp+CELL+8]
+    cell_index
+align 16
 .cell_loop:
     choose xmm0,xmm1,xmm2,.cell_x,.cell_y,.cell_z
 .cell_x:
@@ -256,7 +306,8 @@ raycast_asm:
     je .cell_time_x
     add [rsp+BRICK+0], ecx
     bounds_fixed BRICK,6,0
-    add r13, [rsp+BSTRIDE+0]
+    brick_index
+    cell_index
     boundary_fixed BRICK,xmm8,2,0
     cmp qword [r11+r13*8], 0
     je .check_super
@@ -273,7 +324,8 @@ raycast_asm:
     je .cell_time_y
     add [rsp+BRICK+4], ecx
     bounds_fixed BRICK,6,1
-    add r13, [rsp+BSTRIDE+8]
+    brick_index
+    cell_index
     boundary_fixed BRICK,xmm9,2,1
     cmp qword [r11+r13*8], 0
     je .check_super
@@ -290,13 +342,13 @@ raycast_asm:
     je .cell_time_z
     add [rsp+BRICK+8], ecx
     bounds_fixed BRICK,6,2
-    add r13, [rsp+BSTRIDE+16]
+    brick_index
+    cell_index
     boundary_fixed BRICK,xmm10,2,2
     cmp qword [r11+r13*8], 0
     je .check_super
 .cell_time_z:
     boundary_reg ebp,xmm2,0,2
-    jmp .check_cell
 .check_cell:
     movzx ecx, byte [r10+r12]
     test ecx, ecx
@@ -306,6 +358,7 @@ raycast_asm:
     mov eax, [rsp+BRICK+0]
     mov r9d, [rsp+BRICK+4]
     mov ebp, [rsp+BRICK+8]
+align 16
 .brick_loop:
     choose xmm8,xmm9,xmm10,.brick_x,.brick_y,.brick_z
 .brick_x:
@@ -313,6 +366,15 @@ raycast_asm:
     add eax, ecx
     bounds_reg eax,6,0
     add r13, [rsp+BSTRIDE+0]
+    mov edx, eax
+    and edx, 3
+    cmp edx, [rsp+CROSS+0]
+    jne .brick_index_ready_0
+    mov [rsp+BRICK], eax
+    mov [rsp+BRICK+4], r9d
+    mov [rsp+BRICK+8], ebp
+    brick_index
+.brick_index_ready_0:
     boundary_reg eax,xmm8,2,0
     cmp qword [r11+r13*8], 0
     jne .spill_brick_enter
@@ -326,6 +388,15 @@ raycast_asm:
     add r9d, ecx
     bounds_reg r9d,6,1
     add r13, [rsp+BSTRIDE+8]
+    mov edx, r9d
+    and edx, 3
+    cmp edx, [rsp+CROSS+4]
+    jne .brick_index_ready_1
+    mov [rsp+BRICK], eax
+    mov [rsp+BRICK+4], r9d
+    mov [rsp+BRICK+8], ebp
+    brick_index
+.brick_index_ready_1:
     boundary_reg r9d,xmm9,2,1
     cmp qword [r11+r13*8], 0
     jne .spill_brick_enter
@@ -339,6 +410,15 @@ raycast_asm:
     add ebp, ecx
     bounds_reg ebp,6,2
     add r13, [rsp+BSTRIDE+16]
+    mov edx, ebp
+    and edx, 3
+    cmp edx, [rsp+CROSS+8]
+    jne .brick_index_ready_2
+    mov [rsp+BRICK], eax
+    mov [rsp+BRICK+4], r9d
+    mov [rsp+BRICK+8], ebp
+    brick_index
+.brick_index_ready_2:
     boundary_reg ebp,xmm10,2,2
     cmp qword [r11+r13*8], 0
     jne .spill_brick_enter
@@ -360,15 +440,16 @@ raycast_asm:
     movdqa xmm5, [rsp+BRICK]
     psrad xmm5, 2
     movdqa [rsp+SUPER], xmm5
-    index_of SUPER,12,14
+    section_index SUPER,0
     mov r14, rdx
     cmp qword [rbx+r14*8], 0
     jne .load_brick
     all_boundary SUPER,xmm3,xmm4,xmm5,4
-    strides SSTRIDE,12,14
+    section_strides
     mov eax, [rsp+SUPER+0]
     mov r9d, [rsp+SUPER+4]
     mov ebp, [rsp+SUPER+8]
+align 16
 .super_loop:
     choose xmm3,xmm4,xmm5,.super_x,.super_y,.super_z
 .super_x:
@@ -391,7 +472,6 @@ raycast_asm:
     bounds_reg ebp,12,2
     add r14, [rsp+SSTRIDE+16]
     boundary_reg ebp,xmm5,4,2
-    jmp .check_super_mask
 .check_super_mask:
     cmp qword [rbx+r14*8], 0
     je .super_loop
@@ -400,18 +480,16 @@ raycast_asm:
     mov [rsp+SUPER+8], ebp
     entry SUPER,BRICK,1
     all_boundary BRICK,xmm8,xmm9,xmm10,2
-    index_of BRICK,6,8
-    mov r13, rdx
+    brick_index
     cmp qword [r11+r13*8], 0
     je .load_brick
 .enter_brick:
     entry BRICK,CELL,0
-    index_of CELL,0,2
-    mov r12, rdx
     all_boundary CELL,xmm0,xmm1,xmm2,0
     mov eax, [rsp+CELL+0]
     mov r9d, [rsp+CELL+4]
     mov ebp, [rsp+CELL+8]
+    cell_index
     jmp .check_cell
 .found:
     mov [rsp+CELL+0], eax
@@ -436,7 +514,7 @@ raycast_asm:
     xor eax, eax
 .finish:
     mov [rsi+28], r15d
-    add rsp, 264
+    add rsp, 296
     pop r15
     pop r14
     pop r13

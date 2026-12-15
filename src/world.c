@@ -2,7 +2,7 @@
 
 bool world_init(World *w, Arena *a, uint16_t sx, uint16_t sy, uint16_t sz) {
     if (sx == 0 || sy == 0 || sz == 0) return false;
-    if (sx % BRICK_SIZE || sy % BRICK_SIZE || sz % BRICK_SIZE) return false;
+    if (sx % SUPERBRICK_SIZE || sy % SUPERBRICK_SIZE || sz % SUPERBRICK_SIZE) return false;
 
     size_t block_count = (size_t)sx * sy * sz;
     uint16_t bx = (uint16_t)(sx / BRICK_SIZE);
@@ -15,7 +15,7 @@ bool world_init(World *w, Arena *a, uint16_t sx, uint16_t sy, uint16_t sz) {
     uint16_t sbz = (uint16_t)(sz / SUPERBRICK_SIZE);
     size_t superbrick_count = (size_t)sbx * sby * sbz;
 
-    uint8_t *blocks = arena_alloc(a, block_count, 64);
+    uint8_t *blocks = arena_alloc(a, block_count, 4096);
     uint64_t *bricks = arena_alloc(a, brick_count * sizeof(uint64_t), 64);
     uint64_t *superbricks = arena_alloc(a, superbrick_count * sizeof(uint64_t), 64);
     if (!blocks || !bricks || !superbricks) return false;
@@ -39,12 +39,10 @@ void world_set(World *w, int x, int y, int z, uint8_t block) {
         (unsigned)y >= (unsigned)w->sy ||
         (unsigned)z >= (unsigned)w->sz) return;
     if (block != 0 && (uint16_t)(z + 1) > w->top) w->top = (uint16_t)(z + 1);
-    w->blocks[((size_t)z * w->sy + y) * w->sx + x] = block;
-
-    /* Маска кирпича: бит с номером (lz*4 + ly)*4 + lx, где l = координата внутри кирпича (0..3). */
-    size_t brick_index = ((size_t)(z >> BRICK_SHIFT) * w->by + (size_t)(y >> BRICK_SHIFT)) * w->bx
-                       + (size_t)(x >> BRICK_SHIFT);
-    int bit = ((z & 3) * 4 + (y & 3)) * 4 + (x & 3);
+    size_t index = world_block_index(w, x, y, z);
+    w->blocks[index] = block;
+    size_t brick_index = index >> 6;
+    int bit = (int)(index & 63);
     uint64_t bit_mask = (uint64_t)1 << bit;
 
     uint64_t old_mask = w->bricks[brick_index];
@@ -54,15 +52,8 @@ void world_set(World *w, int x, int y, int z, uint8_t block) {
     /* Большой кирпич меняется только при переходе малого из пустого в непустой или обратно. */
     if ((old_mask == 0) == (new_mask == 0)) return;
 
-    size_t superbrick_index = ((size_t)(z >> SUPERBRICK_SHIFT) * w->sby
-                             + (size_t)(y >> SUPERBRICK_SHIFT)) * w->sbx
-                             + (size_t)(x >> SUPERBRICK_SHIFT);
-
-    /* Координаты малого кирпича внутри большого (0..3 по каждой оси). */
-    int lx = (x >> BRICK_SHIFT) & 3;
-    int ly = (y >> BRICK_SHIFT) & 3;
-    int lz = (z >> BRICK_SHIFT) & 3;
-    int superbit = (lz * 4 + ly) * 4 + lx;
+    size_t superbrick_index = brick_index >> 6;
+    int superbit = (int)(brick_index & 63);
     uint64_t superbit_mask = (uint64_t)1 << superbit;
 
     if (new_mask != 0) w->superbricks[superbrick_index] |= superbit_mask;
