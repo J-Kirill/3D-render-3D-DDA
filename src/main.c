@@ -16,12 +16,13 @@
 #include "include/hud.h"
 #include "include/blocks.h"
 
-#define W 640                 /* размеры кадрового буфера, пикселей */
-#define H 400
-#define WORLD_SIZE_XY 256     /* размеры мира в блоках: кратны 4 */
-#define WORLD_SIZE_Z  128
+#define W 1280                 /* размеры кадрового буфера, пикселей */
+#define H 800
+#define WORLD_SIZE_XY 1024     /* размеры мира в блоках: кратны 16 */
+#define WORLD_SIZE_Z  192
 #define WORLD_SEED    12345u  /* зерно генератора рельефа */
 #define HOTBAR_SIZE   9
+#define RENDER_WORKERS 8
 
 static double diff_ms(struct timespec start, struct timespec end) {
     return (end.tv_sec - start.tv_sec) * 1000.0 +
@@ -44,7 +45,7 @@ int main(void) {
     SDL_RenderSetLogicalSize(ren, W, H);                     /* кадр растягивается на экран с сохранением пропорций */
 
     Arena arena;
-    if (!arena_init(&arena, 64u << 20)) return 1;            /* 64 МБ: мир 256x256x128 занимает около 10 МБ, остальное запас */
+    if (!arena_init(&arena, 256u << 20)) return 1;            /* 64 МБ: мир 1024x1024x192 занимает около 216 МБ, остальное запас */
     uint32_t *fb = arena_alloc(&arena, W * H * sizeof(uint32_t), 64);
     if (!fb) return 1;
 
@@ -74,6 +75,14 @@ int main(void) {
 
     SDL_SetRelativeMouseMode(SDL_TRUE);                      /* захват мыши, курсор скрыт */
     SDL_GetRelativeMouseState(NULL, NULL);                   /* сбросить накопленный сдвиг */
+
+    if (!render_init(RENDER_WORKERS)) {
+        fprintf(stderr, "render_init failed\n");
+        arena_destroy(&arena);
+        SDL_DestroyTexture(tex); SDL_DestroyRenderer(ren);
+        SDL_DestroyWindow(win); SDL_Quit();
+        return 1;
+    }
 
     double sum_full = 0.0, sum_render = 0.0;
     float dt = 0.0f;
@@ -143,6 +152,7 @@ int main(void) {
         }
     }
 
+    render_destroy();
     arena_destroy(&arena);
     SDL_DestroyTexture(tex); SDL_DestroyRenderer(ren);
     SDL_DestroyWindow(win); SDL_Quit();

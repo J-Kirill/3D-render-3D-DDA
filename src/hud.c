@@ -37,7 +37,7 @@ void hud_draw(uint32_t *fb, int W, int H, const TextureSet *textures,
     int arm = 4 * unit, gap = 2 * unit;         /* длина луча и зазор у центра */
     fill_rect(fb, W, H, cx - gap - arm, cy,            arm, unit * 2, grey);   /* лево */
     fill_rect(fb, W, H, cx + gap,       cy,            arm, unit * 2, grey);   /* право */
-    fill_rect(fb, W, H, cx - unit, cy - gap + 1 - arm, unit * 2,arm,  grey);   /* верх */
+    fill_rect(fb, W, H, cx - unit, cy - gap + 2 - arm, unit * 2,arm,  grey);   /* верх */
     fill_rect(fb, W, H, cx - unit, cy + gap + 1,       unit * 2,arm,  grey);   /* низ */
 
     /* Панель блоков: ряд квадратов по центру внизу, иконка = боковая текстура блока. */

@@ -4,6 +4,7 @@ project(3D_render_3D_DDA C ASM_NASM)
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
+find_package(Threads REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(SDL2 REQUIRED IMPORTED_TARGET sdl2)
 
@@ -28,7 +29,7 @@ add_executable(3D_render_3D_DDA src/main.c asm/fill.asm
         src/hud.c
         src/include/blocks.h)
 target_compile_options(3D_render_3D_DDA PRIVATE -Wall -Wextra)
-target_link_libraries(3D_render_3D_DDA PRIVATE PkgConfig::SDL2 m)
+target_link_libraries(3D_render_3D_DDA PRIVATE PkgConfig::SDL2 Threads::Threads m)
 
 add_custom_command(TARGET 3D_render_3D_DDA POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory

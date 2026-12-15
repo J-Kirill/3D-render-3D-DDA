@@ -3,27 +3,29 @@
 #include "include/blocks.h"
 
 #ifndef HILL_SCALE
-#define HILL_SCALE     128.0f  /* размер холмов в блоках: больше число = шире и положе */
+#define HILL_SCALE     256.0f  /* размер холмов в блоках: больше число = шире и положе */
 #endif
 #ifndef OCTAVES
-#define OCTAVES        4       /* слоёв шума: каждый вдвое мельче предыдущего */
+#define OCTAVES        8       /* слоёв шума: каждый вдвое мельче предыдущего */
 #endif
 #ifndef PERSISTENCE
-#define PERSISTENCE    0.4f    /* во сколько раз каждый следующий слой слабее предыдущего: меньше = глаже */
+#define PERSISTENCE    0.25f    /* во сколько раз каждый следующий слой слабее предыдущего: меньше = глаже */
 #endif
 #ifndef HEIGHT_MIN_FRAC
-#define HEIGHT_MIN_FRAC 0.30f  /* самая низкая поверхность, доля высоты мира */
+#define HEIGHT_MIN_FRAC 0.15f  /* самая низкая поверхность, доля высоты мира */
 #endif
 #ifndef HEIGHT_MAX_FRAC
-#define HEIGHT_MAX_FRAC 0.78f  /* самая высокая поверхность, доля высоты мира */
+#define HEIGHT_MAX_FRAC 0.70f  /* самая высокая поверхность, доля высоты мира */
 #endif
 #ifndef ROCK_T
 #define ROCK_T         0.82f   /* выше этой доли диапазона высот (0..1) вершины каменные */
 #endif
 #ifndef NOISE_GAIN
-#define NOISE_GAIN     3.5f    /* растяжение шума перед сжатием в 0..1: больше = выразительнее перепады */
+#define NOISE_GAIN     1.5f    /* растяжение шума перед сжатием в 0..1: больше = выразительнее перепады */
 #endif
-#define DESERT_SCALE   140.0f  /* размер пустынь и лесов (масштаб второго шума) */
+#ifndef DESERT_SCALE
+#define DESERT_SCALE   280.0f  /* размер пустынь и лесов (масштаб второго шума) */
+#endif
 #ifndef DESERT_LEVEL
 #define DESERT_LEVEL   0.42f   /* порог шума, выше которого поверхность песчаная */
 #endif

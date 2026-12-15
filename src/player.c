@@ -7,7 +7,7 @@
 #define EYE_HEIGHT     1.62f   /* высота глаз над ногами */
 #define WALK_SPEED     5.5f    /* блоков в секунду */
 #define SPRINT_SPEED   9.5f    /* с зажатым Ctrl */
-#define FLY_SPEED      20.0f
+#define FLY_SPEED      60.0f
 #define GRAVITY        25.0f   /* ускорение вниз, блоков/с^2 */
 #define JUMP_SPEED     7.5f    /* начальная скорость прыжка */
 #define MAX_FALL_SPEED 40.0f

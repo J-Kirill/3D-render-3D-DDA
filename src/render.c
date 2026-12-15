@@ -1,9 +1,10 @@
 #include <math.h>
+#include <pthread.h>
 #include "include/render.h"
 #include "include/blocks.h"
 
-#define MAX_DIST   64.0f      /* дальность луча, блоков */
-#define FOG_START  40.0f      /* с этого расстояния начинается туман; к MAX_DIST блок полностью тонет в нём */
+#define MAX_DIST   192.0f      /* дальность луча, блоков */
+#define FOG_START  160.0f      /* с этого расстояния начинается туман; к MAX_DIST блок полностью тонет в нём */
 
 #define SKY_R 135
 #define SKY_G 206
@@ -61,8 +62,10 @@ static inline uint32_t highlight(uint32_t color) {
     return rgb((uint8_t)r, (uint8_t)g, (uint8_t)b);
 }
 
-uint64_t render_frame(uint32_t *fb, int W, int H, const World *w, const Camera *c,
-                      const TextureSet *textures, const BlockTarget *target) {
+/** @brief Рисует строки [y_begin, y_end) общего кадрового буфера. */
+static uint64_t render_rows(uint32_t *fb, int W, int H, const World *w, const Camera *c,
+                            const TextureSet *textures, const BlockTarget *target,
+                            int y_begin, int y_end) {
     /* Базис камеры из yaw и pitch: вперёд, вправо, вверх. */
     float cp = cosf(c->pitch), sp = sinf(c->pitch);
     float cyaw = cosf(c->yaw), syaw = sinf(c->yaw);
@@ -79,7 +82,7 @@ uint64_t render_frame(uint32_t *fb, int W, int H, const World *w, const Camera *
     const int target_y = has_target ? target->hit.y : 0;
     const int target_z = has_target ? target->hit.z : 0;
 
-    for (int y = 0; y < H; y++) {
+    for (int y = y_begin; y < y_end; y++) {
         float v = (1.0f - 2.0f * (y + 0.5f) / H) * tan_half;
         Vec3 row = {fwd.x + up.x * v,               /* общая часть луча для всей строки */
                     fwd.y + up.y * v,
@@ -129,4 +132,115 @@ uint64_t render_frame(uint32_t *fb, int W, int H, const World *w, const Camera *
         }
     }
     return total_steps;
+}
+
+#define RENDER_THREADS 32
+
+/** @brief Общие параметры кадра, неизменные до завершения всех потоков. */
+typedef struct {
+    uint32_t *fb;
+    int W, H;
+    const World *w;
+    const Camera *c;
+    const TextureSet *textures;
+    const BlockTarget *target;
+} RenderJob;
+
+/** @brief Постоянный пул; доступ к состоянию защищён mutex. */
+static struct {
+    pthread_t threads[RENDER_THREADS];
+    pthread_mutex_t mutex;
+    pthread_cond_t start, done;
+    RenderJob job;
+    uint64_t generation, total_steps;
+    int count, remaining;
+    bool stop;
+} pool;
+
+/** @brief Рабочий поток: ожидает новый кадр и рисует свою полосу строк. */
+static void *render_worker(void *arg) {
+    int id = *(const int *)arg;
+    uint64_t seen = 0;
+    pthread_mutex_lock(&pool.mutex);
+    for (;;) {
+        while (!pool.stop && seen == pool.generation)
+            pthread_cond_wait(&pool.start, &pool.mutex);
+        if (pool.stop) break;
+        seen = pool.generation;
+        RenderJob job = pool.job;
+        int count = pool.count;
+        pthread_mutex_unlock(&pool.mutex);
+
+        int y_begin = (int)((int64_t)job.H * id / count);
+        int y_end = (int)((int64_t)job.H * (id + 1) / count);
+        uint64_t steps = render_rows(job.fb, job.W, job.H, job.w, job.c,
+                                     job.textures, job.target, y_begin, y_end);
+
+        pthread_mutex_lock(&pool.mutex);
+        pool.total_steps += steps;
+        if (--pool.remaining == 0) pthread_cond_signal(&pool.done);
+    }
+    pthread_mutex_unlock(&pool.mutex);
+    return NULL;
+}
+
+bool render_init(int count) {
+    static int ids[RENDER_THREADS];
+    if (pool.count || count < 1 || count > RENDER_THREADS) return false;
+    if (count == 1) return true; /* последовательный режим для замеров */
+    if (pthread_mutex_init(&pool.mutex, NULL)) return false;
+    if (pthread_cond_init(&pool.start, NULL)) {
+        pthread_mutex_destroy(&pool.mutex);
+        return false;
+    }
+    if (pthread_cond_init(&pool.done, NULL)) {
+        pthread_cond_destroy(&pool.start);
+        pthread_mutex_destroy(&pool.mutex);
+        return false;
+    }
+    pool.stop = false;
+    pool.generation = 0;
+    for (int i = 0; i < count; i++) {
+        ids[i] = i;
+        if (pthread_create(&pool.threads[i], NULL, render_worker, &ids[i])) {
+            if (pool.count) render_destroy();
+            else {
+                pthread_cond_destroy(&pool.done);
+                pthread_cond_destroy(&pool.start);
+                pthread_mutex_destroy(&pool.mutex);
+            }
+            return false;
+        }
+        pool.count++;
+    }
+    return true;
+}
+
+void render_destroy(void) {
+    if (!pool.count) return;
+    pthread_mutex_lock(&pool.mutex);
+    pool.stop = true;
+    pthread_cond_broadcast(&pool.start);
+    pthread_mutex_unlock(&pool.mutex);
+    for (int i = 0; i < pool.count; i++) pthread_join(pool.threads[i], NULL);
+    pthread_cond_destroy(&pool.done);
+    pthread_cond_destroy(&pool.start);
+    pthread_mutex_destroy(&pool.mutex);
+    pool.count = 0;
+}
+
+uint64_t render_frame(uint32_t *fb, int W, int H, const World *w, const Camera *c,
+                      const TextureSet *textures, const BlockTarget *target) {
+    if (!pool.count) return render_rows(fb, W, H, w, c, textures, target, 0, H);
+
+    pthread_mutex_lock(&pool.mutex);
+    pool.job = (RenderJob){fb, W, H, w, c, textures, target};
+    pool.total_steps = 0;
+    pool.remaining = pool.count;
+    pool.generation++;
+    pthread_cond_broadcast(&pool.start);
+    while (pool.remaining != 0) pthread_cond_wait(&pool.done, &pool.mutex);
+    uint64_t steps = pool.total_steps;
+    pthread_mutex_unlock(&pool.mutex);
+    return steps;
 }
