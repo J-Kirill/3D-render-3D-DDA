@@ -8,7 +8,8 @@ find_package(Threads REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(SDL2 REQUIRED IMPORTED_TARGET sdl2)
 
-add_executable(3D_render_3D_DDA src/main.c asm/fill.asm
+add_executable(3D_render_3D_DDA
+        src/main.c
         src/arena.c
         src/include/arena.h
         src/world.c
@@ -42,3 +43,15 @@ if(DOXYGEN_FOUND)
     set(DOXYGEN_GENERATE_LATEX NO)
     doxygen_add_docs(docs src COMMENT "Генерация документации")
 endif()
+
+add_executable(raycast_bench
+        bench/raycast_bench.c
+        src/arena.c
+        src/world.c
+        src/worldgen.c
+        src/raycast.c
+        asm/raycast.asm)
+target_include_directories(raycast_bench PRIVATE src/include)
+target_compile_options(raycast_bench PRIVATE
+        $<$<COMPILE_LANGUAGE:C>:-O3;-Wall;-Wextra;-ffp-contract=off>)
+target_link_libraries(raycast_bench PRIVATE m)

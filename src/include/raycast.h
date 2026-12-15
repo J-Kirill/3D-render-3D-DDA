@@ -29,4 +29,7 @@ typedef struct {
  */
 bool raycast(const World *w, Vec3 o, Vec3 d, float max_t, Hit *hit);
 
+/** @brief Ассемблерная реализация raycast. */
+bool raycast_asm(const World *w, Vec3 o, Vec3 d, float max_t, Hit *hit);
+
 #endif //INC_3D_RENDER_3D_DDA_RAYCAST_H

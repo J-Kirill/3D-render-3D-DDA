@@ -22,7 +22,7 @@
 #define WORLD_SIZE_Z  192
 #define WORLD_SEED    12345u  /* зерно генератора рельефа */
 #define HOTBAR_SIZE   9
-#define RENDER_WORKERS 8
+#define RENDER_WORKERS 1
 
 static double diff_ms(struct timespec start, struct timespec end) {
     return (end.tv_sec - start.tv_sec) * 1000.0 +
