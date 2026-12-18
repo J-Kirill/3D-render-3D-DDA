@@ -57,10 +57,8 @@ bool raycast(const World *w, Vec3 o, Vec3 d, float max_t, Hit *hit) {
     int cell_x = (int)o.x, cell_y = (int)o.y, cell_z = (int)o.z;       /* текущий блок */
     int brick_x = cell_x >> BRICK_SHIFT, brick_y = cell_y >> BRICK_SHIFT, brick_z = cell_z >> BRICK_SHIFT;
 
-    /* t до ближайшей границы блока (tc) и кирпича (tb) по каждой оси */
-    float tc_x = boundary_time(step_x, cell_x, 1, o.x, inv_x);
-    float tc_y = boundary_time(step_y, cell_y, 1, o.y, inv_y);
-    float tc_z = boundary_time(step_z, cell_z, 1, o.z, inv_z);
+    /* Границы блоков нужны только внутри непустого кирпича. */
+    float tc_x, tc_y, tc_z;
     float tb_x = boundary_time(step_x, brick_x, BRICK_SIZE, o.x, inv_x);
     float tb_y = boundary_time(step_y, brick_y, BRICK_SIZE, o.y, inv_y);
     float tb_z = boundary_time(step_z, brick_z, BRICK_SIZE, o.z, inv_z);
@@ -72,19 +70,26 @@ bool raycast(const World *w, Vec3 o, Vec3 d, float max_t, Hit *hit) {
     }
 
     /* индекс блока в массиве blocks и его изменение при шаге по осям */
-    ptrdiff_t idx = world_block_index(w, cell_x, cell_y, cell_z);
+    ptrdiff_t idx;
     const ptrdiff_t idx_step_x = step_x * 16;
     const ptrdiff_t idx_step_y = step_y * 4;
     const ptrdiff_t idx_step_z = step_z;
 
     ptrdiff_t brick_idx = world_brick_index(w, brick_x, brick_y, brick_z);
-    bool in_brick = (w->bricks[brick_idx] != 0);  /* true: идём по блокам; false: прыгаем по кирпичам */
+    uint64_t section_mask = w->superbricks[brick_idx >> 6];
+    uint64_t mask = (section_mask & (UINT64_C(1) << (brick_idx & 63)))
+                    ? w->bricks[brick_idx] : 0;
+    bool in_brick = (mask != 0);  /* true: идём по блокам; false: прыгаем по кирпичам */
 
     int axis = 0, sign = 0;                       /* ось и знак последнего шага */
     float t = 0.0f;                               /* расстояние до последней пересечённой границы */
     int steps = 0;
 
     if (!in_brick) goto check_superbrick;
+    idx = (brick_idx << 6) | world_local_index(cell_x, cell_y, cell_z);
+    tc_x = boundary_time(step_x, cell_x, 1, o.x, inv_x);
+    tc_y = boundary_time(step_y, cell_y, 1, o.y, inv_y);
+    tc_z = boundary_time(step_z, cell_z, 1, o.z, inv_z);
 
     for (;;) {
         if (in_brick) {
@@ -99,8 +104,12 @@ bool raycast(const World *w, Vec3 o, Vec3 d, float max_t, Hit *hit) {
                     brick_x += step_x;
                     if ((unsigned)brick_x >= (unsigned)bricks_x) goto miss;
                     tb_x = boundary_time(step_x, brick_x, BRICK_SIZE, o.x, inv_x);
-                    brick_idx = world_brick_index(w, brick_x, brick_y, brick_z);
-                    if (w->bricks[brick_idx] == 0) { in_brick = false; goto check_superbrick; }
+                    if ((brick_x & 3) == (step_x > 0 ? 0 : 3)) {
+                        brick_idx = world_brick_index(w, brick_x, brick_y, brick_z);
+                        section_mask = w->superbricks[brick_idx >> 6];
+                    }
+                    else brick_idx += idx_step_x;
+                    if ((mask = (section_mask & (UINT64_C(1) << (brick_idx & 63))) ? w->bricks[brick_idx] : 0) == 0) { in_brick = false; goto check_superbrick; }
                     idx = (brick_idx << 6) | world_local_index(cell_x, cell_y, cell_z);
                 }
                 tc_x = boundary_time(step_x, cell_x, 1, o.x, inv_x);
@@ -112,8 +121,12 @@ bool raycast(const World *w, Vec3 o, Vec3 d, float max_t, Hit *hit) {
                     brick_y += step_y;
                     if ((unsigned)brick_y >= (unsigned)bricks_y) goto miss;
                     tb_y = boundary_time(step_y, brick_y, BRICK_SIZE, o.y, inv_y);
-                    brick_idx = world_brick_index(w, brick_x, brick_y, brick_z);
-                    if (w->bricks[brick_idx] == 0) { in_brick = false; goto check_superbrick; }
+                    if ((brick_y & 3) == (step_y > 0 ? 0 : 3)) {
+                        brick_idx = world_brick_index(w, brick_x, brick_y, brick_z);
+                        section_mask = w->superbricks[brick_idx >> 6];
+                    }
+                    else brick_idx += idx_step_y;
+                    if ((mask = (section_mask & (UINT64_C(1) << (brick_idx & 63))) ? w->bricks[brick_idx] : 0) == 0) { in_brick = false; goto check_superbrick; }
                     idx = (brick_idx << 6) | world_local_index(cell_x, cell_y, cell_z);
                 }
                 tc_y = boundary_time(step_y, cell_y, 1, o.y, inv_y);
@@ -125,14 +138,18 @@ bool raycast(const World *w, Vec3 o, Vec3 d, float max_t, Hit *hit) {
                     brick_z += step_z;
                     if ((unsigned)brick_z >= (unsigned)bricks_z) goto miss;
                     tb_z = boundary_time(step_z, brick_z, BRICK_SIZE, o.z, inv_z);
-                    brick_idx = world_brick_index(w, brick_x, brick_y, brick_z);
-                    if (w->bricks[brick_idx] == 0) { in_brick = false; goto check_superbrick; }
+                    if ((brick_z & 3) == (step_z > 0 ? 0 : 3)) {
+                        brick_idx = world_brick_index(w, brick_x, brick_y, brick_z);
+                        section_mask = w->superbricks[brick_idx >> 6];
+                    }
+                    else brick_idx += idx_step_z;
+                    if ((mask = (section_mask & (UINT64_C(1) << (brick_idx & 63))) ? w->bricks[brick_idx] : 0) == 0) { in_brick = false; goto check_superbrick; }
                     idx = (brick_idx << 6) | world_local_index(cell_x, cell_y, cell_z);
                 }
                 tc_z = boundary_time(step_z, cell_z, 1, o.z, inv_z);
                 break;
             }
-            if (w->blocks[idx] != 0) goto found;
+            if (mask & (UINT64_C(1) << (idx & 63))) goto found;
         } else {
 step_brick:
             /* крупный шаг по кирпичам, пока они пусты */
@@ -144,22 +161,36 @@ step_brick:
                 brick_x += step_x;  sign = step_x;  steps++;
                 if ((unsigned)brick_x >= (unsigned)bricks_x) goto miss;
                 tb_x = boundary_time(step_x, brick_x, BRICK_SIZE, o.x, inv_x);
+                if ((brick_x & 3) == (step_x > 0 ? 0 : 3)) {
+                    brick_idx = world_brick_index(w, brick_x, brick_y, brick_z);
+                    section_mask = w->superbricks[brick_idx >> 6];
+                }
+                else brick_idx += idx_step_x;
                 break;
             case 1:
                 t = tb_y;  if (t > max_t) goto miss;
                 brick_y += step_y;  sign = step_y;  steps++;
                 if ((unsigned)brick_y >= (unsigned)bricks_y) goto miss;
                 tb_y = boundary_time(step_y, brick_y, BRICK_SIZE, o.y, inv_y);
+                if ((brick_y & 3) == (step_y > 0 ? 0 : 3)) {
+                    brick_idx = world_brick_index(w, brick_x, brick_y, brick_z);
+                    section_mask = w->superbricks[brick_idx >> 6];
+                }
+                else brick_idx += idx_step_y;
                 break;
             default:
                 t = tb_z;  if (t > max_t) goto miss;
                 brick_z += step_z;  sign = step_z;  steps++;
                 if ((unsigned)brick_z >= (unsigned)bricks_z) goto miss;
                 tb_z = boundary_time(step_z, brick_z, BRICK_SIZE, o.z, inv_z);
+                if ((brick_z & 3) == (step_z > 0 ? 0 : 3)) {
+                    brick_idx = world_brick_index(w, brick_x, brick_y, brick_z);
+                    section_mask = w->superbricks[brick_idx >> 6];
+                }
+                else brick_idx += idx_step_z;
                 break;
             }
-            brick_idx = world_brick_index(w, brick_x, brick_y, brick_z);
-            if (w->bricks[brick_idx] == 0) {
+            if ((mask = (section_mask & (UINT64_C(1) << (brick_idx & 63))) ? w->bricks[brick_idx] : 0) == 0) {
                 /* Проверяем новый суперкирпич только при пересечении его границы. */
                 int b = axis == 0 ? brick_x : (axis == 1 ? brick_y : brick_z);
                 if ((b & 3) == (sign > 0 ? 0 : 3)) goto check_superbrick;
@@ -172,12 +203,12 @@ enter_brick:
             cell_x = entry_cell(axis == 0, step_x, brick_x, o.x, d.x, t);
             cell_y = entry_cell(axis == 1, step_y, brick_y, o.y, d.y, t);
             cell_z = entry_cell(axis == 2, step_z, brick_z, o.z, d.z, t);
-            idx = world_block_index(w, cell_x, cell_y, cell_z);
+            idx = (brick_idx << 6) | world_local_index(cell_x, cell_y, cell_z);
             tc_x = boundary_time(step_x, cell_x, 1, o.x, inv_x);
             tc_y = boundary_time(step_y, cell_y, 1, o.y, inv_y);
             tc_z = boundary_time(step_z, cell_z, 1, o.z, inv_z);
             in_brick = true;
-            if (w->blocks[idx] != 0) goto found;
+            if (mask & (UINT64_C(1) << (idx & 63))) goto found;
         }
     }
 
@@ -186,8 +217,8 @@ check_superbrick:
     int super_x = brick_x >> (SUPERBRICK_SHIFT - BRICK_SHIFT);
     int super_y = brick_y >> (SUPERBRICK_SHIFT - BRICK_SHIFT);
     int super_z = brick_z >> (SUPERBRICK_SHIFT - BRICK_SHIFT);
-    ptrdiff_t super_idx = world_section_index(w, super_x, super_y, super_z);
-    if (w->superbricks[super_idx] != 0) goto step_brick;
+    ptrdiff_t super_idx = brick_idx >> 6;
+    if (section_mask != 0) goto step_brick;
 
     /* t до границ суперкирпича; вычисляются только при подъёме на этот уровень. */
     float ts_x = boundary_time(step_x, super_x, SUPERBRICK_SIZE, o.x, inv_x);
@@ -219,7 +250,7 @@ check_superbrick:
             ts_z = boundary_time(step_z, super_z, SUPERBRICK_SIZE, o.z, inv_z);
             break;
         }
-    } while (w->superbricks[super_idx] == 0);
+    } while ((section_mask = w->superbricks[super_idx]) == 0);
 
     /* Вход в непустой суперкирпич: та же entry_cell, но в единицах малых кирпичей. */
     brick_x = entry_cell(axis == 0, step_x, super_x, o.x / BRICK_SIZE, d.x / BRICK_SIZE, t);
@@ -229,7 +260,7 @@ check_superbrick:
     tb_y = boundary_time(step_y, brick_y, BRICK_SIZE, o.y, inv_y);
     tb_z = boundary_time(step_z, brick_z, BRICK_SIZE, o.z, inv_z);
     brick_idx = world_brick_index(w, brick_x, brick_y, brick_z);
-    if (w->bricks[brick_idx] != 0) goto enter_brick;
+    if ((mask = (section_mask & (UINT64_C(1) << (brick_idx & 63))) ? w->bricks[brick_idx] : 0) != 0) goto enter_brick;
     goto step_brick;
 
 found:
