@@ -4,6 +4,8 @@ project(3D_render_3D_DDA C ASM_NASM)
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
+option(USE_ASM_RAYCAST "Использовать NASM для рендеринга" ON)
+
 find_package(Threads REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(SDL2 REQUIRED IMPORTED_TARGET sdl2)
@@ -29,7 +31,14 @@ add_executable(3D_render_3D_DDA
         src/include/hud.h
         src/hud.c
         src/include/blocks.h)
-target_compile_options(3D_render_3D_DDA PRIVATE -Wall -Wextra)
+target_compile_options(3D_render_3D_DDA PRIVATE
+        $<$<COMPILE_LANGUAGE:C>:-Wall;-Wextra;-ffp-contract=off>)
+
+if(USE_ASM_RAYCAST)
+    target_sources(3D_render_3D_DDA PRIVATE asm/raycast.asm)
+    target_compile_definitions(3D_render_3D_DDA PRIVATE
+            $<$<COMPILE_LANGUAGE:C>:USE_ASM_RAYCAST=1>)
+endif()
 target_link_libraries(3D_render_3D_DDA PRIVATE PkgConfig::SDL2 Threads::Threads m)
 
 add_custom_command(TARGET 3D_render_3D_DDA POST_BUILD

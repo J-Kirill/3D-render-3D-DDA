@@ -1,7 +1,15 @@
 #include <math.h>
 #include <pthread.h>
+#include <stdatomic.h>
 #include "include/render.h"
 #include "include/blocks.h"
+
+/* Выбор реализации при сборке. */
+#ifdef USE_ASM_RAYCAST
+#define RENDER_RAYCAST raycast_asm
+#else
+#define RENDER_RAYCAST raycast
+#endif
 
 #define MAX_DIST   192.0f      /* дальность луча, блоков */
 #define FOG_START  160.0f      /* с этого расстояния начинается туман; к MAX_DIST блок полностью тонет в нём */
@@ -94,7 +102,7 @@ static uint64_t render_rows(uint32_t *fb, int W, int H, const World *w, const Ca
             d.x *= inv_len;  d.y *= inv_len;  d.z *= inv_len;
 
             Hit h;
-            if (!raycast(w, c->pos, d, MAX_DIST, &h)) {
+            if (!RENDER_RAYCAST(w, c->pos, d, MAX_DIST, &h)) {
                 fb[y * W + x] = rgb(SKY_R, SKY_G, SKY_B);          /* небо */
                 total_steps += (uint64_t)h.steps;
                 continue;
@@ -136,6 +144,11 @@ static uint64_t render_rows(uint32_t *fb, int W, int H, const World *w, const Ca
 
 #define RENDER_THREADS 32
 
+#ifndef RENDER_CHUNK_ROWS
+#define RENDER_CHUNK_ROWS 4
+#endif
+_Static_assert(RENDER_CHUNK_ROWS > 0, "RENDER_CHUNK_ROWS must be positive");
+
 /** @brief Общие параметры кадра, неизменные до завершения всех потоков. */
 typedef struct {
     uint32_t *fb;
@@ -146,20 +159,22 @@ typedef struct {
     const BlockTarget *target;
 } RenderJob;
 
-/** @brief Постоянный пул; доступ к состоянию защищён mutex. */
+/** @brief Постоянный пул; mutex защищает состояние кадра,
+ *         next_row — атомарный счётчик свободных строк. */
 static struct {
     pthread_t threads[RENDER_THREADS];
     pthread_mutex_t mutex;
     pthread_cond_t start, done;
     RenderJob job;
+    atomic_int next_row;
     uint64_t generation, total_steps;
     int count, remaining;
     bool stop;
 } pool;
 
-/** @brief Рабочий поток: ожидает новый кадр и рисует свою полосу строк. */
+/** @brief Рабочий поток: берёт очередные строки, пока не закончится кадр. */
 static void *render_worker(void *arg) {
-    int id = *(const int *)arg;
+    (void)arg;
     uint64_t seen = 0;
     pthread_mutex_lock(&pool.mutex);
     for (;;) {
@@ -168,13 +183,22 @@ static void *render_worker(void *arg) {
         if (pool.stop) break;
         seen = pool.generation;
         RenderJob job = pool.job;
-        int count = pool.count;
         pthread_mutex_unlock(&pool.mutex);
 
-        int y_begin = (int)((int64_t)job.H * id / count);
-        int y_end = (int)((int64_t)job.H * (id + 1) / count);
-        uint64_t steps = render_rows(job.fb, job.W, job.H, job.w, job.c,
-                                     job.textures, job.target, y_begin, y_end);
+        uint64_t steps = 0;
+        for (;;) {
+            /* Атомарно резервируем очередной непересекающийся диапазон строк. */
+            int y_begin = atomic_fetch_add_explicit(&pool.next_row,
+                                                   RENDER_CHUNK_ROWS,
+                                                   memory_order_relaxed);
+            if (y_begin >= job.H) break;
+
+            /* Последняя задача может содержать меньше строк. */
+            int y_end = job.H - y_begin < RENDER_CHUNK_ROWS
+                        ? job.H : y_begin + RENDER_CHUNK_ROWS;
+            steps += render_rows(job.fb, job.W, job.H, job.w, job.c,
+                                 job.textures, job.target, y_begin, y_end);
+        }
 
         pthread_mutex_lock(&pool.mutex);
         pool.total_steps += steps;
@@ -185,7 +209,6 @@ static void *render_worker(void *arg) {
 }
 
 bool render_init(int count) {
-    static int ids[RENDER_THREADS];
     if (pool.count || count < 1 || count > RENDER_THREADS) return false;
     if (count == 1) return true; /* последовательный режим для замеров */
     if (pthread_mutex_init(&pool.mutex, NULL)) return false;
@@ -200,9 +223,9 @@ bool render_init(int count) {
     }
     pool.stop = false;
     pool.generation = 0;
+    atomic_init(&pool.next_row, 0);
     for (int i = 0; i < count; i++) {
-        ids[i] = i;
-        if (pthread_create(&pool.threads[i], NULL, render_worker, &ids[i])) {
+        if (pthread_create(&pool.threads[i], NULL, render_worker, NULL)) {
             if (pool.count) render_destroy();
             else {
                 pthread_cond_destroy(&pool.done);
@@ -237,6 +260,9 @@ uint64_t render_frame(uint32_t *fb, int W, int H, const World *w, const Camera *
     pool.job = (RenderJob){fb, W, H, w, c, textures, target};
     pool.total_steps = 0;
     pool.remaining = pool.count;
+
+    /* Сбрасываем очередь задач до пробуждения работников. */
+    atomic_store_explicit(&pool.next_row, 0, memory_order_relaxed);
     pool.generation++;
     pthread_cond_broadcast(&pool.start);
     while (pool.remaining != 0) pthread_cond_wait(&pool.done, &pool.mutex);
