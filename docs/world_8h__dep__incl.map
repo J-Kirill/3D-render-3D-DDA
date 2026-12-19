@@ -12,26 +12,26 @@
 <area shape="poly" id="edge16_Node000001_Node000008" title=" " alt="" coords="282,39,254,57,231,80,221,98,214,118,207,152,202,151,208,116,216,96,227,77,251,53,279,35"/>
 <area shape="rect" id="Node000012" href="$worldgen_8h.html" title=" " alt="" coords="422,79,590,104"/>
 <area shape="poly" id="edge17_Node000001_Node000012" title=" " alt="" coords="363,33,476,76,475,81,361,38"/>
-<area shape="rect" id="Node000014" href="$world_8c.html" title=" " alt="" coords="673,79,765,104"/>
+<area shape="rect" id="Node000014" href="$world_8c.html" title="Хранение и изменение мира." alt="" coords="673,79,765,104"/>
 <area shape="poly" id="edge21_Node000001_Node000014" title=" " alt="" coords="397,30,674,79,673,84,396,36"/>
-<area shape="rect" id="Node000003" href="$interact_8c.html" title=" " alt="" coords="31,372,138,397"/>
+<area shape="rect" id="Node000003" href="$interact_8c.html" title="Взаимодействие игрока с миром." alt="" coords="31,372,138,397"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="87,338,87,372,82,372,82,338"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="171,324,490,374,489,379,170,329"/>
 <area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="168,260,104,301,102,296,165,256"/>
 <area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="202,264,211,295,218,310,229,322,248,333,275,343,345,359,422,371,489,377,489,383,421,376,344,365,273,348,245,338,226,326,214,313,206,297,197,266"/>
-<area shape="rect" id="Node000006" href="$player_8c.html" title=" " alt="" coords="239,299,335,324"/>
+<area shape="rect" id="Node000006" href="$player_8c.html" title="Игрок и связанная с ним физика." alt="" coords="239,299,335,324"/>
 <area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="224,257,274,296,271,301,221,261"/>
 <area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="291,113,224,154,221,149,288,109"/>
-<area shape="rect" id="Node000011" href="$raycast_8c.html" title=" " alt="" coords="302,152,406,177"/>
+<area shape="rect" id="Node000011" href="$raycast_8c.html" title="Отрисовка луча." alt="" coords="302,152,406,177"/>
 <area shape="poly" id="edge15_Node000007_Node000011" title=" " alt="" coords="333,115,351,151,346,153,329,118"/>
 <area shape="poly" id="edge11_Node000008_Node000002" title=" " alt="" coords="164,186,136,204,112,227,102,245,95,264,88,299,83,298,90,263,97,243,108,224,133,199,161,181"/>
 <area shape="poly" id="edge13_Node000008_Node000004" title=" " alt="" coords="292,175,427,198,481,211,510,223,524,241,533,261,542,303,542,343,539,372,533,372,537,342,536,303,528,262,519,244,507,227,479,216,426,203,291,181"/>
 <area shape="poly" id="edge12_Node000008_Node000005" title=" " alt="" coords="204,191,200,225,195,225,198,191"/>
-<area shape="rect" id="Node000009" href="$hud_8c.html" title=" " alt="" coords="417,225,497,251"/>
+<area shape="rect" id="Node000009" href="$hud_8c.html" title="Отрисовка интерфейса." alt="" coords="417,225,497,251"/>
 <area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="258,178,417,223,416,228,256,184"/>
-<area shape="rect" id="Node000010" href="$render_8c.html" title=" " alt="" coords="295,225,392,251"/>
+<area shape="rect" id="Node000010" href="$render_8c.html" title="Отрисовка кадра." alt="" coords="295,225,392,251"/>
 <area shape="poly" id="edge14_Node000008_Node000010" title=" " alt="" coords="239,181,322,223,319,227,237,186"/>
 <area shape="poly" id="edge18_Node000012_Node000004" title=" " alt="" coords="534,112,550,130,561,150,564,154,568,152,575,151,581,157,580,201,559,325,542,373,537,371,554,323,575,200,576,159,574,156,570,158,563,159,557,154,545,133,530,115"/>
-<area shape="rect" id="Node000013" href="$worldgen_8c.html" title=" " alt="" coords="431,152,547,177"/>
+<area shape="rect" id="Node000013" href="$worldgen_8c.html" title="Генерация мира." alt="" coords="431,152,547,177"/>
 <area shape="poly" id="edge19_Node000012_Node000013" title=" " alt="" coords="503,118,494,153,489,151,497,117"/>
 </map>

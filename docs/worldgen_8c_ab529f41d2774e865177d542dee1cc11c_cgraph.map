@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Сажает дерево: ствол из блоков бревна и шапка из листвы." alt="" coords="5,31,93,56"/>
 <area shape="rect" id="Node000002" href="$worldgen_8c.html#abd8ce0dd52fc009cdecde108847f4e5d" title="Ставит блок, только если ячейка пуста (листва не должна затирать стволы и землю)." alt="" coords="141,5,224,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,32,127,26,128,31,94,38"/>
-<area shape="rect" id="Node000008" href="$world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a" title="Записывает блок (и обновляет маски обоих уровней кирпичей); вне границ мира ничего не делает." alt="" coords="273,55,358,80"/>
+<area shape="rect" id="Node000008" href="$world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a" title="Записывает блок и поддерживает согласованность масок заполненности." alt="" coords="273,55,358,80"/>
 <area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="94,45,259,60,258,65,93,50"/>
 <area shape="rect" id="Node000003" href="$world_8h.html#aff4670b147e3baf19a45f522119fa4a9" title="Возвращает тип блока; вне границ мира &#45; 0 (воздух)." alt="" coords="272,5,359,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="224,15,258,15,258,21,224,21"/>
@@ -11,7 +11,7 @@
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="359,22,393,27,393,33,358,27"/>
 <area shape="rect" id="Node000005" href="$world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="597,56,737,81"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="550,50,584,55,583,60,549,55"/>
-<area shape="rect" id="Node000006" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="793,7,932,32"/>
+<area shape="rect" id="Node000006" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в группе 4³ элементов; Z изменяется быстрее всего." alt="" coords="793,7,932,32"/>
 <area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="549,36,779,22,779,27,550,42"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="718,53,798,33,799,38,719,59"/>
 <area shape="rect" id="Node000007" href="$world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="785,56,940,81"/>

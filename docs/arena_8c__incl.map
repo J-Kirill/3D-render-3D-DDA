@@ -1,5 +1,5 @@
 <map id="src/arena.c" name="src/arena.c">
-<area shape="rect" id="Node000001" title=" " alt="" coords="125,5,219,31"/>
+<area shape="rect" id="Node000001" title="Выделение памяти." alt="" coords="125,5,219,31"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,152,88,177"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,33,122,53,93,80,72,110,58,140,53,138,68,108,89,77,119,49,150,29"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="125,152,195,177"/>

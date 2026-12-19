@@ -81,6 +81,9 @@ $(function() {
   <div class="headertitle"><div class="title">Файл render.c</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Отрисовка кадра.  
+<a href="#details">Подробнее...</a></p>
 <div class="textblock"><code>#include &lt;math.h&gt;</code><br />
 <code>#include &lt;pthread.h&gt;</code><br />
 <code>#include &lt;stdatomic.h&gt;</code><br />
@@ -91,7 +94,7 @@ $(function() {
 <div class="dyncontent">
 <div class="center"><img src="render_8c__incl.png" border="0" usemap="#asrc_2render_8c" alt=""/></div>
 <map name="asrc_2render_8c" id="asrc_2render_8c">
-<area shape="rect" title=" " alt="" coords="292,5,389,31"/>
+<area shape="rect" title="Отрисовка кадра." alt="" coords="292,5,389,31"/>
 <area shape="rect" title=" " alt="" coords="5,152,73,177"/>
 <area shape="poly" title=" " alt="" coords="293,30,217,48,176,63,137,81,94,111,61,143,57,140,91,107,134,76,174,58,215,43,291,25"/>
 <area shape="rect" title=" " alt="" coords="299,79,383,104"/>
@@ -175,13 +178,13 @@ $(function() {
 <tr class="memdesc:a64119513ca2d73ce1511539dc0c4161b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Рисует строки [y_begin, y_end) общего кадрового буфера.  <br /></td></tr>
 <tr class="separator:a64119513ca2d73ce1511539dc0c4161b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad1274a8e76923d63b1cc3f4d9e435680" id="r_ad1274a8e76923d63b1cc3f4d9e435680"><td class="memItemLeft" align="right" valign="top">static void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680">render_worker</a> (void *arg)</td></tr>
-<tr class="memdesc:ad1274a8e76923d63b1cc3f4d9e435680"><td class="mdescLeft">&#160;</td><td class="mdescRight">Рабочий поток: берёт очередные строки, пока не закончится кадр.  <br /></td></tr>
+<tr class="memdesc:ad1274a8e76923d63b1cc3f4d9e435680"><td class="mdescLeft">&#160;</td><td class="mdescRight">Рабочая функция постоянного пула потоков рендерера.  <br /></td></tr>
 <tr class="separator:ad1274a8e76923d63b1cc3f4d9e435680"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af8493bad2aa681d1bd0ebb900a1de7aa" id="r_af8493bad2aa681d1bd0ebb900a1de7aa"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa">render_init</a> (int <a class="el" href="render_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>)</td></tr>
 <tr class="memdesc:af8493bad2aa681d1bd0ebb900a1de7aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт постоянный пул рабочих потоков (1 — последовательный режим).  <br /></td></tr>
 <tr class="separator:af8493bad2aa681d1bd0ebb900a1de7aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4d440e427c7a0fb11fb397065c979f42" id="r_a4d440e427c7a0fb11fb397065c979f42"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a4d440e427c7a0fb11fb397065c979f42">render_destroy</a> (void)</td></tr>
-<tr class="memdesc:a4d440e427c7a0fb11fb397065c979f42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Останавливает пул и освобождает ресурсы. Вызывать между кадрами.  <br /></td></tr>
+<tr class="memdesc:a4d440e427c7a0fb11fb397065c979f42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Останавливает пул и освобождает ресурсы.  <br /></td></tr>
 <tr class="separator:a4d440e427c7a0fb11fb397065c979f42"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab86669abc3d335b3bac6cf9e04122a68" id="r_ab86669abc3d335b3bac6cf9e04122a68"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#ab86669abc3d335b3bac6cf9e04122a68">render_frame</a> (uint32_t *fb, int <a class="el" href="main_8c.html#a649b8f01fd6c0f47ff3cbddaeba63bfb">W</a>, int <a class="el" href="main_8c.html#abec92cc72a096640b821b8cd56a02495">H</a>, const <a class="el" href="structWorld.html">World</a> *w, const <a class="el" href="structCamera.html">Camera</a> *c, const <a class="el" href="structTextureSet.html">TextureSet</a> *textures, const <a class="el" href="structBlockTarget.html">BlockTarget</a> *target)</td></tr>
 <tr class="memdesc:ab86669abc3d335b3bac6cf9e04122a68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман.  <br /></td></tr>
@@ -217,7 +220,11 @@ $(function() {
 <tr class="memdesc:a6cd2f67b409a96566678f09b54bfcce6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Постоянный пул; mutex защищает состояние кадра, next_row — атомарный счётчик свободных строк.  <br /></td></tr>
 <tr class="separator:a6cd2f67b409a96566678f09b54bfcce6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Макросы</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Отрисовка кадра. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a></p>
+</div><h2 class="groupheader">Макросы</h2>
 <a id="a7b8c2f8bc93ca2985646172310404bc9" name="a7b8c2f8bc93ca2985646172310404bc9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7b8c2f8bc93ca2985646172310404bc9">&#9670;&#160;</a></span>FOG_START</h2>
 
@@ -230,7 +237,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00015">15</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00017">17</a></p>
 
 </div>
 </div>
@@ -246,7 +253,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00014">14</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00016">16</a></p>
 
 </div>
 </div>
@@ -262,7 +269,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00148">148</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00156">156</a></p>
 
 </div>
 </div>
@@ -278,7 +285,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00011">11</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00013">13</a></p>
 
 </div>
 </div>
@@ -294,7 +301,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00145">145</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00153">153</a></p>
 
 </div>
 </div>
@@ -310,7 +317,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00019">19</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00021">21</a></p>
 
 </div>
 </div>
@@ -326,7 +333,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00018">18</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00020">20</a></p>
 
 </div>
 </div>
@@ -342,7 +349,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00017">17</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00019">19</a></p>
 
 </div>
 </div>
@@ -390,7 +397,7 @@ $(function() {
   </dd>
 </dl>
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00026">26</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00028">28</a></p>
 <div class="dynheader">
 Граф вызова функции:</div>
 <div class="dyncontent">
@@ -401,9 +408,9 @@ $(function() {
 <area shape="poly" title=" " alt="" coords="567,45,532,45,532,39,567,39"/>
 <area shape="rect" href="render_8c.html#ab86669abc3d335b3bac6cf9e04122a68" title="Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман." alt="" coords="108,5,219,31"/>
 <area shape="poly" title=" " alt="" coords="416,40,219,25,219,19,416,34"/>
-<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="267,55,381,80"/>
+<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочая функция постоянного пула потоков рендерера." alt="" coords="267,55,381,80"/>
 <area shape="poly" title=" " alt="" coords="416,55,382,61,381,55,415,50"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,31,60,56"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,31,60,56"/>
 <area shape="poly" title=" " alt="" coords="95,34,61,41,60,36,94,29"/>
 <area shape="rect" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="117,55,209,80"/>
 <area shape="poly" title=" " alt="" coords="253,70,210,70,210,65,253,65"/>
@@ -439,7 +446,7 @@ $(function() {
 
 <p>Сплошной цвет блока без текстуры (запасной вариант, если файла текстуры нет). </p>
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00048">48</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00050">50</a></p>
 <div class="dynheader">
 Граф вызовов:</div>
 <div class="dyncontent">
@@ -460,9 +467,9 @@ $(function() {
 <area shape="poly" title=" " alt="" coords="566,45,532,45,532,39,566,39"/>
 <area shape="rect" href="render_8c.html#ab86669abc3d335b3bac6cf9e04122a68" title="Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман." alt="" coords="108,5,219,31"/>
 <area shape="poly" title=" " alt="" coords="416,40,219,25,219,19,416,34"/>
-<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="267,55,381,80"/>
+<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочая функция постоянного пула потоков рендерера." alt="" coords="267,55,381,80"/>
 <area shape="poly" title=" " alt="" coords="416,55,382,61,381,55,415,50"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,31,60,56"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,31,60,56"/>
 <area shape="poly" title=" " alt="" coords="95,34,61,41,60,36,94,29"/>
 <area shape="rect" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="117,55,209,80"/>
 <area shape="poly" title=" " alt="" coords="253,70,210,70,210,65,253,65"/>
@@ -498,7 +505,7 @@ $(function() {
 
 <p>Осветляет цвет: смешивает с белым, доля 77/256 (около 30%). </p>
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00065">65</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00067">67</a></p>
 <div class="dynheader">
 Граф вызовов:</div>
 <div class="dyncontent">
@@ -519,9 +526,9 @@ $(function() {
 <area shape="poly" title=" " alt="" coords="566,45,532,45,532,39,566,39"/>
 <area shape="rect" href="render_8c.html#ab86669abc3d335b3bac6cf9e04122a68" title="Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман." alt="" coords="108,5,219,31"/>
 <area shape="poly" title=" " alt="" coords="416,40,219,25,219,19,416,34"/>
-<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="267,55,381,80"/>
+<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочая функция постоянного пула потоков рендерера." alt="" coords="267,55,381,80"/>
 <area shape="poly" title=" " alt="" coords="416,55,382,61,381,55,415,50"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,31,60,56"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,31,60,56"/>
 <area shape="poly" title=" " alt="" coords="95,34,61,41,60,36,94,29"/>
 <area shape="rect" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="117,55,209,80"/>
 <area shape="poly" title=" " alt="" coords="253,70,210,70,210,65,253,65"/>
@@ -547,16 +554,17 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p>Останавливает пул и освобождает ресурсы. Вызывать между кадрами. </p>
+<p>Останавливает пул и освобождает ресурсы. </p>
+<p>Пробуждает ожидающие потоки, дожидается их завершения и уничтожает мьютекс и условные переменные. </p><dl class="section note"><dt>Заметки</dt><dd>Вызывать из главного потока между кадрами. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00242">242</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00262">262</a></p>
 <div class="dynheader">
 Граф вызова функции:</div>
 <div class="dyncontent">
 <div class="center"><img src="render_8c_a4d440e427c7a0fb11fb397065c979f42_icgraph.png" border="0" usemap="#arender_8c_a4d440e427c7a0fb11fb397065c979f42_icgraph" alt=""/></div>
 <map name="arender_8c_a4d440e427c7a0fb11fb397065c979f42_icgraph" id="arender_8c_a4d440e427c7a0fb11fb397065c979f42_icgraph">
-<area shape="rect" title="Останавливает пул и освобождает ресурсы. Вызывать между кадрами." alt="" coords="248,5,368,31"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" title="Останавливает пул и освобождает ресурсы." alt="" coords="248,5,368,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="234,21,60,21,60,15,234,15"/>
 <area shape="rect" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="108,31,200,56"/>
 <area shape="poly" title=" " alt="" coords="235,33,201,38,200,33,234,27"/>
@@ -623,7 +631,7 @@ $(function() {
 </div><div class="memdoc">
 
 <p>Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман. </p>
-<dl class="params"><dt>Аргументы</dt><dd>
+<p>При наличии пула публикует задание на кадр и пробуждает работников. Строки распределяются динамически через атомарный счётчик (порциями по RENDER_CHUNK_ROWS). В последовательном режиме все строки рисуются вызывающим потоком. </p><dl class="params"><dt>Аргументы</dt><dd>
   <table class="params">
     <tr><td class="paramname">fb</td><td>кадровый буфер W*H пикселей ARGB8888 </td></tr>
     <tr><td class="paramname">W,H</td><td>размеры буфера </td></tr>
@@ -634,10 +642,10 @@ $(function() {
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Заметки</dt><dd>Блокирует вызывающий поток до завершения кадра; мир и текстуры нельзя изменять во время вызова. </dd></dl>
+<dl class="section note"><dt>Заметки</dt><dd>Вызывать из главного потока. Функция ждёт завершения всего кадра. Мир, камера, текстуры и цель не должны изменяться во время вызова; кадровый буфер нельзя читать или изменять извне до завершения. </dd></dl>
 <dl class="section return"><dt>Возвращает</dt><dd>суммарное число шагов DDA по всем лучам (для статистики) </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00255">255</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00275">275</a></p>
 <div class="dynheader">
 Граф вызовов:</div>
 <div class="dyncontent">
@@ -671,7 +679,7 @@ $(function() {
 <div class="center"><img src="render_8c_ab86669abc3d335b3bac6cf9e04122a68_icgraph.png" border="0" usemap="#arender_8c_ab86669abc3d335b3bac6cf9e04122a68_icgraph" alt=""/></div>
 <map name="arender_8c_ab86669abc3d335b3bac6cf9e04122a68_icgraph" id="arender_8c_ab86669abc3d335b3bac6cf9e04122a68_icgraph">
 <area shape="rect" title="Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман." alt="" coords="108,5,219,31"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>
@@ -695,7 +703,7 @@ $(function() {
 </div><div class="memdoc">
 
 <p>Создаёт постоянный пул рабочих потоков (1 — последовательный режим). </p>
-<dl class="params"><dt>Аргументы</dt><dd>
+<p>Рабочие потоки создаются один раз и переиспользуются между кадрами. При count == 1 пул не создаётся, кадр рисует вызывающий поток. </p><dl class="params"><dt>Аргументы</dt><dd>
   <table class="params">
     <tr><td class="paramname">count</td><td>число потоков рендеринга, от 1 до 32 </td></tr>
   </table>
@@ -704,16 +712,16 @@ $(function() {
 <dl class="section return"><dt>Возвращает</dt><dd>true при успехе </dd></dl>
 <dl class="section note"><dt>Заметки</dt><dd>Вызывать из главного потока до render_frame. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00211">211</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00231">231</a></p>
 <div class="dynheader">
 Граф вызовов:</div>
 <div class="dyncontent">
 <div class="center"><img src="render_8c_af8493bad2aa681d1bd0ebb900a1de7aa_cgraph.png" border="0" usemap="#arender_8c_af8493bad2aa681d1bd0ebb900a1de7aa_cgraph" alt=""/></div>
 <map name="arender_8c_af8493bad2aa681d1bd0ebb900a1de7aa_cgraph" id="arender_8c_af8493bad2aa681d1bd0ebb900a1de7aa_cgraph">
 <area shape="rect" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="5,132,97,157"/>
-<area shape="rect" href="render_8c.html#a4d440e427c7a0fb11fb397065c979f42" title="Останавливает пул и освобождает ресурсы. Вызывать между кадрами." alt="" coords="145,107,265,132"/>
+<area shape="rect" href="render_8c.html#a4d440e427c7a0fb11fb397065c979f42" title="Останавливает пул и освобождает ресурсы." alt="" coords="145,107,265,132"/>
 <area shape="poly" title=" " alt="" coords="97,135,131,129,132,134,98,140"/>
-<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="148,156,263,181"/>
+<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочая функция постоянного пула потоков рендерера." alt="" coords="148,156,263,181"/>
 <area shape="poly" title=" " alt="" coords="98,149,135,155,134,160,97,154"/>
 <area shape="rect" href="render_8c.html#a64119513ca2d73ce1511539dc0c4161b" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="313,156,416,181"/>
 <area shape="poly" title=" " alt="" coords="263,166,300,166,300,171,263,171"/>
@@ -742,7 +750,7 @@ $(function() {
 <div class="center"><img src="render_8c_af8493bad2aa681d1bd0ebb900a1de7aa_icgraph.png" border="0" usemap="#arender_8c_af8493bad2aa681d1bd0ebb900a1de7aa_icgraph" alt=""/></div>
 <map name="arender_8c_af8493bad2aa681d1bd0ebb900a1de7aa_icgraph" id="arender_8c_af8493bad2aa681d1bd0ebb900a1de7aa_icgraph">
 <area shape="rect" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="108,5,200,31"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>
@@ -826,8 +834,9 @@ $(function() {
 </div><div class="memdoc">
 
 <p>Рисует строки [y_begin, y_end) общего кадрового буфера. </p>
+<p>Формирует базис камеры и направление луча для каждого пикселя, трассирует луч, вычисляет текстурные координаты, освещение и туман. Разные потоки могут одновременно рисовать непересекающиеся строки. </p><dl class="section return"><dt>Возвращает</dt><dd>Суммарное количество шагов DDA в обработанных строках. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00074">74</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00082">82</a></p>
 <div class="dynheader">
 Граф вызовов:</div>
 <div class="dyncontent">
@@ -861,9 +870,9 @@ $(function() {
 <area shape="rect" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="429,29,532,55"/>
 <area shape="rect" href="render_8c.html#ab86669abc3d335b3bac6cf9e04122a68" title="Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман." alt="" coords="108,5,219,31"/>
 <area shape="poly" title=" " alt="" coords="416,40,219,25,219,19,416,34"/>
-<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="267,55,381,80"/>
+<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочая функция постоянного пула потоков рендерера." alt="" coords="267,55,381,80"/>
 <area shape="poly" title=" " alt="" coords="416,55,382,61,381,55,415,50"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,31,60,56"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,31,60,56"/>
 <area shape="poly" title=" " alt="" coords="95,34,61,41,60,36,94,29"/>
 <area shape="rect" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="117,55,209,80"/>
 <area shape="poly" title=" " alt="" coords="253,70,210,70,210,65,253,65"/>
@@ -897,15 +906,22 @@ $(function() {
 </table>
 </div><div class="memdoc">
 
-<p>Рабочий поток: берёт очередные строки, пока не закончится кадр. </p>
+<p>Рабочая функция постоянного пула потоков рендерера. </p>
+<p>Ждёт изменения pool.generation посредством условной переменной start. Локальная переменная seen не позволяет одному потоку повторно обработать уже завершённое задание на кадр. Через атомарный next_row забирает непересекающиеся порции строк, пока не исчерпаны все задачи. Последний завершивший поток уведомляет главный поток посредством условной переменной done. </p><dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">arg</td><td>не используется; требуется сигнатурой pthread_create </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>NULL после остановки пула </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00176">176</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00194">194</a></p>
 <div class="dynheader">
 Граф вызовов:</div>
 <div class="dyncontent">
 <div class="center"><img src="render_8c_ad1274a8e76923d63b1cc3f4d9e435680_cgraph.png" border="0" usemap="#arender_8c_ad1274a8e76923d63b1cc3f4d9e435680_cgraph" alt=""/></div>
 <map name="arender_8c_ad1274a8e76923d63b1cc3f4d9e435680_cgraph" id="arender_8c_ad1274a8e76923d63b1cc3f4d9e435680_cgraph">
-<area shape="rect" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="5,156,120,181"/>
+<area shape="rect" title="Рабочая функция постоянного пула потоков рендерера." alt="" coords="5,156,120,181"/>
 <area shape="rect" href="render_8c.html#a64119513ca2d73ce1511539dc0c4161b" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="168,156,271,181"/>
 <area shape="poly" title=" " alt="" coords="120,166,154,166,154,171,120,171"/>
 <area shape="rect" href="render_8c.html#a8fb34e992d04de23c34503de00852a80" title="Яркость грани в долях 1/256: верх светлее всего, низ темнее, боковые по&#45;разному." alt="" coords="337,5,424,31"/>
@@ -932,10 +948,10 @@ $(function() {
 <div class="dyncontent">
 <div class="center"><img src="render_8c_ad1274a8e76923d63b1cc3f4d9e435680_icgraph.png" border="0" usemap="#arender_8c_ad1274a8e76923d63b1cc3f4d9e435680_icgraph" alt=""/></div>
 <map name="arender_8c_ad1274a8e76923d63b1cc3f4d9e435680_icgraph" id="arender_8c_ad1274a8e76923d63b1cc3f4d9e435680_icgraph">
-<area shape="rect" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="248,5,363,31"/>
+<area shape="rect" title="Рабочая функция постоянного пула потоков рендерера." alt="" coords="248,5,363,31"/>
 <area shape="rect" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="108,5,200,31"/>
 <area shape="poly" title=" " alt="" coords="234,21,200,21,200,15,234,15"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>
@@ -992,7 +1008,7 @@ $(function() {
   </dd>
 </dl>
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00037">37</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00039">39</a></p>
 <div class="dynheader">
 Граф вызовов:</div>
 <div class="dyncontent">
@@ -1013,9 +1029,9 @@ $(function() {
 <area shape="poly" title=" " alt="" coords="566,45,532,45,532,39,566,39"/>
 <area shape="rect" href="render_8c.html#ab86669abc3d335b3bac6cf9e04122a68" title="Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман." alt="" coords="108,5,219,31"/>
 <area shape="poly" title=" " alt="" coords="416,40,219,25,219,19,416,34"/>
-<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="267,55,381,80"/>
+<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочая функция постоянного пула потоков рендерера." alt="" coords="267,55,381,80"/>
 <area shape="poly" title=" " alt="" coords="416,55,382,61,381,55,415,50"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,31,60,56"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,31,60,56"/>
 <area shape="poly" title=" " alt="" coords="95,34,61,41,60,36,94,29"/>
 <area shape="rect" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="117,55,209,80"/>
 <area shape="poly" title=" " alt="" coords="253,70,210,70,210,65,253,65"/>
@@ -1038,7 +1054,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00171">171</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00179">179</a></p>
 
 </div>
 </div>
@@ -1054,7 +1070,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00167">167</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00175">175</a></p>
 
 </div>
 </div>
@@ -1070,7 +1086,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00170">170</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00178">178</a></p>
 
 </div>
 </div>
@@ -1086,7 +1102,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00168">168</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00176">176</a></p>
 
 </div>
 </div>
@@ -1102,7 +1118,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00166">166</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00174">174</a></p>
 
 </div>
 </div>
@@ -1118,7 +1134,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00169">169</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00177">177</a></p>
 
 </div>
 </div>
@@ -1150,7 +1166,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00171">171</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00179">179</a></p>
 
 </div>
 </div>
@@ -1166,7 +1182,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00167">167</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00175">175</a></p>
 
 </div>
 </div>
@@ -1182,7 +1198,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00172">172</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00180">180</a></p>
 
 </div>
 </div>
@@ -1198,7 +1214,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00165">165</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00173">173</a></p>
 
 </div>
 </div>
@@ -1214,7 +1230,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00170">170</a></p>
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00178">178</a></p>
 
 </div>
 </div>

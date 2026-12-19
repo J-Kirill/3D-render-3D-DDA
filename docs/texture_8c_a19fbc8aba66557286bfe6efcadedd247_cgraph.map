@@ -6,8 +6,8 @@
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="110,48,144,53,143,58,109,53"/>
 <area shape="rect" id="Node000004" href="$arena_8c.html#a94ab311abb21741fd345802118a2771b" title="Выделяет n байт из арены с заданным выравниванием." alt="" coords="345,5,443,31"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="270,52,336,32,338,37,272,57"/>
-<area shape="rect" id="Node000005" href="$texture_8c.html#ab256555739af43486410405225226e70" title=" " alt="" coords="353,55,435,80"/>
+<area shape="rect" id="Node000005" href="$texture_8c.html#ab256555739af43486410405225226e70" title="Читает 16&#45;битное little&#45;endian число по байтам без требований к выравниванию." alt="" coords="353,55,435,80"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="298,65,339,65,339,70,298,70"/>
-<area shape="rect" id="Node000006" href="$texture_8c.html#a864b65c83fce0f574a053f9d95568de8" title=" " alt="" coords="353,104,435,129"/>
+<area shape="rect" id="Node000006" href="$texture_8c.html#a864b65c83fce0f574a053f9d95568de8" title="Читает 32&#45;битное little&#45;endian число по байтам без требований к выравниванию." alt="" coords="353,104,435,129"/>
 <area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="272,77,340,98,338,103,270,83"/>
 </map>

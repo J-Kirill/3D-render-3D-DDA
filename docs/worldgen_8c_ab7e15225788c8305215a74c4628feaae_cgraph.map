@@ -6,7 +6,7 @@
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="291,39,325,39,325,45,291,45"/>
 <area shape="rect" id="Node000004" href="$world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="529,55,669,80"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="482,49,516,54,515,59,481,54"/>
-<area shape="rect" id="Node000005" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="725,5,864,31"/>
+<area shape="rect" id="Node000005" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в группе 4³ элементов; Z изменяется быстрее всего." alt="" coords="725,5,864,31"/>
 <area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="481,35,711,20,711,26,482,40"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="650,52,730,32,731,37,651,57"/>
 <area shape="rect" id="Node000006" href="$world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="717,55,872,80"/>

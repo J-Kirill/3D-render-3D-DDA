@@ -1,16 +1,16 @@
 <map id="interact_place" name="interact_place">
 <area shape="rect" id="Node000001" title="Ставит блок на ту грань целевого блока, в которую смотрит игрок." alt="" coords="5,55,120,80"/>
-<area shape="rect" id="Node000002" href="$player_8c.html#a66e2cfef56c45408502832e947d2fbd3" title=" " alt="" coords="168,5,324,31"/>
+<area shape="rect" id="Node000002" href="$player_8c.html#a66e2cfef56c45408502832e947d2fbd3" title="Проверяет пересечение ограничивающей коробки тела игрока с блоком." alt="" coords="168,5,324,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,52,184,32,185,37,111,57"/>
 <area shape="rect" id="Node000003" href="$world_8h.html#aff4670b147e3baf19a45f522119fa4a9" title="Возвращает тип блока; вне границ мира &#45; 0 (воздух)." alt="" coords="203,55,289,80"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="120,65,189,65,189,70,120,70"/>
-<area shape="rect" id="Node000008" href="$world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a" title="Записывает блок (и обновляет маски обоих уровней кирпичей); вне границ мира ничего не делает." alt="" coords="203,104,289,129"/>
+<area shape="rect" id="Node000008" href="$world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a" title="Записывает блок и поддерживает согласованность масок заполненности." alt="" coords="203,104,289,129"/>
 <area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="111,77,191,99,189,104,110,83"/>
 <area shape="rect" id="Node000004" href="$world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="372,80,515,105"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="290,70,358,79,358,84,289,75"/>
 <area shape="rect" id="Node000005" href="$world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="563,105,703,131"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="515,100,549,104,549,109,514,105"/>
-<area shape="rect" id="Node000006" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="759,56,897,81"/>
+<area shape="rect" id="Node000006" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в группе 4³ элементов; Z изменяется быстрее всего." alt="" coords="759,56,897,81"/>
 <area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="515,86,744,71,745,76,515,91"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="683,103,763,82,764,87,684,108"/>
 <area shape="rect" id="Node000007" href="$world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="751,105,905,131"/>

@@ -1,3 +1,5 @@
+/** @file world.c
+*  @brief Хранение и изменение мира. */
 #include "include/world.h"
 
 bool world_init(World *w, Arena *a, uint16_t sx, uint16_t sy, uint16_t sz) {

@@ -227,10 +227,10 @@ cmake --build cmake-build-debug --target docs
 ```text
 docs/index.html
 ```
-или:
+или чтобы посмотреть уже сгенерированную:
 
 ```text
-Скоро будет
+https://j-kirill.github.io/3D-render-3D-DDA/
 ```
 
 Для обновления документации после изменения исходников или README необходимо повторно собрать цель `docs`.

@@ -79,6 +79,9 @@ $(function() {
   <div class="headertitle"><div class="title">Файл player.c</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Игрок и связанная с ним физика.  
+<a href="#details">Подробнее...</a></p>
 <div class="textblock"><code>#include &lt;math.h&gt;</code><br />
 <code>#include &lt;SDL2/SDL.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="player_8h_source.html">include/player.h</a>&quot;</code><br />
@@ -87,7 +90,7 @@ $(function() {
 <div class="dyncontent">
 <div class="center"><img src="player_8c__incl.png" border="0" usemap="#asrc_2player_8c" alt=""/></div>
 <map name="asrc_2player_8c" id="asrc_2player_8c">
-<area shape="rect" title=" " alt="" coords="374,5,470,31"/>
+<area shape="rect" title="Игрок и связанная с ним физика." alt="" coords="374,5,470,31"/>
 <area shape="rect" title=" " alt="" coords="5,225,73,251"/>
 <area shape="poly" title=" " alt="" coords="403,33,73,221,70,216,401,28"/>
 <area shape="rect" title=" " alt="" coords="509,79,605,104"/>
@@ -166,6 +169,7 @@ $(function() {
 <tr class="memdesc:a643eb4bcf5e0e3b1acc08b65e1cd4764"><td class="mdescLeft">&#160;</td><td class="mdescRight">true, если коробка тела с ногами в точке feet пересекается с твёрдым блоком. Перебираются все ячейки, которых коробка касается.  <br /></td></tr>
 <tr class="separator:a643eb4bcf5e0e3b1acc08b65e1cd4764"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a66e2cfef56c45408502832e947d2fbd3" id="r_a66e2cfef56c45408502832e947d2fbd3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#a66e2cfef56c45408502832e947d2fbd3">player_overlaps_cell</a> (const <a class="el" href="structPlayer.html">Player</a> *player, int cx, int cy, int cz)</td></tr>
+<tr class="memdesc:a66e2cfef56c45408502832e947d2fbd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Проверяет пересечение ограничивающей коробки тела игрока с блоком.  <br /></td></tr>
 <tr class="separator:a66e2cfef56c45408502832e947d2fbd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9bbdad497aa84ad6f081dfde6efdc3b2" id="r_a9bbdad497aa84ad6f081dfde6efdc3b2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#a9bbdad497aa84ad6f081dfde6efdc3b2">player_init</a> (<a class="el" href="structPlayer.html">Player</a> *player, <a class="el" href="structVec3.html">Vec3</a> feet)</td></tr>
 <tr class="memdesc:a9bbdad497aa84ad6f081dfde6efdc3b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ставит игрока в точку feet, на земле не стоит, режим ходьбы.  <br /></td></tr>
@@ -174,7 +178,11 @@ $(function() {
 <tr class="memdesc:abb963d125e569c970613bf5c17f0ea36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения.  <br /></td></tr>
 <tr class="separator:abb963d125e569c970613bf5c17f0ea36"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Макросы</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Игрок и связанная с ним физика. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a></p>
+</div><h2 class="groupheader">Макросы</h2>
 <a id="ae65355c15f90f3cbe7570610a1f73b6f" name="ae65355c15f90f3cbe7570610a1f73b6f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae65355c15f90f3cbe7570610a1f73b6f">&#9670;&#160;</a></span>EYE_HEIGHT</h2>
 
@@ -187,7 +195,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00007">7</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00009">9</a></p>
 
 </div>
 </div>
@@ -203,7 +211,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00010">10</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00012">12</a></p>
 
 </div>
 </div>
@@ -219,7 +227,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00011">11</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00013">13</a></p>
 
 </div>
 </div>
@@ -235,7 +243,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00012">12</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00014">14</a></p>
 
 </div>
 </div>
@@ -251,7 +259,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00014">14</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00016">16</a></p>
 
 </div>
 </div>
@@ -267,7 +275,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00013">13</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00015">15</a></p>
 
 </div>
 </div>
@@ -283,7 +291,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00016">16</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00018">18</a></p>
 
 </div>
 </div>
@@ -299,7 +307,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00017">17</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00019">19</a></p>
 
 </div>
 </div>
@@ -315,7 +323,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00006">6</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00008">8</a></p>
 
 </div>
 </div>
@@ -331,7 +339,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00005">5</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00007">7</a></p>
 
 </div>
 </div>
@@ -347,7 +355,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00015">15</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00017">17</a></p>
 
 </div>
 </div>
@@ -363,7 +371,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00009">9</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00011">11</a></p>
 
 </div>
 </div>
@@ -379,7 +387,7 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00008">8</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00010">10</a></p>
 
 </div>
 </div>
@@ -420,7 +428,7 @@ $(function() {
 
 <p>true, если коробка тела с ногами в точке feet пересекается с твёрдым блоком. Перебираются все ячейки, которых коробка касается. </p>
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00032">32</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00034">34</a></p>
 <div class="dynheader">
 Граф вызовов:</div>
 <div class="dyncontent">
@@ -435,7 +443,7 @@ $(function() {
 <area shape="poly" title=" " alt="" coords="369,39,404,39,404,45,369,45"/>
 <area shape="rect" href="world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="608,55,748,80"/>
 <area shape="poly" title=" " alt="" coords="560,49,595,54,594,59,560,54"/>
-<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="804,5,943,31"/>
+<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в группе 4³ элементов; Z изменяется быстрее всего." alt="" coords="804,5,943,31"/>
 <area shape="poly" title=" " alt="" coords="560,35,790,20,790,26,560,40"/>
 <area shape="poly" title=" " alt="" coords="728,52,808,32,810,37,730,57"/>
 <area shape="rect" href="world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="796,55,951,80"/>
@@ -450,7 +458,7 @@ $(function() {
 <area shape="rect" title="true, если коробка тела с ногами в точке feet пересекается с твёрдым блоком. Перебираются все ячейки,..." alt="" coords="271,5,381,31"/>
 <area shape="rect" href="player_8c.html#abb963d125e569c970613bf5c17f0ea36" title="Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения." alt="" coords="108,5,223,31"/>
 <area shape="poly" title=" " alt="" coords="257,21,223,21,223,15,257,15"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>
@@ -505,7 +513,7 @@ $(function() {
 
 <p>true, если ячейка твёрдая. Боковые границы, пол и потолок мира считаются твёрдыми. </p>
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00022">22</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00024">24</a></p>
 <div class="dynheader">
 Граф вызовов:</div>
 <div class="dyncontent">
@@ -518,7 +526,7 @@ $(function() {
 <area shape="poly" title=" " alt="" coords="211,39,245,39,245,45,211,45"/>
 <area shape="rect" href="world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="449,55,589,80"/>
 <area shape="poly" title=" " alt="" coords="402,49,436,54,435,59,401,54"/>
-<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="645,5,784,31"/>
+<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в группе 4³ элементов; Z изменяется быстрее всего." alt="" coords="645,5,784,31"/>
 <area shape="poly" title=" " alt="" coords="401,35,631,20,631,26,402,40"/>
 <area shape="poly" title=" " alt="" coords="570,52,650,32,651,37,571,57"/>
 <area shape="rect" href="world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="637,55,792,80"/>
@@ -535,7 +543,7 @@ $(function() {
 <area shape="poly" title=" " alt="" coords="416,21,382,21,382,15,416,15"/>
 <area shape="rect" href="player_8c.html#abb963d125e569c970613bf5c17f0ea36" title="Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения." alt="" coords="108,5,223,31"/>
 <area shape="poly" title=" " alt="" coords="257,21,223,21,223,15,257,15"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>
@@ -570,14 +578,14 @@ $(function() {
 
 <p>Ставит игрока в точку feet, на земле не стоит, режим ходьбы. </p>
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00052">52</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00054">54</a></p>
 <div class="dynheader">
 Граф вызова функции:</div>
 <div class="dyncontent">
 <div class="center"><img src="player_8c_a9bbdad497aa84ad6f081dfde6efdc3b2_icgraph.png" border="0" usemap="#aplayer_8c_a9bbdad497aa84ad6f081dfde6efdc3b2_icgraph" alt=""/></div>
 <map name="aplayer_8c_a9bbdad497aa84ad6f081dfde6efdc3b2_icgraph" id="aplayer_8c_a9bbdad497aa84ad6f081dfde6efdc3b2_icgraph">
 <area shape="rect" title="Ставит игрока в точку feet, на земле не стоит, режим ходьбы." alt="" coords="108,5,199,31"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>
@@ -622,16 +630,26 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00046">46</a></p>
+<p>Проверяет пересечение ограничивающей коробки тела игрока с блоком. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>игрок </td></tr>
+    <tr><td class="paramname">cx,cy,cz</td><td>координаты единичной ячейки мира </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>true при пересечении объёмов; простое касание границ не считается пересечением </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00048">48</a></p>
 <div class="dynheader">
 Граф вызова функции:</div>
 <div class="dyncontent">
 <div class="center"><img src="player_8c_a66e2cfef56c45408502832e947d2fbd3_icgraph.png" border="0" usemap="#aplayer_8c_a66e2cfef56c45408502832e947d2fbd3_icgraph" alt=""/></div>
 <map name="aplayer_8c_a66e2cfef56c45408502832e947d2fbd3_icgraph" id="aplayer_8c_a66e2cfef56c45408502832e947d2fbd3_icgraph">
-<area shape="rect" title=" " alt="" coords="271,5,427,31"/>
+<area shape="rect" title="Проверяет пересечение ограничивающей коробки тела игрока с блоком." alt="" coords="271,5,427,31"/>
 <area shape="rect" href="interact_8c.html#aefbe95d91448c7c60f51eb0828318200" title="Ставит блок на ту грань целевого блока, в которую смотрит игрок." alt="" coords="108,5,223,31"/>
 <area shape="poly" title=" " alt="" coords="257,21,223,21,223,15,257,15"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>
@@ -687,7 +705,7 @@ $(function() {
   </dd>
 </dl>
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00059">59</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00061">61</a></p>
 <div class="dynheader">
 Граф вызовов:</div>
 <div class="dyncontent">
@@ -704,7 +722,7 @@ $(function() {
 <area shape="poly" title=" " alt="" coords="532,39,566,39,566,45,532,45"/>
 <area shape="rect" href="world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="771,55,911,80"/>
 <area shape="poly" title=" " alt="" coords="723,49,757,54,757,59,722,54"/>
-<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="967,5,1105,31"/>
+<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в группе 4³ элементов; Z изменяется быстрее всего." alt="" coords="967,5,1105,31"/>
 <area shape="poly" title=" " alt="" coords="723,35,952,20,953,26,723,40"/>
 <area shape="poly" title=" " alt="" coords="891,52,971,32,972,37,892,57"/>
 <area shape="rect" href="world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="959,55,1113,80"/>
@@ -717,7 +735,7 @@ $(function() {
 <div class="center"><img src="player_8c_abb963d125e569c970613bf5c17f0ea36_icgraph.png" border="0" usemap="#aplayer_8c_abb963d125e569c970613bf5c17f0ea36_icgraph" alt=""/></div>
 <map name="aplayer_8c_abb963d125e569c970613bf5c17f0ea36_icgraph" id="aplayer_8c_abb963d125e569c970613bf5c17f0ea36_icgraph">
 <area shape="rect" title="Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения." alt="" coords="108,5,223,31"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>

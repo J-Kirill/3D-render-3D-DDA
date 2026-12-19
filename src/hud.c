@@ -1,3 +1,5 @@
+/** @file hud.c
+*  @brief Отрисовка интерфейса. */
 #include "include/hud.h"
 #include "include/render.h"   /* rgb() */
 

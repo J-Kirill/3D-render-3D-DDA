@@ -80,6 +80,9 @@ $(function() {
   <div class="headertitle"><div class="title">Файл texture.c</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Отображение текстур из файлов.  
+<a href="#details">Подробнее...</a></p>
 <div class="textblock"><code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
@@ -90,7 +93,7 @@ $(function() {
 <div class="dyncontent">
 <div class="center"><img src="texture_8c__incl.png" border="0" usemap="#asrc_2texture_8c" alt=""/></div>
 <map name="asrc_2texture_8c" id="asrc_2texture_8c">
-<area shape="rect" title=" " alt="" coords="175,5,278,31"/>
+<area shape="rect" title="Отображение текстур из файлов." alt="" coords="175,5,278,31"/>
 <area shape="rect" title=" " alt="" coords="5,79,72,104"/>
 <area shape="poly" title=" " alt="" coords="197,33,83,76,81,71,196,28"/>
 <area shape="rect" title=" " alt="" coords="97,79,167,104"/>
@@ -145,8 +148,10 @@ $(function() {
 <tr class="memdesc:a98e20e5cada892b2723dcabe920b81ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Задаёт текстуры граней блока: сверху, сбоку, снизу (номера из enum TEX_*).  <br /></td></tr>
 <tr class="separator:a98e20e5cada892b2723dcabe920b81ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab256555739af43486410405225226e70" id="r_ab256555739af43486410405225226e70"><td class="memItemLeft" align="right" valign="top">static uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="texture_8c.html#ab256555739af43486410405225226e70">read_u16</a> (const uint8_t *p)</td></tr>
+<tr class="memdesc:ab256555739af43486410405225226e70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Читает 16-битное little-endian число по байтам без требований к выравниванию.  <br /></td></tr>
 <tr class="separator:ab256555739af43486410405225226e70"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a864b65c83fce0f574a053f9d95568de8" id="r_a864b65c83fce0f574a053f9d95568de8"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="texture_8c.html#a864b65c83fce0f574a053f9d95568de8">read_u32</a> (const uint8_t *p)</td></tr>
+<tr class="memdesc:a864b65c83fce0f574a053f9d95568de8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Читает 32-битное little-endian число по байтам без требований к выравниванию.  <br /></td></tr>
 <tr class="separator:a864b65c83fce0f574a053f9d95568de8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab8e4397f3315b772cc33f5902546598f" id="r_ab8e4397f3315b772cc33f5902546598f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="texture_8c.html#ab8e4397f3315b772cc33f5902546598f">texture_load_bmp</a> (<a class="el" href="structTexture.html">Texture</a> *tex, <a class="el" href="structArena.html">Arena</a> *arena, const char *path)</td></tr>
 <tr class="memdesc:ab8e4397f3315b772cc33f5902546598f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Загружает BMP (несжатый, 24 или 32 бита на пиксель) в арену.  <br /></td></tr>
@@ -160,7 +165,11 @@ $(function() {
 <tr class="memitem:a71bd33692de504806b6b335a82e11e91" id="r_a71bd33692de504806b6b335a82e11e91"><td class="memItemLeft" align="right" valign="top">static const char *const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="texture_8c.html#a71bd33692de504806b6b335a82e11e91">texture_files</a> [<a class="el" href="texture_8c.html#a99fb83031ce9923c84392b4e92f956b5adfe045e0afe371d5d1e049cbefede069">TEX_COUNT</a>]</td></tr>
 <tr class="separator:a71bd33692de504806b6b335a82e11e91"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Перечисления</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Отображение текстур из файлов. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a></p>
+</div><h2 class="groupheader">Перечисления</h2>
 <a id="a99fb83031ce9923c84392b4e92f956b5" name="a99fb83031ce9923c84392b4e92f956b5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a99fb83031ce9923c84392b4e92f956b5">&#9670;&#160;</a></span>anonymous enum</h2>
 
@@ -189,7 +198,7 @@ $(function() {
 <tr><td class="fieldname"><a id="a99fb83031ce9923c84392b4e92f956b5adfe045e0afe371d5d1e049cbefede069" name="a99fb83031ce9923c84392b4e92f956b5adfe045e0afe371d5d1e049cbefede069"></a>TEX_COUNT&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00008">8</a></p>
+<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00010">10</a></p>
 
 </div>
 </div>
@@ -218,18 +227,20 @@ $(function() {
 </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00026">26</a></p>
+<p>Читает 16-битное little-endian число по байтам без требований к выравниванию. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00028">28</a></p>
 <div class="dynheader">
 Граф вызова функции:</div>
 <div class="dyncontent">
 <div class="center"><img src="texture_8c_ab256555739af43486410405225226e70_icgraph.png" border="0" usemap="#atexture_8c_ab256555739af43486410405225226e70_icgraph" alt=""/></div>
 <map name="atexture_8c_ab256555739af43486410405225226e70_icgraph" id="atexture_8c_ab256555739af43486410405225226e70_icgraph">
-<area shape="rect" title=" " alt="" coords="448,5,531,31"/>
+<area shape="rect" title="Читает 16&#45;битное little&#45;endian число по байтам без требований к выравниванию." alt="" coords="448,5,531,31"/>
 <area shape="rect" href="texture_8c.html#ab8e4397f3315b772cc33f5902546598f" title="Загружает BMP (несжатый, 24 или 32 бита на пиксель) в арену." alt="" coords="260,5,400,31"/>
 <area shape="poly" title=" " alt="" coords="434,21,400,21,400,15,434,15"/>
 <area shape="rect" href="texture_8c.html#a19fbc8aba66557286bfe6efcadedd247" title="Загружает все текстуры игры из папки и заполняет таблицу блоков." alt="" coords="108,5,212,31"/>
 <area shape="poly" title=" " alt="" coords="246,21,212,21,212,15,246,15"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>
@@ -260,18 +271,20 @@ $(function() {
 </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00027">27</a></p>
+<p>Читает 32-битное little-endian число по байтам без требований к выравниванию. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00030">30</a></p>
 <div class="dynheader">
 Граф вызова функции:</div>
 <div class="dyncontent">
 <div class="center"><img src="texture_8c_a864b65c83fce0f574a053f9d95568de8_icgraph.png" border="0" usemap="#atexture_8c_a864b65c83fce0f574a053f9d95568de8_icgraph" alt=""/></div>
 <map name="atexture_8c_a864b65c83fce0f574a053f9d95568de8_icgraph" id="atexture_8c_a864b65c83fce0f574a053f9d95568de8_icgraph">
-<area shape="rect" title=" " alt="" coords="448,5,531,31"/>
+<area shape="rect" title="Читает 32&#45;битное little&#45;endian число по байтам без требований к выравниванию." alt="" coords="448,5,531,31"/>
 <area shape="rect" href="texture_8c.html#ab8e4397f3315b772cc33f5902546598f" title="Загружает BMP (несжатый, 24 или 32 бита на пиксель) в арену." alt="" coords="260,5,400,31"/>
 <area shape="poly" title=" " alt="" coords="434,21,400,21,400,15,434,15"/>
 <area shape="rect" href="texture_8c.html#a19fbc8aba66557286bfe6efcadedd247" title="Загружает все текстуры игры из папки и заполняет таблицу блоков." alt="" coords="108,5,212,31"/>
 <area shape="poly" title=" " alt="" coords="246,21,212,21,212,15,246,15"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>
@@ -332,7 +345,7 @@ $(function() {
 
 <p>Задаёт текстуры граней блока: сверху, сбоку, снизу (номера из enum TEX_*). </p>
 
-<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00019">19</a></p>
+<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00021">21</a></p>
 <div class="dynheader">
 Граф вызова функции:</div>
 <div class="dyncontent">
@@ -341,7 +354,7 @@ $(function() {
 <area shape="rect" title="Задаёт текстуры граней блока: сверху, сбоку, снизу (номера из enum TEX_*)." alt="" coords="260,5,387,31"/>
 <area shape="rect" href="texture_8c.html#a19fbc8aba66557286bfe6efcadedd247" title="Загружает все текстуры игры из папки и заполняет таблицу блоков." alt="" coords="108,5,212,31"/>
 <area shape="poly" title=" " alt="" coords="246,21,212,21,212,15,246,15"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>
@@ -391,7 +404,7 @@ $(function() {
 </dl>
 <dl class="section return"><dt>Возвращает</dt><dd>true при успехе; при ошибке в stderr пишется причина </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00031">31</a></p>
+<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00034">34</a></p>
 <div class="dynheader">
 Граф вызовов:</div>
 <div class="dyncontent">
@@ -400,9 +413,9 @@ $(function() {
 <area shape="rect" title="Загружает BMP (несжатый, 24 или 32 бита на пиксель) в арену." alt="" coords="5,55,145,80"/>
 <area shape="rect" href="arena_8c.html#a94ab311abb21741fd345802118a2771b" title="Выделяет n байт из арены с заданным выравниванием." alt="" coords="193,5,291,31"/>
 <area shape="poly" title=" " alt="" coords="118,52,184,32,186,37,120,57"/>
-<area shape="rect" href="texture_8c.html#ab256555739af43486410405225226e70" title=" " alt="" coords="201,55,283,80"/>
+<area shape="rect" href="texture_8c.html#ab256555739af43486410405225226e70" title="Читает 16&#45;битное little&#45;endian число по байтам без требований к выравниванию." alt="" coords="201,55,283,80"/>
 <area shape="poly" title=" " alt="" coords="146,65,187,65,187,70,146,70"/>
-<area shape="rect" href="texture_8c.html#a864b65c83fce0f574a053f9d95568de8" title=" " alt="" coords="201,104,283,129"/>
+<area shape="rect" href="texture_8c.html#a864b65c83fce0f574a053f9d95568de8" title="Читает 32&#45;битное little&#45;endian число по байтам без требований к выравниванию." alt="" coords="201,104,283,129"/>
 <area shape="poly" title=" " alt="" coords="120,77,188,98,186,103,118,83"/>
 </map>
 </div>
@@ -414,7 +427,7 @@ $(function() {
 <area shape="rect" title="Загружает BMP (несжатый, 24 или 32 бита на пиксель) в арену." alt="" coords="260,5,400,31"/>
 <area shape="rect" href="texture_8c.html#a19fbc8aba66557286bfe6efcadedd247" title="Загружает все текстуры игры из папки и заполняет таблицу блоков." alt="" coords="108,5,212,31"/>
 <area shape="poly" title=" " alt="" coords="246,21,212,21,212,15,246,15"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>
@@ -464,7 +477,7 @@ $(function() {
 </dl>
 <dl class="section return"><dt>Возвращает</dt><dd>true, если загрузились все текстуры </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00097">97</a></p>
+<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00100">100</a></p>
 <div class="dynheader">
 Граф вызовов:</div>
 <div class="dyncontent">
@@ -477,9 +490,9 @@ $(function() {
 <area shape="poly" title=" " alt="" coords="110,48,144,53,143,58,109,53"/>
 <area shape="rect" href="arena_8c.html#a94ab311abb21741fd345802118a2771b" title="Выделяет n байт из арены с заданным выравниванием." alt="" coords="345,5,443,31"/>
 <area shape="poly" title=" " alt="" coords="270,52,336,32,338,37,272,57"/>
-<area shape="rect" href="texture_8c.html#ab256555739af43486410405225226e70" title=" " alt="" coords="353,55,435,80"/>
+<area shape="rect" href="texture_8c.html#ab256555739af43486410405225226e70" title="Читает 16&#45;битное little&#45;endian число по байтам без требований к выравниванию." alt="" coords="353,55,435,80"/>
 <area shape="poly" title=" " alt="" coords="298,65,339,65,339,70,298,70"/>
-<area shape="rect" href="texture_8c.html#a864b65c83fce0f574a053f9d95568de8" title=" " alt="" coords="353,104,435,129"/>
+<area shape="rect" href="texture_8c.html#a864b65c83fce0f574a053f9d95568de8" title="Читает 32&#45;битное little&#45;endian число по байтам без требований к выравниванию." alt="" coords="353,104,435,129"/>
 <area shape="poly" title=" " alt="" coords="272,77,340,98,338,103,270,83"/>
 </map>
 </div>
@@ -489,7 +502,7 @@ $(function() {
 <div class="center"><img src="texture_8c_a19fbc8aba66557286bfe6efcadedd247_icgraph.png" border="0" usemap="#atexture_8c_a19fbc8aba66557286bfe6efcadedd247_icgraph" alt=""/></div>
 <map name="atexture_8c_a19fbc8aba66557286bfe6efcadedd247_icgraph" id="atexture_8c_a19fbc8aba66557286bfe6efcadedd247_icgraph">
 <area shape="rect" title="Загружает все текстуры игры из папки и заполняет таблицу блоков." alt="" coords="108,5,212,31"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>
@@ -521,7 +534,7 @@ $(function() {
 <div class="line">    <span class="stringliteral">&quot;planks.bmp&quot;</span>, <span class="stringliteral">&quot;leaves.bmp&quot;</span>, <span class="stringliteral">&quot;sand.bmp&quot;</span>, <span class="stringliteral">&quot;cobblestone.bmp&quot;</span>, <span class="stringliteral">&quot;bricks.bmp&quot;</span>, <span class="stringliteral">&quot;bedrock.bmp&quot;</span></div>
 <div class="line">}</div>
 </div><!-- fragment -->
-<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00013">13</a></p>
+<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00015">15</a></p>
 
 </div>
 </div>

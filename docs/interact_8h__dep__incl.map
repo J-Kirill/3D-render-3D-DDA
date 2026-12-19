@@ -1,6 +1,6 @@
 <map id="src/include/interact.h" name="src/include/interact.h">
 <area shape="rect" id="Node000001" title=" " alt="" coords="41,5,199,31"/>
-<area shape="rect" id="Node000002" href="$interact_8c.html" title=" " alt="" coords="5,79,112,104"/>
+<area shape="rect" id="Node000002" href="$interact_8c.html" title="Взаимодействие игрока с миром." alt="" coords="5,79,112,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,43,71,80,67,77,99,40"/>
 <area shape="rect" id="Node000003" href="$main_8c.html" title="Точка входа: окно SDL2, кадровый буфер, мир, игрок и главный цикл." alt="" coords="137,79,226,104"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="141,40,173,77,169,80,137,43"/>

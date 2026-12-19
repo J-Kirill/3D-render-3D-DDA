@@ -1,3 +1,5 @@
+/** @file raycast.c
+*  @brief Отрисовка луча. */
 #include <math.h>
 #include <stddef.h>
 #include "include/raycast.h"

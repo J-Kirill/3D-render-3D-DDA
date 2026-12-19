@@ -1,6 +1,6 @@
 <map id="world_local_index" name="world_local_index">
-<area shape="rect" id="Node000001" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="1327,94,1465,119"/>
-<area shape="rect" id="Node000002" href="$raycast_8c.html#a22f619082f01ec01a2ea548f3e148068" title="Трассирует луч по воксельной сетке (алгоритм 3D DDA)." alt="" coords="984,43,1055,69"/>
+<area shape="rect" id="Node000001" title="Локальный индекс в группе 4³ элементов; Z изменяется быстрее всего." alt="" coords="1327,94,1465,119"/>
+<area shape="rect" id="Node000002" href="$raycast_8c.html#a22f619082f01ec01a2ea548f3e148068" title="Трассирует луч по трёхуровневой воксельной сетке (3D DDA)." alt="" coords="984,43,1055,69"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1328,94,1278,84,1155,69,1055,61,1055,55,1156,64,1279,79,1329,88"/>
 <area shape="rect" id="Node000005" href="$world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="948,145,1091,170"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1326,125,1279,133,1091,155,1091,149,1278,128,1325,120"/>
@@ -8,11 +8,11 @@
 <area shape="poly" id="edge28_Node000001_Node000018" title=" " alt="" coords="1313,109,1279,109,1279,104,1313,104"/>
 <area shape="rect" id="Node000003" href="$interact_8c.html#a6ade0839e76771328efb7015dd7a6200" title="Ищет блок под прицелом: луч из глаз камеры строго по центру экрана." alt="" coords="121,31,227,57"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="970,46,852,21,781,12,709,8,526,8,444,11,363,18,228,37,227,32,362,13,444,6,526,3,709,3,781,6,853,16,971,41"/>
-<area shape="rect" id="Node000004" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,270,60,295"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,270,60,295"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="150,68,110,115,86,157,66,202,41,271,36,269,61,200,81,155,106,112,146,65"/>
 <area shape="rect" id="Node000006" href="$world_8h.html#aff4670b147e3baf19a45f522119fa4a9" title="Возвращает тип блока; вне границ мира &#45; 0 (воздух)." alt="" coords="813,270,900,295"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="992,181,876,272,873,268,989,177"/>
-<area shape="rect" id="Node000016" href="$world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a" title="Записывает блок (и обновляет маски обоих уровней кирпичей); вне границ мира ничего не делает." alt="" coords="814,145,899,170"/>
+<area shape="rect" id="Node000016" href="$world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a" title="Записывает блок и поддерживает согласованность масок заполненности." alt="" coords="814,145,899,170"/>
 <area shape="poly" id="edge21_Node000005_Node000016" title=" " alt="" coords="934,160,900,160,900,155,934,155"/>
 <area shape="rect" id="Node000007" href="$interact_8c.html#aefbe95d91448c7c60f51eb0828318200" title="Ставит блок на ту грань целевого блока, в которую смотрит игрок." alt="" coords="651,245,765,270"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="799,276,765,270,766,264,800,270"/>

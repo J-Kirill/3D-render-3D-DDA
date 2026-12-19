@@ -1,3 +1,5 @@
+/** @file render.c
+*  @brief Отрисовка кадра. */
 #include <math.h>
 #include <pthread.h>
 #include <stdatomic.h>
@@ -70,7 +72,13 @@ static inline uint32_t highlight(uint32_t color) {
     return rgb((uint8_t)r, (uint8_t)g, (uint8_t)b);
 }
 
-/** @brief Рисует строки [y_begin, y_end) общего кадрового буфера. */
+/**
+ * @brief Рисует строки [y_begin, y_end) общего кадрового буфера.
+ * @details Формирует базис камеры и направление луча для каждого пикселя,
+ *          трассирует луч, вычисляет текстурные координаты, освещение и туман.
+ *          Разные потоки могут одновременно рисовать непересекающиеся строки.
+ * @return Суммарное количество шагов DDA в обработанных строках.
+ */
 static uint64_t render_rows(uint32_t *fb, int W, int H, const World *w, const Camera *c,
                             const TextureSet *textures, const BlockTarget *target,
                             int y_begin, int y_end) {
@@ -172,7 +180,17 @@ static struct {
     bool stop;
 } pool;
 
-/** @brief Рабочий поток: берёт очередные строки, пока не закончится кадр. */
+/**
+ * @brief Рабочая функция постоянного пула потоков рендерера.
+ * @details Ждёт изменения pool.generation посредством условной переменной start.
+ *          Локальная переменная seen не позволяет одному потоку повторно
+ *          обработать уже завершённое задание на кадр.
+ *          Через атомарный next_row забирает непересекающиеся порции строк,
+ *          пока не исчерпаны все задачи. Последний завершивший поток
+ *          уведомляет главный поток посредством условной переменной done.
+ * @param arg не используется; требуется сигнатурой pthread_create
+ * @return NULL после остановки пула
+ */
 static void *render_worker(void *arg) {
     (void)arg;
     uint64_t seen = 0;
@@ -187,7 +205,9 @@ static void *render_worker(void *arg) {
 
         uint64_t steps = 0;
         for (;;) {
-            /* Атомарно резервируем очередной непересекающийся диапазон строк. */
+            /* Атомарно резервируем очередной непересекающийся диапазон строк.
+               relaxed достаточно: параметры кадра передаются под мьютексом,
+               next_row служит только для распределения диапазонов. */
             int y_begin = atomic_fetch_add_explicit(&pool.next_row,
                                                    RENDER_CHUNK_ROWS,
                                                    memory_order_relaxed);

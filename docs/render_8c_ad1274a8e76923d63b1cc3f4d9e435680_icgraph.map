@@ -1,7 +1,7 @@
 <map id="render_worker" name="render_worker">
-<area shape="rect" id="Node000001" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="248,5,363,31"/>
+<area shape="rect" id="Node000001" title="Рабочая функция постоянного пула потоков рендерера." alt="" coords="248,5,363,31"/>
 <area shape="rect" id="Node000002" href="$render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="108,5,200,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="234,21,200,21,200,15,234,15"/>
-<area shape="rect" id="Node000003" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>

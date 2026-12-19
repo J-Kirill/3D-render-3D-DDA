@@ -221,19 +221,19 @@ $(function() {
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code><a class="el" href="main_8c.html" title="Точка входа: окно SDL2, кадровый буфер, мир, игрок и главный цикл.">src/main.c</a></code>   </td><td class="markdownTableBodyNone">Инициализация, игровой цикл, вывод кадров    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code><a class="el" href="raycast_8c.html">src/raycast.c</a></code>   </td><td class="markdownTableBodyNone">Алгоритм 3D DDA на C    </td></tr>
+<td class="markdownTableBodyNone"><code><a class="el" href="raycast_8c.html" title="Отрисовка луча.">src/raycast.c</a></code>   </td><td class="markdownTableBodyNone">Алгоритм 3D DDA на C    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>asm/raycast.asm</code>   </td><td class="markdownTableBodyNone">Ассемблерная реализация 3D DDA    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code><a class="el" href="render_8c.html">src/render.c</a></code>   </td><td class="markdownTableBodyNone">Прорисовка кадра, освещение, туман, пул потоков    </td></tr>
+<td class="markdownTableBodyNone"><code><a class="el" href="render_8c.html" title="Отрисовка кадра.">src/render.c</a></code>   </td><td class="markdownTableBodyNone">Прорисовка кадра, освещение, туман, пул потоков    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code><a class="el" href="world_8c.html">src/world.c</a></code>, <code><a class="el" href="worldgen_8c.html">src/worldgen.c</a></code>   </td><td class="markdownTableBodyNone">Хранение мира и генерация рельефа    </td></tr>
+<td class="markdownTableBodyNone"><code><a class="el" href="world_8c.html" title="Хранение и изменение мира.">src/world.c</a></code>, <code><a class="el" href="worldgen_8c.html" title="Генерация мира.">src/worldgen.c</a></code>   </td><td class="markdownTableBodyNone">Хранение мира и генерация рельефа    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code><a class="el" href="arena_8c.html">src/arena.c</a></code>   </td><td class="markdownTableBodyNone">Арена памяти    </td></tr>
+<td class="markdownTableBodyNone"><code><a class="el" href="arena_8c.html" title="Выделение памяти.">src/arena.c</a></code>   </td><td class="markdownTableBodyNone">Арена памяти    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code><a class="el" href="player_8c.html">src/player.c</a></code>, <code><a class="el" href="interact_8c.html">src/interact.c</a></code>   </td><td class="markdownTableBodyNone">Физика игрока и взаимодействие с блоками    </td></tr>
+<td class="markdownTableBodyNone"><code><a class="el" href="player_8c.html" title="Игрок и связанная с ним физика.">src/player.c</a></code>, <code><a class="el" href="interact_8c.html" title="Взаимодействие игрока с миром.">src/interact.c</a></code>   </td><td class="markdownTableBodyNone">Физика игрока и взаимодействие с блоками    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code><a class="el" href="texture_8c.html">src/texture.c</a></code>, <code><a class="el" href="hud_8c.html">src/hud.c</a></code>   </td><td class="markdownTableBodyNone">Текстуры и интерфейс поверх изображения    </td></tr>
+<td class="markdownTableBodyNone"><code><a class="el" href="texture_8c.html" title="Отображение текстур из файлов.">src/texture.c</a></code>, <code><a class="el" href="hud_8c.html" title="Отрисовка интерфейса.">src/hud.c</a></code>   </td><td class="markdownTableBodyNone">Текстуры и интерфейс поверх изображения    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>src/include/</code>   </td><td class="markdownTableBodyNone">Заголовочные файлы    </td></tr>
 <tr class="markdownTableRowEven">
@@ -278,22 +278,11 @@ $(function() {
 <div class="fragment"><div class="line">sudo apt install doxygen graphviz</div>
 <div class="line">cmake -S . -B cmake-build-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug</div>
 <div class="line">cmake --build cmake-build-debug --target docs</div>
-</div><!-- fragment --><p>Открыть в браузере:</p>
-<div class="fragment"><div class="line">cmake-build-debug/html/index.html</div>
-</div><!-- fragment --><p>При генерации документации через другие профили каталог будет соответствовать выбранному профилю:</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Профиль   </th><th class="markdownTableHeadNone">Главная страница    </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Debug   </td><td class="markdownTableBodyNone"><code>cmake-build-debug/html/index.html</code>    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Release   </td><td class="markdownTableBodyNone"><code>cmake-build-release/html/index.html</code>    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Profiling-C   </td><td class="markdownTableBodyNone"><code>cmake-build-profiling-c/html/index.html</code>    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Profiling-ASM   </td><td class="markdownTableBodyNone"><code>cmake-build-profiling-asm/html/index.html</code>   </td></tr>
-</table>
-<p>Для обновления документации после изменения исходников или README необходимо повторно собрать цель <code>docs</code>.</p>
+</div><!-- fragment --><p>Открыть:</p>
+<div class="fragment"><div class="line">docs/index.html</div>
+</div><!-- fragment --><p> или чтобы посмотреть уже сгенерированную:</p>
+<div class="fragment"><div class="line">https://j-kirill.github.io/3D-render-3D-DDA/</div>
+</div><!-- fragment --><p>Для обновления документации после изменения исходников или README необходимо повторно собрать цель <code>docs</code>.</p>
 <h1><a class="anchor" id="autotoc_md17"></a>
 Демонстрация</h1>
 <p>Тут скоро будет ссылка на google disk </p>

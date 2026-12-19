@@ -78,13 +78,16 @@ $(function() {
   <div class="headertitle"><div class="title">Файл world.c</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Хранение и изменение мира.  
+<a href="#details">Подробнее...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="world_8h_source.html">include/world.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Граф включаемых заголовочных файлов для world.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="world_8c__incl.png" border="0" usemap="#asrc_2world_8c" alt=""/></div>
 <map name="asrc_2world_8c" id="asrc_2world_8c">
-<area shape="rect" title=" " alt="" coords="92,5,184,31"/>
+<area shape="rect" title="Хранение и изменение мира." alt="" coords="92,5,184,31"/>
 <area shape="rect" href="world_8h.html" title=" " alt="" coords="77,79,199,104"/>
 <area shape="poly" title=" " alt="" coords="141,31,141,65,135,65,135,31"/>
 <area shape="rect" title=" " alt="" coords="5,225,76,251"/>
@@ -105,13 +108,17 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Функции</h2></td></tr>
 <tr class="memitem:aa8a0b753cec98ab9e83b248322bbc69e" id="r_aa8a0b753cec98ab9e83b248322bbc69e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="world_8c.html#aa8a0b753cec98ab9e83b248322bbc69e">world_init</a> (<a class="el" href="structWorld.html">World</a> *w, <a class="el" href="structArena.html">Arena</a> *a, uint16_t sx, uint16_t sy, uint16_t sz)</td></tr>
-<tr class="memdesc:aa8a0b753cec98ab9e83b248322bbc69e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выделяет память под мир в арене (всё нули: весь мир - воздух).  <br /></td></tr>
+<tr class="memdesc:aa8a0b753cec98ab9e83b248322bbc69e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выделяет память под мир и маски заполненности в арене, инициализирует их нулями.  <br /></td></tr>
 <tr class="separator:aa8a0b753cec98ab9e83b248322bbc69e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab225d2cefffbb5105cb799aa7eefa75a" id="r_ab225d2cefffbb5105cb799aa7eefa75a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a">world_set</a> (<a class="el" href="structWorld.html">World</a> *w, int x, int y, int z, uint8_t block)</td></tr>
-<tr class="memdesc:ab225d2cefffbb5105cb799aa7eefa75a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Записывает блок (и обновляет маски обоих уровней кирпичей); вне границ мира ничего не делает.  <br /></td></tr>
+<tr class="memdesc:ab225d2cefffbb5105cb799aa7eefa75a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Записывает блок и поддерживает согласованность масок заполненности.  <br /></td></tr>
 <tr class="separator:ab225d2cefffbb5105cb799aa7eefa75a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Функции</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Хранение и изменение мира. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="world_8c_source.html">world.c</a></p>
+</div><h2 class="groupheader">Функции</h2>
 <a id="aa8a0b753cec98ab9e83b248322bbc69e" name="aa8a0b753cec98ab9e83b248322bbc69e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa8a0b753cec98ab9e83b248322bbc69e">&#9670;&#160;</a></span>world_init()</h2>
 
@@ -156,22 +163,25 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p>Выделяет память под мир в арене (всё нули: весь мир - воздух). </p>
+<p>Выделяет память под мир и маски заполненности в арене, инициализирует их нулями. </p>
 <dl class="params"><dt>Аргументы</dt><dd>
   <table class="params">
+    <tr><td class="paramname">w</td><td>[out] структура мира </td></tr>
+    <tr><td class="paramname">a</td><td>арена, в которой выделяется память </td></tr>
     <tr><td class="paramname">sx,sy,sz</td><td>размеры в блоках; каждый должен быть кратен SUPERBRICK_SIZE и не равен нулю </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section note"><dt>Заметки</dt><dd>Память мира принадлежит арене и действительна до её освобождения. </dd></dl>
 <dl class="section return"><dt>Возвращает</dt><dd>true при успехе </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="world_8c_source.html">world.c</a> строка <a class="el" href="world_8c_source.html#l00003">3</a></p>
+<p class="definition">См. определение в файле <a class="el" href="world_8c_source.html">world.c</a> строка <a class="el" href="world_8c_source.html#l00005">5</a></p>
 <div class="dynheader">
 Граф вызовов:</div>
 <div class="dyncontent">
 <div class="center"><img src="world_8c_aa8a0b753cec98ab9e83b248322bbc69e_cgraph.png" border="0" usemap="#aworld_8c_aa8a0b753cec98ab9e83b248322bbc69e_cgraph" alt=""/></div>
 <map name="aworld_8c_aa8a0b753cec98ab9e83b248322bbc69e_cgraph" id="aworld_8c_aa8a0b753cec98ab9e83b248322bbc69e_cgraph">
-<area shape="rect" title="Выделяет память под мир в арене (всё нули: весь мир &#45; воздух)." alt="" coords="5,5,92,31"/>
+<area shape="rect" title="Выделяет память под мир и маски заполненности в арене, инициализирует их нулями." alt="" coords="5,5,92,31"/>
 <area shape="rect" href="arena_8c.html#a94ab311abb21741fd345802118a2771b" title="Выделяет n байт из арены с заданным выравниванием." alt="" coords="140,5,237,31"/>
 <area shape="poly" title=" " alt="" coords="92,15,126,15,126,21,92,21"/>
 </map>
@@ -181,8 +191,8 @@ $(function() {
 <div class="dyncontent">
 <div class="center"><img src="world_8c_aa8a0b753cec98ab9e83b248322bbc69e_icgraph.png" border="0" usemap="#aworld_8c_aa8a0b753cec98ab9e83b248322bbc69e_icgraph" alt=""/></div>
 <map name="aworld_8c_aa8a0b753cec98ab9e83b248322bbc69e_icgraph" id="aworld_8c_aa8a0b753cec98ab9e83b248322bbc69e_icgraph">
-<area shape="rect" title="Выделяет память под мир в арене (всё нули: весь мир &#45; воздух)." alt="" coords="108,5,195,31"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" title="Выделяет память под мир и маски заполненности в арене, инициализирует их нулями." alt="" coords="108,5,195,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>
@@ -233,20 +243,29 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p>Записывает блок (и обновляет маски обоих уровней кирпичей); вне границ мира ничего не делает. </p>
+<p>Записывает блок и поддерживает согласованность масок заполненности. </p>
+<p>Устанавливает или сбрасывает бит блока в маске кирпича. Бит кирпича в маске секции меняется только при переходе кирпича из пустого в непустой или обратно. <a class="el" href="structWorld.html#a9a53a64fbd5db34ba567eb7f933e452e">World.top</a> увеличивается при добавлении более высокого блока; при удалении блоков верхняя оценка не уменьшается. </p><dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">w</td><td>мир </td></tr>
+    <tr><td class="paramname">x,y,z</td><td>координаты блока; вне мира функция ничего не делает </td></tr>
+    <tr><td class="paramname">block</td><td>тип блока (0 — воздух) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Заметки</dt><dd>Вызывать, когда трассировка и многопоточная прорисовка не выполняются. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="world_8c_source.html">world.c</a> строка <a class="el" href="world_8c_source.html#l00037">37</a></p>
+<p class="definition">См. определение в файле <a class="el" href="world_8c_source.html">world.c</a> строка <a class="el" href="world_8c_source.html#l00039">39</a></p>
 <div class="dynheader">
 Граф вызовов:</div>
 <div class="dyncontent">
 <div class="center"><img src="world_8c_ab225d2cefffbb5105cb799aa7eefa75a_cgraph.png" border="0" usemap="#aworld_8c_ab225d2cefffbb5105cb799aa7eefa75a_cgraph" alt=""/></div>
 <map name="aworld_8c_ab225d2cefffbb5105cb799aa7eefa75a_cgraph" id="aworld_8c_ab225d2cefffbb5105cb799aa7eefa75a_cgraph">
-<area shape="rect" title="Записывает блок (и обновляет маски обоих уровней кирпичей); вне границ мира ничего не делает." alt="" coords="5,29,91,55"/>
+<area shape="rect" title="Записывает блок и поддерживает согласованность масок заполненности." alt="" coords="5,29,91,55"/>
 <area shape="rect" href="world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="139,29,281,55"/>
 <area shape="poly" title=" " alt="" coords="91,39,125,39,125,45,91,45"/>
 <area shape="rect" href="world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="329,55,469,80"/>
 <area shape="poly" title=" " alt="" coords="282,49,316,54,315,59,281,54"/>
-<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="525,5,664,31"/>
+<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в группе 4³ элементов; Z изменяется быстрее всего." alt="" coords="525,5,664,31"/>
 <area shape="poly" title=" " alt="" coords="281,35,511,20,511,26,282,40"/>
 <area shape="poly" title=" " alt="" coords="450,52,530,32,531,37,451,57"/>
 <area shape="rect" href="world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="517,55,672,80"/>
@@ -258,7 +277,7 @@ $(function() {
 <div class="dyncontent">
 <div class="center"><img src="world_8c_ab225d2cefffbb5105cb799aa7eefa75a_icgraph.png" border="0" usemap="#aworld_8c_ab225d2cefffbb5105cb799aa7eefa75a_icgraph" alt=""/></div>
 <map name="aworld_8c_ab225d2cefffbb5105cb799aa7eefa75a_icgraph" id="aworld_8c_ab225d2cefffbb5105cb799aa7eefa75a_icgraph">
-<area shape="rect" title="Записывает блок (и обновляет маски обоих уровней кирпичей); вне границ мира ничего не делает." alt="" coords="745,107,831,132"/>
+<area shape="rect" title="Записывает блок и поддерживает согласованность масок заполненности." alt="" coords="745,107,831,132"/>
 <area shape="rect" href="interact_8c.html#abeeac7caa6cfb7cc43e000df77cc5b9e" title="Ломает блок под прицелом. Нижний слой мира (z = 0) не ломается." alt="" coords="451,5,567,31"/>
 <area shape="poly" title=" " alt="" coords="762,99,732,74,696,52,630,32,567,23,567,18,632,27,698,48,735,69,766,95"/>
 <area shape="rect" href="interact_8c.html#aefbe95d91448c7c60f51eb0828318200" title="Ставит блок на ту грань целевого блока, в которую смотрит игрок." alt="" coords="288,56,403,81"/>
@@ -269,7 +288,7 @@ $(function() {
 <area shape="poly" title=" " alt="" coords="770,144,739,174,719,188,698,198,630,216,559,224,487,222,418,215,353,203,294,188,207,160,209,155,296,183,354,197,419,209,488,217,558,218,629,211,696,193,717,183,735,170,766,141"/>
 <area shape="rect" href="worldgen_8c.html#abd8ce0dd52fc009cdecde108847f4e5d" title="Ставит блок, только если ячейка пуста (листва не должна затирать стволы и землю)." alt="" coords="615,157,697,183"/>
 <area shape="poly" title=" " alt="" coords="742,140,691,160,689,155,741,135"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,56,60,81"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,56,60,81"/>
 <area shape="poly" title=" " alt="" coords="437,23,285,32,197,40,108,53,61,64,60,58,108,47,196,35,285,27,437,17"/>
 <area shape="poly" title=" " alt="" coords="274,71,60,71,60,66,274,66"/>
 <area shape="rect" href="worldgen_8c.html#a10e0d96d1a8e5a14b70ff4187b2c3657" title="Расставляет деревья: по одному на клетку TREE_CELL x TREE_CELL с вероятностью, зависящей от &quot;лесистос..." alt="" coords="292,132,399,157"/>

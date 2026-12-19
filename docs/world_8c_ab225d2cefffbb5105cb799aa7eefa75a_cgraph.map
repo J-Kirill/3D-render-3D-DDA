@@ -1,10 +1,10 @@
 <map id="world_set" name="world_set">
-<area shape="rect" id="Node000001" title="Записывает блок (и обновляет маски обоих уровней кирпичей); вне границ мира ничего не делает." alt="" coords="5,29,91,55"/>
+<area shape="rect" id="Node000001" title="Записывает блок и поддерживает согласованность масок заполненности." alt="" coords="5,29,91,55"/>
 <area shape="rect" id="Node000002" href="$world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="139,29,281,55"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,39,125,39,125,45,91,45"/>
 <area shape="rect" id="Node000003" href="$world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="329,55,469,80"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="282,49,316,54,315,59,281,54"/>
-<area shape="rect" id="Node000004" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="525,5,664,31"/>
+<area shape="rect" id="Node000004" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в группе 4³ элементов; Z изменяется быстрее всего." alt="" coords="525,5,664,31"/>
 <area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="281,35,511,20,511,26,282,40"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="450,52,530,32,531,37,451,57"/>
 <area shape="rect" id="Node000005" href="$world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="517,55,672,80"/>

@@ -13,6 +13,12 @@ typedef struct {
     bool fly;        /**< true: режим полёта, гравитации нет */
 } Player;
 
+/**
+ * @brief Проверяет пересечение ограничивающей коробки тела игрока с блоком.
+ * @param player игрок
+ * @param cx,cy,cz координаты единичной ячейки мира
+ * @return true при пересечении объёмов; простое касание границ не считается пересечением
+ */
 bool player_overlaps_cell(const Player *player, int cx, int cy, int cz);
 
 /** @brief Ставит игрока в точку feet, на земле не стоит, режим ходьбы. */

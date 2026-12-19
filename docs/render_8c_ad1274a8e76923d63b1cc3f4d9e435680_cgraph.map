@@ -1,5 +1,5 @@
 <map id="render_worker" name="render_worker">
-<area shape="rect" id="Node000001" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="5,156,120,181"/>
+<area shape="rect" id="Node000001" title="Рабочая функция постоянного пула потоков рендерера." alt="" coords="5,156,120,181"/>
 <area shape="rect" id="Node000002" href="$render_8c.html#a64119513ca2d73ce1511539dc0c4161b" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="168,156,271,181"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="120,166,154,166,154,171,120,171"/>
 <area shape="rect" id="Node000003" href="$render_8c.html#a8fb34e992d04de23c34503de00852a80" title="Яркость грани в долях 1/256: верх светлее всего, низ темнее, боковые по&#45;разному." alt="" coords="337,5,424,31"/>

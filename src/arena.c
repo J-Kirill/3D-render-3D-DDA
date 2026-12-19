@@ -1,3 +1,5 @@
+/** @file arena.c
+*  @brief Выделение памяти. */
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -5,10 +7,10 @@
 #include "include/arena.h"
 
 /**
- * @brief Создаёт Arena структуру, инициализированную 0.
- * @param a     указатель
- * @param size  размер
- * @return true если успешно
+ * @brief Создаёт арену: выделяет один обнулённый блок памяти.
+ * @param a [out] структура арены
+ * @param size ёмкость арены в байтах
+ * @return true при успешном выделении памяти
  */
 bool arena_init(Arena *a, size_t size) {
     a->base = calloc(size, sizeof(uint8_t));
@@ -18,10 +20,15 @@ bool arena_init(Arena *a, size_t size) {
 }
 /**
  * @brief Выделяет n байт из арены с заданным выравниванием.
+ * @details Вычисляет отступ до ближайшего адреса, кратного align, затем
+ *          увеличивает used на размер отступа и запрошенного участка.
+ *          Индивидуальное освобождение участков не поддерживается.
  * @param a     арена
  * @param n     размер в байтах
- * @param align выравнивание, степень двойки
- * @return указатель на блок или NULL, если место в арене закончилось
+ * @param align ненулевая степень двойки, выравнивание в байтах
+ * @return Указатель на участок или NULL при неверных параметрах либо нехватке памяти.
+ * @note Выданный участок действителен до arena_destroy.
+ *       Одновременное выделение из одной арены разными потоками не поддерживается.
  */
 void *arena_alloc(Arena *a, size_t n, size_t align) {
     if (!a->base || !align || (align & (align - 1)) || a->used > a->size) return NULL;

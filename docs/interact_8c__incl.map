@@ -1,5 +1,5 @@
 <map id="src/interact.c" name="src/interact.c">
-<area shape="rect" id="Node000001" title=" " alt="" coords="159,5,265,31"/>
+<area shape="rect" id="Node000001" title="Взаимодействие игрока с миром." alt="" coords="159,5,265,31"/>
 <area shape="rect" id="Node000002" href="$interact_8h.html" title=" " alt="" coords="145,79,279,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="215,31,215,65,209,65,209,31"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="417,519,500,544"/>

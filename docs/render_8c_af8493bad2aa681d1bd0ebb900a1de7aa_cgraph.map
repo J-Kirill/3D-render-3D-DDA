@@ -1,8 +1,8 @@
 <map id="render_init" name="render_init">
 <area shape="rect" id="Node000001" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="5,132,97,157"/>
-<area shape="rect" id="Node000002" href="$render_8c.html#a4d440e427c7a0fb11fb397065c979f42" title="Останавливает пул и освобождает ресурсы. Вызывать между кадрами." alt="" coords="145,107,265,132"/>
+<area shape="rect" id="Node000002" href="$render_8c.html#a4d440e427c7a0fb11fb397065c979f42" title="Останавливает пул и освобождает ресурсы." alt="" coords="145,107,265,132"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,135,131,129,132,134,98,140"/>
-<area shape="rect" id="Node000003" href="$render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="148,156,263,181"/>
+<area shape="rect" id="Node000003" href="$render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочая функция постоянного пула потоков рендерера." alt="" coords="148,156,263,181"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="98,149,135,155,134,160,97,154"/>
 <area shape="rect" id="Node000004" href="$render_8c.html#a64119513ca2d73ce1511539dc0c4161b" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="313,156,416,181"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="263,166,300,166,300,171,263,171"/>

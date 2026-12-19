@@ -1,10 +1,10 @@
 <map id="arena_alloc" name="arena_alloc">
 <area shape="rect" id="Node000001" title="Выделяет n байт из арены с заданным выравниванием." alt="" coords="448,33,545,58"/>
-<area shape="rect" id="Node000002" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,33,60,58"/>
+<area shape="rect" id="Node000002" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,33,60,58"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="443,32,400,23,318,12,254,8,190,11,109,23,61,36,59,31,107,17,189,6,254,3,318,7,400,17,444,26"/>
 <area shape="rect" id="Node000003" href="$texture_8c.html#ab8e4397f3315b772cc33f5902546598f" title="Загружает BMP (несжатый, 24 или 32 бита на пиксель) в арену." alt="" coords="260,33,400,58"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="435,48,400,48,400,43,435,43"/>
-<area shape="rect" id="Node000005" href="$world_8c.html#aa8a0b753cec98ab9e83b248322bbc69e" title="Выделяет память под мир в арене (всё нули: весь мир &#45; воздух)." alt="" coords="117,82,203,107"/>
+<area shape="rect" id="Node000005" href="$world_8c.html#aa8a0b753cec98ab9e83b248322bbc69e" title="Выделяет память под мир и маски заполненности в арене, инициализирует их нулями." alt="" coords="117,82,203,107"/>
 <area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="441,64,400,73,294,88,204,95,203,90,294,82,400,68,440,59"/>
 <area shape="rect" id="Node000004" href="$texture_8c.html#a19fbc8aba66557286bfe6efcadedd247" title="Загружает все текстуры игры из папки и заполняет таблицу блоков." alt="" coords="108,33,212,58"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="246,48,212,48,212,43,246,43"/>

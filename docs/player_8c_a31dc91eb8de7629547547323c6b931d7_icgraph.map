@@ -4,6 +4,6 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="416,21,382,21,382,15,416,15"/>
 <area shape="rect" id="Node000003" href="$player_8c.html#abb963d125e569c970613bf5c17f0ea36" title="Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения." alt="" coords="108,5,223,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="257,21,223,21,223,15,257,15"/>
-<area shape="rect" id="Node000004" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>

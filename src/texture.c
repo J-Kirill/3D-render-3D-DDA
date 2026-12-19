@@ -1,3 +1,5 @@
+/** @file texture.c
+*  @brief Отображение текстур из файлов. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -22,8 +24,9 @@ static void set_block_faces(TextureSet *set, int block, int top, int side, int b
     set->face_texture[block][FACE_BOTTOM] = (int16_t)bottom;
 }
 
-/* В BMP числа хранятся little-endian; читаем побайтно, чтобы не зависеть от выравнивания. */
+/** @brief Читает 16-битное little-endian число по байтам без требований к выравниванию. */
 static uint16_t read_u16(const uint8_t *p) { return (uint16_t)(p[0] | (p[1] << 8)); }
+/** @brief Читает 32-битное little-endian число по байтам без требований к выравниванию. */
 static uint32_t read_u32(const uint8_t *p) {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
 }

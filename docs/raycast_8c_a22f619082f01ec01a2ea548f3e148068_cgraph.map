@@ -1,5 +1,5 @@
 <map id="raycast" name="raycast">
-<area shape="rect" id="Node000001" title="Трассирует луч по воксельной сетке (алгоритм 3D DDA)." alt="" coords="5,104,76,129"/>
+<area shape="rect" id="Node000001" title="Трассирует луч по трёхуровневой воксельной сетке (3D DDA)." alt="" coords="5,104,76,129"/>
 <area shape="rect" id="Node000002" href="$raycast_8c.html#ac808b611f06f3eeb8034811c3ec89bba" title="Подготовка одной оси: направление шага и обратная величина компоненты направления." alt="" coords="148,5,240,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="51,102,81,71,123,40,134,34,137,38,125,44,85,75,55,106"/>
 <area shape="rect" id="Node000003" href="$raycast_8c.html#a20053672d8e6fd427353e9ba7193dc1d" title="Момент t, когда луч пересечёт ближайшую границу ячейки по одной оси." alt="" coords="134,55,254,80"/>
@@ -8,7 +8,7 @@
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="76,114,137,114,137,119,76,119"/>
 <area shape="rect" id="Node000005" href="$world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="124,205,264,231"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="57,128,87,155,125,184,149,197,147,202,123,188,84,159,53,132"/>
-<area shape="rect" id="Node000006" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="320,156,459,181"/>
+<area shape="rect" id="Node000006" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в группе 4³ элементов; Z изменяется быстрее всего." alt="" coords="320,156,459,181"/>
 <area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="77,126,125,138,218,153,306,161,306,166,218,158,123,143,76,131"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="244,203,324,182,326,187,246,208"/>
 <area shape="rect" id="Node000007" href="$world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="312,205,467,231"/>

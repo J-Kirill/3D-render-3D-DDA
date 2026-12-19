@@ -1,6 +1,6 @@
 <map id="world_brick_index" name="world_brick_index">
 <area shape="rect" id="Node000001" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="5,31,145,56"/>
-<area shape="rect" id="Node000002" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="201,5,340,31"/>
+<area shape="rect" id="Node000002" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в группе 4³ элементов; Z изменяется быстрее всего." alt="" coords="201,5,340,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,32,187,26,188,31,146,37"/>
 <area shape="rect" id="Node000003" href="$world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="193,55,348,80"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="146,49,180,54,179,59,145,55"/>

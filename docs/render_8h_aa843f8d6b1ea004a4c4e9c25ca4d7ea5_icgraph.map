@@ -13,9 +13,9 @@
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="593,41,501,109,498,104,590,37"/>
 <area shape="rect" id="Node000004" href="$render_8c.html#ab86669abc3d335b3bac6cf9e04122a68" title="Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман." alt="" coords="108,107,219,132"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="416,122,219,122,219,117,416,117"/>
-<area shape="rect" id="Node000006" href="$render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="267,156,381,181"/>
+<area shape="rect" id="Node000006" href="$render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочая функция постоянного пула потоков рендерера." alt="" coords="267,156,381,181"/>
 <area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="428,139,366,158,365,153,426,134"/>
-<area shape="rect" id="Node000005" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,156,60,181"/>
+<area shape="rect" id="Node000005" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,156,60,181"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="117,139,61,161,59,156,116,134"/>
 <area shape="rect" id="Node000007" href="$render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="117,156,209,181"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="253,171,210,171,210,166,253,166"/>

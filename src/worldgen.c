@@ -1,3 +1,5 @@
+/** @file worldgen.c
+*  @brief Генерация мира. */
 #include <math.h>
 #include "include/worldgen.h"
 #include "include/blocks.h"
@@ -100,7 +102,13 @@ static float fractal_noise(float x, float y, uint32_t seed) {
     return sum / total;
 }
 
+/** @brief Ограничивает значение диапазоном [0, 1]. */
 static float clamp01(float v) { return v < 0.0f ? 0.0f : (v > 1.0f ? 1.0f : v); }
+/**
+ * @brief Плавное преобразование t из [0, 1] с нулевой производной на концах.
+ * @details Полином t² * (3 - 2 * t) используется для плавного изменения
+ *          вероятности появления деревьев.
+ */
 static float smooth_step(float t) { return t * t * (3.0f - 2.0f * t); }
 
 /** @brief Ставит блок, только если ячейка пуста (листва не должна затирать стволы и землю). */

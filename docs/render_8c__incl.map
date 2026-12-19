@@ -1,5 +1,5 @@
 <map id="src/render.c" name="src/render.c">
-<area shape="rect" id="Node000001" title=" " alt="" coords="292,5,389,31"/>
+<area shape="rect" id="Node000001" title="Отрисовка кадра." alt="" coords="292,5,389,31"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,152,73,177"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="293,30,217,48,176,63,137,81,94,111,61,143,57,140,91,107,134,76,174,58,215,43,291,25"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="299,79,383,104"/>

@@ -1,3 +1,5 @@
+/** @file player.c
+*  @brief Игрок и связанная с ним физика. */
 #include <math.h>
 #include <SDL2/SDL.h>
 #include "include/player.h"

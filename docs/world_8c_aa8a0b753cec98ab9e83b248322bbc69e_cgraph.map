@@ -1,5 +1,5 @@
 <map id="world_init" name="world_init">
-<area shape="rect" id="Node000001" title="Выделяет память под мир в арене (всё нули: весь мир &#45; воздух)." alt="" coords="5,5,92,31"/>
+<area shape="rect" id="Node000001" title="Выделяет память под мир и маски заполненности в арене, инициализирует их нулями." alt="" coords="5,5,92,31"/>
 <area shape="rect" id="Node000002" href="$arena_8c.html#a94ab311abb21741fd345802118a2771b" title="Выделяет n байт из арены с заданным выравниванием." alt="" coords="140,5,237,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,15,126,15,126,21,92,21"/>
 </map>

@@ -1,3 +1,7 @@
+/**
+ * @file raycast_bench.c
+ * @brief Проверка корректности и сравнение скорости трассировки на C и NASM.
+ */
 #define _POSIX_C_SOURCE 200809L
 #include <math.h>
 #include <stddef.h>
@@ -21,20 +25,37 @@ OFFSET(Hit,steps,28);
 _Static_assert(sizeof(Vec3)==12 && sizeof(Hit)==32, "ABI layout");
 _Static_assert(BRICK_SIZE==4 && SUPERBRICK_SIZE==16, "DDA sizes");
 
+/** Параметры одного тестового луча: источник, единичное направление и дальность. */
 typedef struct { Vec3 o, d; float max_t; } Ray;
+/** Тип указателя на любую из двух реализаций трассировки. */
 typedef bool (*Cast)(const World *, Vec3, Vec3, float, Hit *);
-#define N 200000
-#define REPEATS 1000
+#define N 200000       /**< количество лучей в одном наборе */
+#define REPEATS 1000   /**< количество измерений для каждой реализации */
 static uint32_t rng = 12345u;
+/**
+ * @brief Генерирует псевдослучайное число из диапазона [0, 1).
+ * @details Использует Xorshift32 с фиксированным начальным состоянием rng
+ *          для воспроизводимости набора лучей.
+ * @return Число от 0 включительно до 1 исключительно
+ */
 static float random01(void) {
     rng ^= rng << 13; rng ^= rng >> 17; rng ^= rng << 5;
     return (float)(rng >> 8) * (1.0f / 16777216.0f);
 }
+/** @brief Возвращает монотонное время в секундах для измерения длительности. */
 static double now(void) {
     struct timespec t;
     clock_gettime(CLOCK_MONOTONIC, &t);
     return (double)t.tv_sec + (double)t.tv_nsec * 1e-9;
 }
+/**
+ * @brief Измеряет время обработки одного набора лучей выбранной реализацией.
+ * @param cast функция трассировки (raycast или raycast_asm)
+ * @param w мир
+ * @param r массив из N тестовых лучей
+ * @param sum [out] контрольная сумма шагов DDA и типов найденных блоков
+ * @return Время обработки всего набора в секундах.
+ */
 static double run(Cast cast, const World *w, const Ray *r, uint64_t *sum) {
     uint64_t checksum = 0;
     double start = now();
@@ -47,10 +68,24 @@ static double run(Cast cast, const World *w, const Ray *r, uint64_t *sum) {
     *sum = checksum;
     return elapsed;
 }
+/**
+ * @brief Сравнивает два значения double для сортировки замеров посредством qsort.
+ * @return Отрицательное число, ноль или положительное число по результату сравнения.
+ */
 static int compare_double(const void *a, const void *b) {
     double x = *(const double *)a, y = *(const double *)b;
     return (x > y) - (x < y);
 }
+/**
+ * @brief Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость.
+ * @details Сначала сравнивает наличие попадания и число шагов, а при попадании —
+ *          координаты блока, его тип, грань и расстояние. Затем выполняет REPEATS
+ *          измерений на одном и том же наборе, чередуя порядок вызовов реализаций.
+ *          Для итоговой статистики использует центральный элемент упорядоченных замеров
+ *          (при чётном количестве — верхнюю медиану).
+ * @return 0 при успехе, 1 при ошибке выделения памяти или инициализации,
+ *         2 при несовпадении результатов трассировки.
+ */
 int main(void) {
     Arena a;
     World w;

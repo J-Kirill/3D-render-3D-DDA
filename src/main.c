@@ -24,11 +24,19 @@
 #define HOTBAR_SIZE   9
 #define RENDER_WORKERS 8
 
+/** @brief Возвращает прошедшее между start и end время в миллисекундах. */
 static double diff_ms(struct timespec start, struct timespec end) {
     return (end.tv_sec - start.tv_sec) * 1000.0 +
            (end.tv_nsec - start.tv_nsec) / 1e6;
 }
 
+/**
+ * @brief Инициализирует SDL2, память, мир, игрока и пул потоков.
+ * @details В главном цикле обрабатывает ввод, обновляет игрока и мир,
+ *          формирует кадр и выводит его через SDL2.
+ *          После выхода из цикла освобождает ресурсы.
+ * @return 0 при нормальном завершении, 1 при ошибке инициализации
+ */
 int main(void) {
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
         fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());

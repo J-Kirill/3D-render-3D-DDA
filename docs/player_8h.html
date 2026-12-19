@@ -130,9 +130,9 @@ $(function() {
 <area shape="poly" title=" " alt="" coords="173,40,105,81,102,76,170,35"/>
 <area shape="rect" href="main_8c.html" title="Точка входа: окно SDL2, кадровый буфер, мир, игрок и главный цикл." alt="" coords="157,152,247,177"/>
 <area shape="poly" title=" " alt="" coords="205,45,205,152,199,152,199,45"/>
-<area shape="rect" href="player_8c.html" title=" " alt="" coords="239,79,335,104"/>
+<area shape="rect" href="player_8c.html" title="Игрок и связанная с ним физика." alt="" coords="239,79,335,104"/>
 <area shape="poly" title=" " alt="" coords="228,37,275,76,272,80,224,41"/>
-<area shape="rect" href="interact_8c.html" title=" " alt="" coords="26,152,133,177"/>
+<area shape="rect" href="interact_8c.html" title="Взаимодействие игрока с миром." alt="" coords="26,152,133,177"/>
 <area shape="poly" title=" " alt="" coords="85,118,83,152,78,152,80,118"/>
 <area shape="poly" title=" " alt="" coords="117,109,184,149,181,154,114,113"/>
 </map>
@@ -148,6 +148,7 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Функции</h2></td></tr>
 <tr class="memitem:a66e2cfef56c45408502832e947d2fbd3" id="r_a66e2cfef56c45408502832e947d2fbd3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8h.html#a66e2cfef56c45408502832e947d2fbd3">player_overlaps_cell</a> (const <a class="el" href="structPlayer.html">Player</a> *player, int cx, int cy, int cz)</td></tr>
+<tr class="memdesc:a66e2cfef56c45408502832e947d2fbd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Проверяет пересечение ограничивающей коробки тела игрока с блоком.  <br /></td></tr>
 <tr class="separator:a66e2cfef56c45408502832e947d2fbd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9bbdad497aa84ad6f081dfde6efdc3b2" id="r_a9bbdad497aa84ad6f081dfde6efdc3b2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8h.html#a9bbdad497aa84ad6f081dfde6efdc3b2">player_init</a> (<a class="el" href="structPlayer.html">Player</a> *player, <a class="el" href="structVec3.html">Vec3</a> feet)</td></tr>
 <tr class="memdesc:a9bbdad497aa84ad6f081dfde6efdc3b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ставит игрока в точку feet, на земле не стоит, режим ходьбы.  <br /></td></tr>
@@ -185,14 +186,14 @@ $(function() {
 
 <p>Ставит игрока в точку feet, на земле не стоит, режим ходьбы. </p>
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00052">52</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00054">54</a></p>
 <div class="dynheader">
 Граф вызова функции:</div>
 <div class="dyncontent">
 <div class="center"><img src="player_8h_a9bbdad497aa84ad6f081dfde6efdc3b2_icgraph.png" border="0" usemap="#aplayer_8h_a9bbdad497aa84ad6f081dfde6efdc3b2_icgraph" alt=""/></div>
 <map name="aplayer_8h_a9bbdad497aa84ad6f081dfde6efdc3b2_icgraph" id="aplayer_8h_a9bbdad497aa84ad6f081dfde6efdc3b2_icgraph">
 <area shape="rect" title="Ставит игрока в точку feet, на земле не стоит, режим ходьбы." alt="" coords="108,5,199,31"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>
@@ -237,16 +238,26 @@ $(function() {
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00046">46</a></p>
+<p>Проверяет пересечение ограничивающей коробки тела игрока с блоком. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>игрок </td></tr>
+    <tr><td class="paramname">cx,cy,cz</td><td>координаты единичной ячейки мира </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>true при пересечении объёмов; простое касание границ не считается пересечением </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00048">48</a></p>
 <div class="dynheader">
 Граф вызова функции:</div>
 <div class="dyncontent">
 <div class="center"><img src="player_8h_a66e2cfef56c45408502832e947d2fbd3_icgraph.png" border="0" usemap="#aplayer_8h_a66e2cfef56c45408502832e947d2fbd3_icgraph" alt=""/></div>
 <map name="aplayer_8h_a66e2cfef56c45408502832e947d2fbd3_icgraph" id="aplayer_8h_a66e2cfef56c45408502832e947d2fbd3_icgraph">
-<area shape="rect" title=" " alt="" coords="271,5,427,31"/>
+<area shape="rect" title="Проверяет пересечение ограничивающей коробки тела игрока с блоком." alt="" coords="271,5,427,31"/>
 <area shape="rect" href="interact_8c.html#aefbe95d91448c7c60f51eb0828318200" title="Ставит блок на ту грань целевого блока, в которую смотрит игрок." alt="" coords="108,5,223,31"/>
 <area shape="poly" title=" " alt="" coords="257,21,223,21,223,15,257,15"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>
@@ -302,7 +313,7 @@ $(function() {
   </dd>
 </dl>
 
-<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00059">59</a></p>
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00061">61</a></p>
 <div class="dynheader">
 Граф вызовов:</div>
 <div class="dyncontent">
@@ -319,7 +330,7 @@ $(function() {
 <area shape="poly" title=" " alt="" coords="532,39,566,39,566,45,532,45"/>
 <area shape="rect" href="world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="771,55,911,80"/>
 <area shape="poly" title=" " alt="" coords="723,49,757,54,757,59,722,54"/>
-<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="967,5,1105,31"/>
+<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в группе 4³ элементов; Z изменяется быстрее всего." alt="" coords="967,5,1105,31"/>
 <area shape="poly" title=" " alt="" coords="723,35,952,20,953,26,723,40"/>
 <area shape="poly" title=" " alt="" coords="891,52,971,32,972,37,892,57"/>
 <area shape="rect" href="world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="959,55,1113,80"/>
@@ -332,7 +343,7 @@ $(function() {
 <div class="center"><img src="player_8h_abb963d125e569c970613bf5c17f0ea36_icgraph.png" border="0" usemap="#aplayer_8h_abb963d125e569c970613bf5c17f0ea36_icgraph" alt=""/></div>
 <map name="aplayer_8h_abb963d125e569c970613bf5c17f0ea36_icgraph" id="aplayer_8h_abb963d125e569c970613bf5c17f0ea36_icgraph">
 <area shape="rect" title="Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения." alt="" coords="108,5,223,31"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>

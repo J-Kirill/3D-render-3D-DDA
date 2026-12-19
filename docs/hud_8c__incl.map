@@ -1,5 +1,5 @@
 <map id="src/hud.c" name="src/hud.c">
-<area shape="rect" id="Node000001" title=" " alt="" coords="265,5,345,31"/>
+<area shape="rect" id="Node000001" title="Отрисовка интерфейса." alt="" coords="265,5,345,31"/>
 <area shape="rect" id="Node000002" href="$hud_8h.html" title=" " alt="" coords="428,152,537,177"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="322,29,460,141,456,145,318,33"/>
 <area shape="rect" id="Node000008" href="$render_8h.html" title=" " alt="" coords="191,79,318,104"/>
