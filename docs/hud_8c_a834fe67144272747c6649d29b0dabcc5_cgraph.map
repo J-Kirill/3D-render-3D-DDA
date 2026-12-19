@@ -1,0 +1,5 @@
+<map id="draw_texture" name="draw_texture">
+<area shape="rect" id="Node000001" title="Рисует текстуру в квадрат side x side пикселей (ближайший пиксель)." alt="" coords="5,5,113,31"/>
+<area shape="rect" id="Node000002" href="$texture_8h.html#ace9e3a65f52728a33e2288424e9c694a" title="Цвет текстуры в точке (u, v), ближайший пиксель, без сглаживания." alt="" coords="161,5,285,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,15,148,15,148,21,113,21"/>
+</map>

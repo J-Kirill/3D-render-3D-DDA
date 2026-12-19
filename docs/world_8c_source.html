@@ -1,0 +1,177 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>3D-render-3D-DDA: Исходный файл src/world.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">3D-render-3D-DDA
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">world.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="world_8c.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="world_8h.html">include/world.h</a>&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="foldopen" id="foldopen00003" data-start="{" data-end="}">
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno"><a class="line" href="world_8h.html#aa8a0b753cec98ab9e83b248322bbc69e">    3</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="world_8c.html#aa8a0b753cec98ab9e83b248322bbc69e">world_init</a>(<a class="code hl_struct" href="structWorld.html">World</a> *w, <a class="code hl_struct" href="structArena.html">Arena</a> *a, uint16_t sx, uint16_t sy, uint16_t sz) {</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span>    <span class="keywordflow">if</span> (sx == 0 || sy == 0 || sz == 0) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>    <span class="keywordflow">if</span> (sx % <a class="code hl_define" href="world_8h.html#a5a1f537b11f1a81af85e550352e5e476">SUPERBRICK_SIZE</a> || sy % <a class="code hl_define" href="world_8h.html#a5a1f537b11f1a81af85e550352e5e476">SUPERBRICK_SIZE</a> || sz % <a class="code hl_define" href="world_8h.html#a5a1f537b11f1a81af85e550352e5e476">SUPERBRICK_SIZE</a>) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>    <span class="keywordtype">size_t</span> block_count = (size_t)sx * sy * sz;</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>    uint16_t bx = (uint16_t)(sx / <a class="code hl_define" href="world_8h.html#a2b14d25860b0d1e261112065268b47c5">BRICK_SIZE</a>);</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>    uint16_t by = (uint16_t)(sy / <a class="code hl_define" href="world_8h.html#a2b14d25860b0d1e261112065268b47c5">BRICK_SIZE</a>);</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    uint16_t bz = (uint16_t)(sz / <a class="code hl_define" href="world_8h.html#a2b14d25860b0d1e261112065268b47c5">BRICK_SIZE</a>);</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    <span class="keywordtype">size_t</span> brick_count = (size_t)bx * by * bz;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    uint16_t sbx = (uint16_t)(sx / <a class="code hl_define" href="world_8h.html#a5a1f537b11f1a81af85e550352e5e476">SUPERBRICK_SIZE</a>);</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    uint16_t sby = (uint16_t)(sy / <a class="code hl_define" href="world_8h.html#a5a1f537b11f1a81af85e550352e5e476">SUPERBRICK_SIZE</a>);</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    uint16_t sbz = (uint16_t)(sz / <a class="code hl_define" href="world_8h.html#a5a1f537b11f1a81af85e550352e5e476">SUPERBRICK_SIZE</a>);</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keywordtype">size_t</span> superbrick_count = (size_t)sbx * sby * sbz;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    uint8_t *blocks = <a class="code hl_function" href="arena_8c.html#a94ab311abb21741fd345802118a2771b">arena_alloc</a>(a, block_count, 4096);</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    uint64_t *bricks = <a class="code hl_function" href="arena_8c.html#a94ab311abb21741fd345802118a2771b">arena_alloc</a>(a, brick_count * <span class="keyword">sizeof</span>(uint64_t), 64);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    uint64_t *superbricks = <a class="code hl_function" href="arena_8c.html#a94ab311abb21741fd345802118a2771b">arena_alloc</a>(a, superbrick_count * <span class="keyword">sizeof</span>(uint64_t), 64);</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordflow">if</span> (!blocks || !bricks || !superbricks) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; block_count; i++) blocks[i] = 0;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; brick_count; i++) bricks[i] = 0;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; superbrick_count; i++) superbricks[i] = 0;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    w-&gt;<a class="code hl_variable" href="structWorld.html#affae3972d72dac3887187f81e039ad6e">sx</a> = sx;  w-&gt;<a class="code hl_variable" href="structWorld.html#ac6ce9b21151a683f405b63a1f81453f6">sy</a> = sy;  w-&gt;<a class="code hl_variable" href="structWorld.html#a3e370a39782d45436b5b3cc9576bd0bb">sz</a> = sz;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    w-&gt;<a class="code hl_variable" href="structWorld.html#a340ceda755aaa3b44ac12b875a42b484">bx</a> = bx;  w-&gt;<a class="code hl_variable" href="structWorld.html#a1d196aefa8a3757c3e0596766273d606">by</a> = by;  w-&gt;<a class="code hl_variable" href="structWorld.html#a9097e8d6de2147841fe35459a1cf81e5">bz</a> = bz;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    w-&gt;<a class="code hl_variable" href="structWorld.html#a9bff3bc56865d89f7498687338e552db">sbx</a> = sbx; w-&gt;<a class="code hl_variable" href="structWorld.html#a14835c3a35a9c9097e8f2fe9d65c141d">sby</a> = sby; w-&gt;<a class="code hl_variable" href="structWorld.html#a2a57425f0e15cdee91ccd5af6b73e9f3">sbz</a> = sbz;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    w-&gt;<a class="code hl_variable" href="structWorld.html#a9a53a64fbd5db34ba567eb7f933e452e">top</a> = 0;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    w-&gt;<a class="code hl_variable" href="structWorld.html#aceca9d586e93446bccdd674491bc539c">blocks</a> = blocks;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    w-&gt;<a class="code hl_variable" href="structWorld.html#a6865f845b7d4efb4b7e078cc651696ce">bricks</a> = bricks;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    w-&gt;<a class="code hl_variable" href="structWorld.html#ac0f488e1ae0b23e61508eb5427fc8827">superbricks</a> = superbricks;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>}</div>
+</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="foldopen" id="foldopen00037" data-start="{" data-end="}">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="world_8h.html#ab225d2cefffbb5105cb799aa7eefa75a">   37</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a">world_set</a>(<a class="code hl_struct" href="structWorld.html">World</a> *w, <span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, <span class="keywordtype">int</span> z, uint8_t block) {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordflow">if</span> ((<span class="keywordtype">unsigned</span>)x &gt;= (<span class="keywordtype">unsigned</span>)w-&gt;<a class="code hl_variable" href="structWorld.html#affae3972d72dac3887187f81e039ad6e">sx</a> ||</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        (<span class="keywordtype">unsigned</span>)y &gt;= (<span class="keywordtype">unsigned</span>)w-&gt;<a class="code hl_variable" href="structWorld.html#ac6ce9b21151a683f405b63a1f81453f6">sy</a> ||</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        (<span class="keywordtype">unsigned</span>)z &gt;= (<span class="keywordtype">unsigned</span>)w-&gt;<a class="code hl_variable" href="structWorld.html#a3e370a39782d45436b5b3cc9576bd0bb">sz</a>) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordflow">if</span> (block != 0 &amp;&amp; (uint16_t)(z + 1) &gt; w-&gt;<a class="code hl_variable" href="structWorld.html#a9a53a64fbd5db34ba567eb7f933e452e">top</a>) w-&gt;<a class="code hl_variable" href="structWorld.html#a9a53a64fbd5db34ba567eb7f933e452e">top</a> = (uint16_t)(z + 1);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordtype">size_t</span> index = <a class="code hl_function" href="world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f">world_block_index</a>(w, x, y, z);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    w-&gt;<a class="code hl_variable" href="structWorld.html#aceca9d586e93446bccdd674491bc539c">blocks</a>[index] = block;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordtype">size_t</span> brick_index = index &gt;&gt; 6;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordtype">int</span> bit = (int)(index &amp; 63);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    uint64_t bit_mask = (uint64_t)1 &lt;&lt; bit;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    uint64_t old_mask = w-&gt;<a class="code hl_variable" href="structWorld.html#a6865f845b7d4efb4b7e078cc651696ce">bricks</a>[brick_index];</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    uint64_t new_mask = block != 0 ? old_mask | bit_mask : old_mask &amp; ~bit_mask;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    w-&gt;<a class="code hl_variable" href="structWorld.html#a6865f845b7d4efb4b7e078cc651696ce">bricks</a>[brick_index] = new_mask;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="comment">/* Большой кирпич меняется только при переходе малого из пустого в непустой или обратно. */</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordflow">if</span> ((old_mask == 0) == (new_mask == 0)) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordtype">size_t</span> superbrick_index = brick_index &gt;&gt; 6;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordtype">int</span> superbit = (int)(brick_index &amp; 63);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    uint64_t superbit_mask = (uint64_t)1 &lt;&lt; superbit;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordflow">if</span> (new_mask != 0) w-&gt;<a class="code hl_variable" href="structWorld.html#ac0f488e1ae0b23e61508eb5427fc8827">superbricks</a>[superbrick_index] |= superbit_mask;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">else</span>               w-&gt;<a class="code hl_variable" href="structWorld.html#ac0f488e1ae0b23e61508eb5427fc8827">superbricks</a>[superbrick_index] &amp;= ~superbit_mask;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>}</div>
+</div>
+<div class="ttc" id="aarena_8c_html_a94ab311abb21741fd345802118a2771b"><div class="ttname"><a href="arena_8c.html#a94ab311abb21741fd345802118a2771b">arena_alloc</a></div><div class="ttdeci">void * arena_alloc(Arena *a, size_t n, size_t align)</div><div class="ttdoc">Выделяет n байт из арены с заданным выравниванием.</div><div class="ttdef"><b>Definition</b> <a href="arena_8c_source.html#l00026">arena.c:26</a></div></div>
+<div class="ttc" id="astructArena_html"><div class="ttname"><a href="structArena.html">Arena</a></div><div class="ttdef"><b>Definition</b> <a href="arena_8h_source.html#l00008">arena.h:8</a></div></div>
+<div class="ttc" id="astructWorld_html"><div class="ttname"><a href="structWorld.html">World</a></div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00017">world.h:17</a></div></div>
+<div class="ttc" id="astructWorld_html_a14835c3a35a9c9097e8f2fe9d65c141d"><div class="ttname"><a href="structWorld.html#a14835c3a35a9c9097e8f2fe9d65c141d">World::sby</a></div><div class="ttdeci">uint16_t sby</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00020">world.h:20</a></div></div>
+<div class="ttc" id="astructWorld_html_a1d196aefa8a3757c3e0596766273d606"><div class="ttname"><a href="structWorld.html#a1d196aefa8a3757c3e0596766273d606">World::by</a></div><div class="ttdeci">uint16_t by</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00019">world.h:19</a></div></div>
+<div class="ttc" id="astructWorld_html_a2a57425f0e15cdee91ccd5af6b73e9f3"><div class="ttname"><a href="structWorld.html#a2a57425f0e15cdee91ccd5af6b73e9f3">World::sbz</a></div><div class="ttdeci">uint16_t sbz</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00020">world.h:20</a></div></div>
+<div class="ttc" id="astructWorld_html_a340ceda755aaa3b44ac12b875a42b484"><div class="ttname"><a href="structWorld.html#a340ceda755aaa3b44ac12b875a42b484">World::bx</a></div><div class="ttdeci">uint16_t bx</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00019">world.h:19</a></div></div>
+<div class="ttc" id="astructWorld_html_a3e370a39782d45436b5b3cc9576bd0bb"><div class="ttname"><a href="structWorld.html#a3e370a39782d45436b5b3cc9576bd0bb">World::sz</a></div><div class="ttdeci">uint16_t sz</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00018">world.h:18</a></div></div>
+<div class="ttc" id="astructWorld_html_a6865f845b7d4efb4b7e078cc651696ce"><div class="ttname"><a href="structWorld.html#a6865f845b7d4efb4b7e078cc651696ce">World::bricks</a></div><div class="ttdeci">uint64_t * bricks</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00023">world.h:23</a></div></div>
+<div class="ttc" id="astructWorld_html_a9097e8d6de2147841fe35459a1cf81e5"><div class="ttname"><a href="structWorld.html#a9097e8d6de2147841fe35459a1cf81e5">World::bz</a></div><div class="ttdeci">uint16_t bz</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00019">world.h:19</a></div></div>
+<div class="ttc" id="astructWorld_html_a9a53a64fbd5db34ba567eb7f933e452e"><div class="ttname"><a href="structWorld.html#a9a53a64fbd5db34ba567eb7f933e452e">World::top</a></div><div class="ttdeci">uint16_t top</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00021">world.h:21</a></div></div>
+<div class="ttc" id="astructWorld_html_a9bff3bc56865d89f7498687338e552db"><div class="ttname"><a href="structWorld.html#a9bff3bc56865d89f7498687338e552db">World::sbx</a></div><div class="ttdeci">uint16_t sbx</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00020">world.h:20</a></div></div>
+<div class="ttc" id="astructWorld_html_ac0f488e1ae0b23e61508eb5427fc8827"><div class="ttname"><a href="structWorld.html#ac0f488e1ae0b23e61508eb5427fc8827">World::superbricks</a></div><div class="ttdeci">uint64_t * superbricks</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00024">world.h:24</a></div></div>
+<div class="ttc" id="astructWorld_html_ac6ce9b21151a683f405b63a1f81453f6"><div class="ttname"><a href="structWorld.html#ac6ce9b21151a683f405b63a1f81453f6">World::sy</a></div><div class="ttdeci">uint16_t sy</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00018">world.h:18</a></div></div>
+<div class="ttc" id="astructWorld_html_aceca9d586e93446bccdd674491bc539c"><div class="ttname"><a href="structWorld.html#aceca9d586e93446bccdd674491bc539c">World::blocks</a></div><div class="ttdeci">uint8_t * blocks</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00022">world.h:22</a></div></div>
+<div class="ttc" id="astructWorld_html_affae3972d72dac3887187f81e039ad6e"><div class="ttname"><a href="structWorld.html#affae3972d72dac3887187f81e039ad6e">World::sx</a></div><div class="ttdeci">uint16_t sx</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00018">world.h:18</a></div></div>
+<div class="ttc" id="aworld_8c_html_aa8a0b753cec98ab9e83b248322bbc69e"><div class="ttname"><a href="world_8c.html#aa8a0b753cec98ab9e83b248322bbc69e">world_init</a></div><div class="ttdeci">bool world_init(World *w, Arena *a, uint16_t sx, uint16_t sy, uint16_t sz)</div><div class="ttdoc">Выделяет память под мир в арене (всё нули: весь мир - воздух).</div><div class="ttdef"><b>Definition</b> <a href="world_8c_source.html#l00003">world.c:3</a></div></div>
+<div class="ttc" id="aworld_8c_html_ab225d2cefffbb5105cb799aa7eefa75a"><div class="ttname"><a href="world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a">world_set</a></div><div class="ttdeci">void world_set(World *w, int x, int y, int z, uint8_t block)</div><div class="ttdoc">Записывает блок (и обновляет маски обоих уровней кирпичей); вне границ мира ничего не делает.</div><div class="ttdef"><b>Definition</b> <a href="world_8c_source.html#l00037">world.c:37</a></div></div>
+<div class="ttc" id="aworld_8h_html"><div class="ttname"><a href="world_8h.html">world.h</a></div></div>
+<div class="ttc" id="aworld_8h_html_a2b14d25860b0d1e261112065268b47c5"><div class="ttname"><a href="world_8h.html#a2b14d25860b0d1e261112065268b47c5">BRICK_SIZE</a></div><div class="ttdeci">#define BRICK_SIZE</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00009">world.h:9</a></div></div>
+<div class="ttc" id="aworld_8h_html_a5a1f537b11f1a81af85e550352e5e476"><div class="ttname"><a href="world_8h.html#a5a1f537b11f1a81af85e550352e5e476">SUPERBRICK_SIZE</a></div><div class="ttdeci">#define SUPERBRICK_SIZE</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00013">world.h:13</a></div></div>
+<div class="ttc" id="aworld_8h_html_a896ad1ee13622c87e9fb348a64c86c5f"><div class="ttname"><a href="world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f">world_block_index</a></div><div class="ttdeci">static size_t world_block_index(const World *w, int x, int y, int z)</div><div class="ttdoc">Индекс блока по координатам блока (в пределах мира).</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00051">world.h:51</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

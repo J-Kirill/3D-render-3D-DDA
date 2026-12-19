@@ -1,0 +1,534 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>3D-render-3D-DDA: Файл src/texture.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">3D-render-3D-DDA
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#enum-members">Перечисления</a> &#124;
+<a href="#func-members">Функции</a> &#124;
+<a href="#var-members">Переменные</a>  </div>
+  <div class="headertitle"><div class="title">Файл texture.c</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="texture_8h_source.html">include/texture.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="blocks_8h_source.html">include/blocks.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Граф включаемых заголовочных файлов для texture.c:</div>
+<div class="dyncontent">
+<div class="center"><img src="texture_8c__incl.png" border="0" usemap="#asrc_2texture_8c" alt=""/></div>
+<map name="asrc_2texture_8c" id="asrc_2texture_8c">
+<area shape="rect" title=" " alt="" coords="175,5,278,31"/>
+<area shape="rect" title=" " alt="" coords="5,79,72,104"/>
+<area shape="poly" title=" " alt="" coords="197,33,83,76,81,71,196,28"/>
+<area shape="rect" title=" " alt="" coords="97,79,167,104"/>
+<area shape="poly" title=" " alt="" coords="213,33,160,72,157,68,210,29"/>
+<area shape="rect" title=" " alt="" coords="191,79,262,104"/>
+<area shape="poly" title=" " alt="" coords="229,31,229,65,224,65,224,31"/>
+<area shape="rect" href="texture_8h.html" title=" " alt="" coords="286,79,418,104"/>
+<area shape="poly" title=" " alt="" coords="248,28,321,69,318,74,245,33"/>
+<area shape="rect" href="blocks_8h.html" title=" " alt="" coords="442,79,569,104"/>
+<area shape="poly" title=" " alt="" coords="272,28,448,73,446,78,271,33"/>
+<area shape="rect" title=" " alt="" coords="208,225,291,251"/>
+<area shape="poly" title=" " alt="" coords="344,106,306,154,266,215,261,212,302,150,340,103"/>
+<area shape="rect" title=" " alt="" coords="414,225,485,251"/>
+<area shape="poly" title=" " alt="" coords="364,103,401,150,439,212,434,215,396,154,360,106"/>
+<area shape="rect" href="arena_8h.html" title=" " alt="" coords="317,152,387,177"/>
+<area shape="poly" title=" " alt="" coords="355,104,355,138,349,138,349,104"/>
+<area shape="poly" title=" " alt="" coords="337,180,279,219,276,215,334,175"/>
+<area shape="poly" title=" " alt="" coords="369,175,424,215,421,219,366,180"/>
+<area shape="rect" title=" " alt="" coords="315,225,389,251"/>
+<area shape="poly" title=" " alt="" coords="355,178,355,212,349,212,349,178"/>
+</map>
+</div>
+</div>
+<p><a href="texture_8c_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Перечисления</h2></td></tr>
+<tr class="memitem:a99fb83031ce9923c84392b4e92f956b5" id="r_a99fb83031ce9923c84392b4e92f956b5"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <br />
+&#160;&#160;<a class="el" href="texture_8c.html#a99fb83031ce9923c84392b4e92f956b5a93758e093e91af15be1d962b50fe9736">TEX_GRASS_TOP</a>
+, <a class="el" href="texture_8c.html#a99fb83031ce9923c84392b4e92f956b5afde3e396d4f43dd00a58448f5ba89c7b">TEX_GRASS_SIDE</a>
+, <a class="el" href="texture_8c.html#a99fb83031ce9923c84392b4e92f956b5a221019c62a3412bd7dbcdd0740e902ec">TEX_DIRT</a>
+, <a class="el" href="texture_8c.html#a99fb83031ce9923c84392b4e92f956b5a006f66f5c59b9ed7c1c95f8adaae0ad5">TEX_STONE</a>
+, <br />
+&#160;&#160;<a class="el" href="texture_8c.html#a99fb83031ce9923c84392b4e92f956b5af00b80bcb5b4d60ca6a72bb8f8412278">TEX_LOG_SIDE</a>
+, <a class="el" href="texture_8c.html#a99fb83031ce9923c84392b4e92f956b5ab59057d31a2e2128c9dfee89e824862c">TEX_LOG_TOP</a>
+, <a class="el" href="texture_8c.html#a99fb83031ce9923c84392b4e92f956b5a7615fb072faf1f274c2e347b67c8436b">TEX_PLANKS</a>
+, <a class="el" href="texture_8c.html#a99fb83031ce9923c84392b4e92f956b5ab624e33692f31d5d6cc1f80422762ff6">TEX_LEAVES</a>
+, <br />
+&#160;&#160;<a class="el" href="texture_8c.html#a99fb83031ce9923c84392b4e92f956b5a6b4572de367e5908f315dd9a53f0ac60">TEX_SAND</a>
+, <a class="el" href="texture_8c.html#a99fb83031ce9923c84392b4e92f956b5af25660e7bf96d499a42421d603580cb5">TEX_COBBLE</a>
+, <a class="el" href="texture_8c.html#a99fb83031ce9923c84392b4e92f956b5a9b95934424149d033dc69c5dd6d52d85">TEX_BRICKS</a>
+, <a class="el" href="texture_8c.html#a99fb83031ce9923c84392b4e92f956b5a3b1874610c96cab7729f84a5d25aa3f8">TEX_BEDROCK</a>
+, <br />
+&#160;&#160;<a class="el" href="texture_8c.html#a99fb83031ce9923c84392b4e92f956b5adfe045e0afe371d5d1e049cbefede069">TEX_COUNT</a>
+<br />
+ }</td></tr>
+<tr class="separator:a99fb83031ce9923c84392b4e92f956b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a98e20e5cada892b2723dcabe920b81ad" id="r_a98e20e5cada892b2723dcabe920b81ad"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="texture_8c.html#a98e20e5cada892b2723dcabe920b81ad">set_block_faces</a> (<a class="el" href="structTextureSet.html">TextureSet</a> *set, int block, int top, int side, int bottom)</td></tr>
+<tr class="memdesc:a98e20e5cada892b2723dcabe920b81ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Задаёт текстуры граней блока: сверху, сбоку, снизу (номера из enum TEX_*).  <br /></td></tr>
+<tr class="separator:a98e20e5cada892b2723dcabe920b81ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab256555739af43486410405225226e70" id="r_ab256555739af43486410405225226e70"><td class="memItemLeft" align="right" valign="top">static uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="texture_8c.html#ab256555739af43486410405225226e70">read_u16</a> (const uint8_t *p)</td></tr>
+<tr class="separator:ab256555739af43486410405225226e70"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a864b65c83fce0f574a053f9d95568de8" id="r_a864b65c83fce0f574a053f9d95568de8"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="texture_8c.html#a864b65c83fce0f574a053f9d95568de8">read_u32</a> (const uint8_t *p)</td></tr>
+<tr class="separator:a864b65c83fce0f574a053f9d95568de8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8e4397f3315b772cc33f5902546598f" id="r_ab8e4397f3315b772cc33f5902546598f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="texture_8c.html#ab8e4397f3315b772cc33f5902546598f">texture_load_bmp</a> (<a class="el" href="structTexture.html">Texture</a> *tex, <a class="el" href="structArena.html">Arena</a> *arena, const char *path)</td></tr>
+<tr class="memdesc:ab8e4397f3315b772cc33f5902546598f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Загружает BMP (несжатый, 24 или 32 бита на пиксель) в арену.  <br /></td></tr>
+<tr class="separator:ab8e4397f3315b772cc33f5902546598f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a19fbc8aba66557286bfe6efcadedd247" id="r_a19fbc8aba66557286bfe6efcadedd247"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="texture_8c.html#a19fbc8aba66557286bfe6efcadedd247">textures_init</a> (<a class="el" href="structTextureSet.html">TextureSet</a> *set, <a class="el" href="structArena.html">Arena</a> *arena, const char *dir)</td></tr>
+<tr class="memdesc:a19fbc8aba66557286bfe6efcadedd247"><td class="mdescLeft">&#160;</td><td class="mdescRight">Загружает все текстуры игры из папки и заполняет таблицу блоков.  <br /></td></tr>
+<tr class="separator:a19fbc8aba66557286bfe6efcadedd247"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Переменные</h2></td></tr>
+<tr class="memitem:a71bd33692de504806b6b335a82e11e91" id="r_a71bd33692de504806b6b335a82e11e91"><td class="memItemLeft" align="right" valign="top">static const char *const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="texture_8c.html#a71bd33692de504806b6b335a82e11e91">texture_files</a> [<a class="el" href="texture_8c.html#a99fb83031ce9923c84392b4e92f956b5adfe045e0afe371d5d1e049cbefede069">TEX_COUNT</a>]</td></tr>
+<tr class="separator:a71bd33692de504806b6b335a82e11e91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Перечисления</h2>
+<a id="a99fb83031ce9923c84392b4e92f956b5" name="a99fb83031ce9923c84392b4e92f956b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99fb83031ce9923c84392b4e92f956b5">&#9670;&#160;</a></span>anonymous enum</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Индексы текстур в наборе (порядок совпадает с массивом texture_files). </p>
+<table class="fieldtable">
+<tr><th colspan="2">Элементы перечислений</th></tr><tr><td class="fieldname"><a id="a99fb83031ce9923c84392b4e92f956b5a93758e093e91af15be1d962b50fe9736" name="a99fb83031ce9923c84392b4e92f956b5a93758e093e91af15be1d962b50fe9736"></a>TEX_GRASS_TOP&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a99fb83031ce9923c84392b4e92f956b5afde3e396d4f43dd00a58448f5ba89c7b" name="a99fb83031ce9923c84392b4e92f956b5afde3e396d4f43dd00a58448f5ba89c7b"></a>TEX_GRASS_SIDE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a99fb83031ce9923c84392b4e92f956b5a221019c62a3412bd7dbcdd0740e902ec" name="a99fb83031ce9923c84392b4e92f956b5a221019c62a3412bd7dbcdd0740e902ec"></a>TEX_DIRT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a99fb83031ce9923c84392b4e92f956b5a006f66f5c59b9ed7c1c95f8adaae0ad5" name="a99fb83031ce9923c84392b4e92f956b5a006f66f5c59b9ed7c1c95f8adaae0ad5"></a>TEX_STONE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a99fb83031ce9923c84392b4e92f956b5af00b80bcb5b4d60ca6a72bb8f8412278" name="a99fb83031ce9923c84392b4e92f956b5af00b80bcb5b4d60ca6a72bb8f8412278"></a>TEX_LOG_SIDE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a99fb83031ce9923c84392b4e92f956b5ab59057d31a2e2128c9dfee89e824862c" name="a99fb83031ce9923c84392b4e92f956b5ab59057d31a2e2128c9dfee89e824862c"></a>TEX_LOG_TOP&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a99fb83031ce9923c84392b4e92f956b5a7615fb072faf1f274c2e347b67c8436b" name="a99fb83031ce9923c84392b4e92f956b5a7615fb072faf1f274c2e347b67c8436b"></a>TEX_PLANKS&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a99fb83031ce9923c84392b4e92f956b5ab624e33692f31d5d6cc1f80422762ff6" name="a99fb83031ce9923c84392b4e92f956b5ab624e33692f31d5d6cc1f80422762ff6"></a>TEX_LEAVES&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a99fb83031ce9923c84392b4e92f956b5a6b4572de367e5908f315dd9a53f0ac60" name="a99fb83031ce9923c84392b4e92f956b5a6b4572de367e5908f315dd9a53f0ac60"></a>TEX_SAND&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a99fb83031ce9923c84392b4e92f956b5af25660e7bf96d499a42421d603580cb5" name="a99fb83031ce9923c84392b4e92f956b5af25660e7bf96d499a42421d603580cb5"></a>TEX_COBBLE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a99fb83031ce9923c84392b4e92f956b5a9b95934424149d033dc69c5dd6d52d85" name="a99fb83031ce9923c84392b4e92f956b5a9b95934424149d033dc69c5dd6d52d85"></a>TEX_BRICKS&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a99fb83031ce9923c84392b4e92f956b5a3b1874610c96cab7729f84a5d25aa3f8" name="a99fb83031ce9923c84392b4e92f956b5a3b1874610c96cab7729f84a5d25aa3f8"></a>TEX_BEDROCK&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a99fb83031ce9923c84392b4e92f956b5adfe045e0afe371d5d1e049cbefede069" name="a99fb83031ce9923c84392b4e92f956b5adfe045e0afe371d5d1e049cbefede069"></a>TEX_COUNT&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00008">8</a></p>
+
+</div>
+</div>
+<h2 class="groupheader">Функции</h2>
+<a id="ab256555739af43486410405225226e70" name="ab256555739af43486410405225226e70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab256555739af43486410405225226e70">&#9670;&#160;</a></span>read_u16()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static uint16_t read_u16 </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00026">26</a></p>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="texture_8c_ab256555739af43486410405225226e70_icgraph.png" border="0" usemap="#atexture_8c_ab256555739af43486410405225226e70_icgraph" alt=""/></div>
+<map name="atexture_8c_ab256555739af43486410405225226e70_icgraph" id="atexture_8c_ab256555739af43486410405225226e70_icgraph">
+<area shape="rect" title=" " alt="" coords="448,5,531,31"/>
+<area shape="rect" href="texture_8c.html#ab8e4397f3315b772cc33f5902546598f" title="Загружает BMP (несжатый, 24 или 32 бита на пиксель) в арену." alt="" coords="260,5,400,31"/>
+<area shape="poly" title=" " alt="" coords="434,21,400,21,400,15,434,15"/>
+<area shape="rect" href="texture_8c.html#a19fbc8aba66557286bfe6efcadedd247" title="Загружает все текстуры игры из папки и заполняет таблицу блоков." alt="" coords="108,5,212,31"/>
+<area shape="poly" title=" " alt="" coords="246,21,212,21,212,15,246,15"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a864b65c83fce0f574a053f9d95568de8" name="a864b65c83fce0f574a053f9d95568de8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a864b65c83fce0f574a053f9d95568de8">&#9670;&#160;</a></span>read_u32()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static uint32_t read_u32 </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00027">27</a></p>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="texture_8c_a864b65c83fce0f574a053f9d95568de8_icgraph.png" border="0" usemap="#atexture_8c_a864b65c83fce0f574a053f9d95568de8_icgraph" alt=""/></div>
+<map name="atexture_8c_a864b65c83fce0f574a053f9d95568de8_icgraph" id="atexture_8c_a864b65c83fce0f574a053f9d95568de8_icgraph">
+<area shape="rect" title=" " alt="" coords="448,5,531,31"/>
+<area shape="rect" href="texture_8c.html#ab8e4397f3315b772cc33f5902546598f" title="Загружает BMP (несжатый, 24 или 32 бита на пиксель) в арену." alt="" coords="260,5,400,31"/>
+<area shape="poly" title=" " alt="" coords="434,21,400,21,400,15,434,15"/>
+<area shape="rect" href="texture_8c.html#a19fbc8aba66557286bfe6efcadedd247" title="Загружает все текстуры игры из папки и заполняет таблицу блоков." alt="" coords="108,5,212,31"/>
+<area shape="poly" title=" " alt="" coords="246,21,212,21,212,15,246,15"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a98e20e5cada892b2723dcabe920b81ad" name="a98e20e5cada892b2723dcabe920b81ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98e20e5cada892b2723dcabe920b81ad">&#9670;&#160;</a></span>set_block_faces()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void set_block_faces </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structTextureSet.html">TextureSet</a> *&#160;</td>
+          <td class="paramname"><em>set</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>block</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>top</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>side</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>bottom</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Задаёт текстуры граней блока: сверху, сбоку, снизу (номера из enum TEX_*). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00019">19</a></p>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="texture_8c_a98e20e5cada892b2723dcabe920b81ad_icgraph.png" border="0" usemap="#atexture_8c_a98e20e5cada892b2723dcabe920b81ad_icgraph" alt=""/></div>
+<map name="atexture_8c_a98e20e5cada892b2723dcabe920b81ad_icgraph" id="atexture_8c_a98e20e5cada892b2723dcabe920b81ad_icgraph">
+<area shape="rect" title="Задаёт текстуры граней блока: сверху, сбоку, снизу (номера из enum TEX_*)." alt="" coords="260,5,387,31"/>
+<area shape="rect" href="texture_8c.html#a19fbc8aba66557286bfe6efcadedd247" title="Загружает все текстуры игры из папки и заполняет таблицу блоков." alt="" coords="108,5,212,31"/>
+<area shape="poly" title=" " alt="" coords="246,21,212,21,212,15,246,15"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ab8e4397f3315b772cc33f5902546598f" name="ab8e4397f3315b772cc33f5902546598f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8e4397f3315b772cc33f5902546598f">&#9670;&#160;</a></span>texture_load_bmp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool texture_load_bmp </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structTexture.html">Texture</a> *&#160;</td>
+          <td class="paramname"><em>tex</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structArena.html">Arena</a> *&#160;</td>
+          <td class="paramname"><em>arena</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>path</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Загружает BMP (несжатый, 24 или 32 бита на пиксель) в арену. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">tex</td><td>[out] результат </td></tr>
+    <tr><td class="paramname">arena</td><td>арена, из которой берётся память под пиксели </td></tr>
+    <tr><td class="paramname">path</td><td>путь к файлу </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>true при успехе; при ошибке в stderr пишется причина </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00031">31</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="texture_8c_ab8e4397f3315b772cc33f5902546598f_cgraph.png" border="0" usemap="#atexture_8c_ab8e4397f3315b772cc33f5902546598f_cgraph" alt=""/></div>
+<map name="atexture_8c_ab8e4397f3315b772cc33f5902546598f_cgraph" id="atexture_8c_ab8e4397f3315b772cc33f5902546598f_cgraph">
+<area shape="rect" title="Загружает BMP (несжатый, 24 или 32 бита на пиксель) в арену." alt="" coords="5,55,145,80"/>
+<area shape="rect" href="arena_8c.html#a94ab311abb21741fd345802118a2771b" title="Выделяет n байт из арены с заданным выравниванием." alt="" coords="193,5,291,31"/>
+<area shape="poly" title=" " alt="" coords="118,52,184,32,186,37,120,57"/>
+<area shape="rect" href="texture_8c.html#ab256555739af43486410405225226e70" title=" " alt="" coords="201,55,283,80"/>
+<area shape="poly" title=" " alt="" coords="146,65,187,65,187,70,146,70"/>
+<area shape="rect" href="texture_8c.html#a864b65c83fce0f574a053f9d95568de8" title=" " alt="" coords="201,104,283,129"/>
+<area shape="poly" title=" " alt="" coords="120,77,188,98,186,103,118,83"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="texture_8c_ab8e4397f3315b772cc33f5902546598f_icgraph.png" border="0" usemap="#atexture_8c_ab8e4397f3315b772cc33f5902546598f_icgraph" alt=""/></div>
+<map name="atexture_8c_ab8e4397f3315b772cc33f5902546598f_icgraph" id="atexture_8c_ab8e4397f3315b772cc33f5902546598f_icgraph">
+<area shape="rect" title="Загружает BMP (несжатый, 24 или 32 бита на пиксель) в арену." alt="" coords="260,5,400,31"/>
+<area shape="rect" href="texture_8c.html#a19fbc8aba66557286bfe6efcadedd247" title="Загружает все текстуры игры из папки и заполняет таблицу блоков." alt="" coords="108,5,212,31"/>
+<area shape="poly" title=" " alt="" coords="246,21,212,21,212,15,246,15"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a19fbc8aba66557286bfe6efcadedd247" name="a19fbc8aba66557286bfe6efcadedd247"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19fbc8aba66557286bfe6efcadedd247">&#9670;&#160;</a></span>textures_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool textures_init </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structTextureSet.html">TextureSet</a> *&#160;</td>
+          <td class="paramname"><em>set</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structArena.html">Arena</a> *&#160;</td>
+          <td class="paramname"><em>arena</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>dir</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Загружает все текстуры игры из папки и заполняет таблицу блоков. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">set</td><td>[out] набор текстур </td></tr>
+    <tr><td class="paramname">arena</td><td>арена для пикселей </td></tr>
+    <tr><td class="paramname">dir</td><td>папка с файлами .bmp (без завершающего слэша) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>true, если загрузились все текстуры </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00097">97</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="texture_8c_a19fbc8aba66557286bfe6efcadedd247_cgraph.png" border="0" usemap="#atexture_8c_a19fbc8aba66557286bfe6efcadedd247_cgraph" alt=""/></div>
+<map name="atexture_8c_a19fbc8aba66557286bfe6efcadedd247_cgraph" id="atexture_8c_a19fbc8aba66557286bfe6efcadedd247_cgraph">
+<area shape="rect" title="Загружает все текстуры игры из папки и заполняет таблицу блоков." alt="" coords="5,31,109,56"/>
+<area shape="rect" href="texture_8c.html#a98e20e5cada892b2723dcabe920b81ad" title="Задаёт текстуры граней блока: сверху, сбоку, снизу (номера из enum TEX_*)." alt="" coords="164,5,291,31"/>
+<area shape="poly" title=" " alt="" coords="109,33,150,27,151,32,110,38"/>
+<area shape="rect" href="texture_8c.html#ab8e4397f3315b772cc33f5902546598f" title="Загружает BMP (несжатый, 24 или 32 бита на пиксель) в арену." alt="" coords="157,55,297,80"/>
+<area shape="poly" title=" " alt="" coords="110,48,144,53,143,58,109,53"/>
+<area shape="rect" href="arena_8c.html#a94ab311abb21741fd345802118a2771b" title="Выделяет n байт из арены с заданным выравниванием." alt="" coords="345,5,443,31"/>
+<area shape="poly" title=" " alt="" coords="270,52,336,32,338,37,272,57"/>
+<area shape="rect" href="texture_8c.html#ab256555739af43486410405225226e70" title=" " alt="" coords="353,55,435,80"/>
+<area shape="poly" title=" " alt="" coords="298,65,339,65,339,70,298,70"/>
+<area shape="rect" href="texture_8c.html#a864b65c83fce0f574a053f9d95568de8" title=" " alt="" coords="353,104,435,129"/>
+<area shape="poly" title=" " alt="" coords="272,77,340,98,338,103,270,83"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="texture_8c_a19fbc8aba66557286bfe6efcadedd247_icgraph.png" border="0" usemap="#atexture_8c_a19fbc8aba66557286bfe6efcadedd247_icgraph" alt=""/></div>
+<map name="atexture_8c_a19fbc8aba66557286bfe6efcadedd247_icgraph" id="atexture_8c_a19fbc8aba66557286bfe6efcadedd247_icgraph">
+<area shape="rect" title="Загружает все текстуры игры из папки и заполняет таблицу блоков." alt="" coords="108,5,212,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<h2 class="groupheader">Переменные</h2>
+<a id="a71bd33692de504806b6b335a82e11e91" name="a71bd33692de504806b6b335a82e11e91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71bd33692de504806b6b335a82e11e91">&#9670;&#160;</a></span>texture_files</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* const texture_files[<a class="el" href="texture_8c.html#a99fb83031ce9923c84392b4e92f956b5adfe045e0afe371d5d1e049cbefede069">TEX_COUNT</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Инициализатор</b><div class="fragment"><div class="line">= {</div>
+<div class="line">    <span class="stringliteral">&quot;grass_top.bmp&quot;</span>, <span class="stringliteral">&quot;grass_side.bmp&quot;</span>, <span class="stringliteral">&quot;dirt.bmp&quot;</span>, <span class="stringliteral">&quot;stone.bmp&quot;</span>, <span class="stringliteral">&quot;log_side.bmp&quot;</span>, <span class="stringliteral">&quot;log_top.bmp&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;planks.bmp&quot;</span>, <span class="stringliteral">&quot;leaves.bmp&quot;</span>, <span class="stringliteral">&quot;sand.bmp&quot;</span>, <span class="stringliteral">&quot;cobblestone.bmp&quot;</span>, <span class="stringliteral">&quot;bricks.bmp&quot;</span>, <span class="stringliteral">&quot;bedrock.bmp&quot;</span></div>
+<div class="line">}</div>
+</div><!-- fragment -->
+<p class="definition">См. определение в файле <a class="el" href="texture_8c_source.html">texture.c</a> строка <a class="el" href="texture_8c_source.html#l00013">13</a></p>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<map id="src/include/raycast.h" name="src/include/raycast.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="199,5,355,31"/>
+<area shape="rect" id="Node000002" href="$render_8h.html" title=" " alt="" coords="127,79,277,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="257,42,216,80,212,77,253,38"/>
+<area shape="rect" id="Node000010" href="$raycast_8c.html" title=" " alt="" coords="301,79,405,104"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="301,38,342,76,338,80,297,42"/>
+<area shape="rect" id="Node000003" href="$hud_8c.html" title=" " alt="" coords="34,152,114,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="171,113,96,154,94,149,168,108"/>
+<area shape="rect" id="Node000004" href="$interact_8h.html" title=" " alt="" coords="5,225,164,251"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="186,117,96,227,92,223,182,113"/>
+<area shape="rect" id="Node000006" href="$main_8c.html" title="Точка входа: окно SDL2, кадровый буфер, мир, игрок и главный цикл." alt="" coords="160,299,249,324"/>
+<area shape="poly" id="edge10_Node000002_Node000006" title=" " alt="" coords="205,118,207,298,202,298,200,118"/>
+<area shape="rect" id="Node000007" href="$player_8h.html" title=" " alt="" coords="240,152,388,177"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="233,109,297,150,294,154,230,114"/>
+<area shape="rect" id="Node000009" href="$render_8c.html" title=" " alt="" coords="412,152,509,177"/>
+<area shape="poly" id="edge11_Node000002_Node000009" title=" " alt="" coords="257,105,419,149,418,154,256,110"/>
+<area shape="rect" id="Node000005" href="$interact_8c.html" title=" " alt="" coords="29,299,135,324"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="86,265,85,299,80,298,81,264"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="117,255,186,296,184,301,115,260"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="265,184,123,228,121,223,263,179"/>
+<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="299,190,216,300,211,297,295,187"/>
+<area shape="rect" id="Node000008" href="$player_8c.html" title=" " alt="" coords="290,225,386,251"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="325,189,337,224,332,226,320,191"/>
+</map>

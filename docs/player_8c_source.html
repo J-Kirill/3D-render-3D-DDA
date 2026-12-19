@@ -1,0 +1,252 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>3D-render-3D-DDA: Исходный файл src/player.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">3D-render-3D-DDA
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">player.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="player_8c.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &lt;math.h&gt;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &lt;SDL2/SDL.h&gt;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="player_8h.html">include/player.h</a>&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno"><a class="line" href="player_8c.html#aece71a7083e83bb6c4f063e157569a29">    5</a></span><span class="preprocessor">#define PLAYER_RADIUS  0.3f    </span><span class="comment">/* половина ширины тела по X и Y, блоков */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno"><a class="line" href="player_8c.html#a2712b06fd52f25adca031d05c3e0c09b">    6</a></span><span class="preprocessor">#define PLAYER_HEIGHT  1.8f    </span><span class="comment">/* высота тела */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="player_8c.html#ae65355c15f90f3cbe7570610a1f73b6f">    7</a></span><span class="preprocessor">#define EYE_HEIGHT     1.62f   </span><span class="comment">/* высота глаз над ногами */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="player_8c.html#ad73b28bd01b01fc40fe385c789c9b36d">    8</a></span><span class="preprocessor">#define WALK_SPEED     5.5f    </span><span class="comment">/* блоков в секунду */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="player_8c.html#ae68941f931e666b0822f2613e215baa4">    9</a></span><span class="preprocessor">#define SPRINT_SPEED   9.5f    </span><span class="comment">/* с зажатым Ctrl */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="player_8c.html#aee3cf4d5bab77862b1dc6d22c47428fb">   10</a></span><span class="preprocessor">#define FLY_SPEED      60.0f</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="player_8c.html#a6801baa546c6112d19eb095111d24720">   11</a></span><span class="preprocessor">#define GRAVITY        25.0f   </span><span class="comment">/* ускорение вниз, блоков/с^2 */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="player_8c.html#abc7556ca8fd1db5c1b2e2c0b0cdb533b">   12</a></span><span class="preprocessor">#define JUMP_SPEED     7.5f    </span><span class="comment">/* начальная скорость прыжка */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="player_8c.html#a591d2df5efffb2e6d47bd2e6f8191d69">   13</a></span><span class="preprocessor">#define MAX_FALL_SPEED 40.0f</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="player_8c.html#ac022effeb0c598bf9cf074a539fef12f">   14</a></span><span class="preprocessor">#define MAX_DT         0.05f   </span><span class="comment">/* больше этого кадр не считаем (защита от &quot;телепорта&quot; через стены) */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="player_8c.html#a1860570f568c1893b584246796096c59">   15</a></span><span class="preprocessor">#define SKIN           0.001f  </span><span class="comment">/* маленький зазор, чтобы касание грани не считалось пересечением */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="player_8c.html#aa3a23c7a824a65262f03efc8b3fdfaab">   16</a></span><span class="preprocessor">#define MOUSE_SENS     0.0025f </span><span class="comment">/* радиан на один пиксель сдвига мыши */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="player_8c.html#a94ea3ef35552c29289cb07ab21348795">   17</a></span><span class="preprocessor">#define PITCH_LIMIT    1.5707f </span><span class="comment">/* предел наклона камеры вверх/вниз, радианы (Pi/2)*/</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="foldopen" id="foldopen00022" data-start="{" data-end="}">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="player_8c.html#a31dc91eb8de7629547547323c6b931d7">   22</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="player_8c.html#a31dc91eb8de7629547547323c6b931d7">is_solid</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structWorld.html">World</a> *world, <span class="keywordtype">int</span> cell_x, <span class="keywordtype">int</span> cell_y, <span class="keywordtype">int</span> cell_z) {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordflow">if</span> (cell_x &lt; 0 || cell_y &lt; 0 || cell_z &lt; 0) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keywordflow">if</span> (cell_x &gt;= world-&gt;<a class="code hl_variable" href="structWorld.html#affae3972d72dac3887187f81e039ad6e">sx</a> || cell_y &gt;= world-&gt;<a class="code hl_variable" href="structWorld.html#ac6ce9b21151a683f405b63a1f81453f6">sy</a> || cell_z &gt;= world-&gt;<a class="code hl_variable" href="structWorld.html#a3e370a39782d45436b5b3cc9576bd0bb">sz</a>) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="world_8h.html#aff4670b147e3baf19a45f522119fa4a9">world_get</a>(world, cell_x, cell_y, cell_z) != 0;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>}</div>
+</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="player_8c.html#a643eb4bcf5e0e3b1acc08b65e1cd4764">   32</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="player_8c.html#a643eb4bcf5e0e3b1acc08b65e1cd4764">body_collides</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structWorld.html">World</a> *world, <a class="code hl_struct" href="structVec3.html">Vec3</a> feet) {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keywordtype">int</span> min_x = (int)floorf(feet.<a class="code hl_variable" href="structVec3.html#a2814580e9b9372738c0a61197ea46b51">x</a> - <a class="code hl_define" href="player_8c.html#aece71a7083e83bb6c4f063e157569a29">PLAYER_RADIUS</a>);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordtype">int</span> max_x = (int)floorf(feet.<a class="code hl_variable" href="structVec3.html#a2814580e9b9372738c0a61197ea46b51">x</a> + <a class="code hl_define" href="player_8c.html#aece71a7083e83bb6c4f063e157569a29">PLAYER_RADIUS</a> - <a class="code hl_define" href="player_8c.html#a1860570f568c1893b584246796096c59">SKIN</a>);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordtype">int</span> min_y = (int)floorf(feet.<a class="code hl_variable" href="structVec3.html#abc1d241232cb04aa98217a942402ae68">y</a> - <a class="code hl_define" href="player_8c.html#aece71a7083e83bb6c4f063e157569a29">PLAYER_RADIUS</a>);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordtype">int</span> max_y = (int)floorf(feet.<a class="code hl_variable" href="structVec3.html#abc1d241232cb04aa98217a942402ae68">y</a> + <a class="code hl_define" href="player_8c.html#aece71a7083e83bb6c4f063e157569a29">PLAYER_RADIUS</a> - <a class="code hl_define" href="player_8c.html#a1860570f568c1893b584246796096c59">SKIN</a>);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordtype">int</span> min_z = (int)floorf(feet.<a class="code hl_variable" href="structVec3.html#a64f3f00cd2dd9076999eeb2f05210388">z</a>);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordtype">int</span> max_z = (int)floorf(feet.<a class="code hl_variable" href="structVec3.html#a64f3f00cd2dd9076999eeb2f05210388">z</a> + <a class="code hl_define" href="player_8c.html#a2712b06fd52f25adca031d05c3e0c09b">PLAYER_HEIGHT</a> - <a class="code hl_define" href="player_8c.html#a1860570f568c1893b584246796096c59">SKIN</a>);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> cell_z = min_z; cell_z &lt;= max_z; cell_z++)</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> cell_y = min_y; cell_y &lt;= max_y; cell_y++)</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> cell_x = min_x; cell_x &lt;= max_x; cell_x++)</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                <span class="keywordflow">if</span> (<a class="code hl_function" href="player_8c.html#a31dc91eb8de7629547547323c6b931d7">is_solid</a>(world, cell_x, cell_y, cell_z)) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>}</div>
+</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="}">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="player_8h.html#a66e2cfef56c45408502832e947d2fbd3">   46</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="player_8c.html#a66e2cfef56c45408502832e947d2fbd3">player_overlaps_cell</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structPlayer.html">Player</a> *player, <span class="keywordtype">int</span> cx, <span class="keywordtype">int</span> cy, <span class="keywordtype">int</span> cz) {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordflow">return</span> player-&gt;<a class="code hl_variable" href="structPlayer.html#ac61f18ff0eca5fb1e5dae5ef786af9a7">pos</a>.<a class="code hl_variable" href="structVec3.html#a2814580e9b9372738c0a61197ea46b51">x</a> + <a class="code hl_define" href="player_8c.html#aece71a7083e83bb6c4f063e157569a29">PLAYER_RADIUS</a> &gt; (float)cx &amp;&amp; player-&gt;<a class="code hl_variable" href="structPlayer.html#ac61f18ff0eca5fb1e5dae5ef786af9a7">pos</a>.<a class="code hl_variable" href="structVec3.html#a2814580e9b9372738c0a61197ea46b51">x</a> - <a class="code hl_define" href="player_8c.html#aece71a7083e83bb6c4f063e157569a29">PLAYER_RADIUS</a> &lt; (<span class="keywordtype">float</span>)(cx + 1) &amp;&amp;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>           player-&gt;<a class="code hl_variable" href="structPlayer.html#ac61f18ff0eca5fb1e5dae5ef786af9a7">pos</a>.<a class="code hl_variable" href="structVec3.html#abc1d241232cb04aa98217a942402ae68">y</a> + <a class="code hl_define" href="player_8c.html#aece71a7083e83bb6c4f063e157569a29">PLAYER_RADIUS</a> &gt; (<span class="keywordtype">float</span>)cy &amp;&amp; player-&gt;<a class="code hl_variable" href="structPlayer.html#ac61f18ff0eca5fb1e5dae5ef786af9a7">pos</a>.<a class="code hl_variable" href="structVec3.html#abc1d241232cb04aa98217a942402ae68">y</a> - <a class="code hl_define" href="player_8c.html#aece71a7083e83bb6c4f063e157569a29">PLAYER_RADIUS</a> &lt; (float)(cy + 1) &amp;&amp;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>           player-&gt;<a class="code hl_variable" href="structPlayer.html#ac61f18ff0eca5fb1e5dae5ef786af9a7">pos</a>.<a class="code hl_variable" href="structVec3.html#a64f3f00cd2dd9076999eeb2f05210388">z</a> + <a class="code hl_define" href="player_8c.html#a2712b06fd52f25adca031d05c3e0c09b">PLAYER_HEIGHT</a> &gt; (float)cz &amp;&amp; player-&gt;<a class="code hl_variable" href="structPlayer.html#ac61f18ff0eca5fb1e5dae5ef786af9a7">pos</a>.<a class="code hl_variable" href="structVec3.html#a64f3f00cd2dd9076999eeb2f05210388">z</a> &lt; (<span class="keywordtype">float</span>)(cz + 1);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>}</div>
+</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="}">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="player_8h.html#a9bbdad497aa84ad6f081dfde6efdc3b2">   52</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="player_8c.html#a9bbdad497aa84ad6f081dfde6efdc3b2">player_init</a>(<a class="code hl_struct" href="structPlayer.html">Player</a> *player, <a class="code hl_struct" href="structVec3.html">Vec3</a> feet) {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    player-&gt;<a class="code hl_variable" href="structPlayer.html#ac61f18ff0eca5fb1e5dae5ef786af9a7">pos</a> = feet;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    player-&gt;<a class="code hl_variable" href="structPlayer.html#a4ac44400d53d463b6062437f9ee66702">vel</a> = (<a class="code hl_struct" href="structVec3.html">Vec3</a>){0.0f, 0.0f, 0.0f};</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    player-&gt;<a class="code hl_variable" href="structPlayer.html#a51098c4bc3a16a6c76947828e6f81528">on_ground</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    player-&gt;<a class="code hl_variable" href="structPlayer.html#a93dc54240bcd5bcccb02d340ac156ad6">fly</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>}</div>
+</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="foldopen" id="foldopen00059" data-start="{" data-end="}">
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="player_8h.html#abb963d125e569c970613bf5c17f0ea36">   59</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="player_8c.html#abb963d125e569c970613bf5c17f0ea36">player_update</a>(<a class="code hl_struct" href="structPlayer.html">Player</a> *player, <a class="code hl_struct" href="structCamera.html">Camera</a> *cam, <span class="keyword">const</span> <a class="code hl_struct" href="structWorld.html">World</a> *world, <span class="keywordtype">float</span> dt) {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">if</span> (dt &gt; <a class="code hl_define" href="player_8c.html#ac022effeb0c598bf9cf074a539fef12f">MAX_DT</a>) dt = <a class="code hl_define" href="player_8c.html#ac022effeb0c598bf9cf074a539fef12f">MAX_DT</a>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="comment">/* 1. Поворот камеры мышью (только пока мышь захвачена). */</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordflow">if</span> (SDL_GetRelativeMouseMode()) {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keywordtype">int</span> mouse_dx, mouse_dy;                       <span class="comment">/* сдвиг мыши с прошлого вызова, пиксели */</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        SDL_GetRelativeMouseState(&amp;mouse_dx, &amp;mouse_dy);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        cam-&gt;<a class="code hl_variable" href="structCamera.html#ad76701b22630f2df28a0ae15f0497a3a">yaw</a>   -= mouse_dx * <a class="code hl_define" href="player_8c.html#aa3a23c7a824a65262f03efc8b3fdfaab">MOUSE_SENS</a>;          <span class="comment">/* вправо = по часовой = yaw уменьшается */</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        cam-&gt;<a class="code hl_variable" href="structCamera.html#ab56fcb39f580e8d2159cf2c9c6d9a65a">pitch</a> -= mouse_dy * <a class="code hl_define" href="player_8c.html#aa3a23c7a824a65262f03efc8b3fdfaab">MOUSE_SENS</a>;          <span class="comment">/* вниз (dy &gt; 0) = взгляд вниз */</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="keywordflow">if</span> (cam-&gt;<a class="code hl_variable" href="structCamera.html#ab56fcb39f580e8d2159cf2c9c6d9a65a">pitch</a> &gt;  <a class="code hl_define" href="player_8c.html#a94ea3ef35552c29289cb07ab21348795">PITCH_LIMIT</a>) cam-&gt;<a class="code hl_variable" href="structCamera.html#ab56fcb39f580e8d2159cf2c9c6d9a65a">pitch</a> =  <a class="code hl_define" href="player_8c.html#a94ea3ef35552c29289cb07ab21348795">PITCH_LIMIT</a>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keywordflow">if</span> (cam-&gt;<a class="code hl_variable" href="structCamera.html#ab56fcb39f580e8d2159cf2c9c6d9a65a">pitch</a> &lt; -<a class="code hl_define" href="player_8c.html#a94ea3ef35552c29289cb07ab21348795">PITCH_LIMIT</a>) cam-&gt;<a class="code hl_variable" href="structCamera.html#ab56fcb39f580e8d2159cf2c9c6d9a65a">pitch</a> = -<a class="code hl_define" href="player_8c.html#a94ea3ef35552c29289cb07ab21348795">PITCH_LIMIT</a>;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="comment">/* 2. Желаемое горизонтальное движение*/</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keyword">const</span> Uint8 *keys = SDL_GetKeyboardState(NULL);   <span class="comment">/* keys[код] != 0: клавиша зажата */</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordtype">float</span> forward_x = cosf(cam-&gt;<a class="code hl_variable" href="structCamera.html#ad76701b22630f2df28a0ae15f0497a3a">yaw</a>), forward_y = sinf(cam-&gt;<a class="code hl_variable" href="structCamera.html#ad76701b22630f2df28a0ae15f0497a3a">yaw</a>);    <span class="comment">/* &quot;вперёд&quot; по земле */</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordtype">float</span> right_x   = sinf(cam-&gt;<a class="code hl_variable" href="structCamera.html#ad76701b22630f2df28a0ae15f0497a3a">yaw</a>), right_y   = -cosf(cam-&gt;<a class="code hl_variable" href="structCamera.html#ad76701b22630f2df28a0ae15f0497a3a">yaw</a>);   <span class="comment">/* &quot;вправо&quot; по земле */</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordtype">float</span> wish_x = 0.0f, wish_y = 0.0f;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordflow">if</span> (keys[SDL_SCANCODE_W]) { wish_x += forward_x; wish_y += forward_y; }</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordflow">if</span> (keys[SDL_SCANCODE_S]) { wish_x -= forward_x; wish_y -= forward_y; }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordflow">if</span> (keys[SDL_SCANCODE_D]) { wish_x += right_x;   wish_y += right_y;   }</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordflow">if</span> (keys[SDL_SCANCODE_A]) { wish_x -= right_x;   wish_y -= right_y;   }</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordtype">float</span> wish_len = sqrtf(wish_x * wish_x + wish_y * wish_y);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordflow">if</span> (wish_len &gt; 0.0f) { wish_x /= wish_len; wish_y /= wish_len; }  <span class="comment">/* длина 1 при диагонали */</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordtype">float</span> speed = player-&gt;<a class="code hl_variable" href="structPlayer.html#a93dc54240bcd5bcccb02d340ac156ad6">fly</a> ? <a class="code hl_define" href="player_8c.html#aee3cf4d5bab77862b1dc6d22c47428fb">FLY_SPEED</a></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>                : keys[SDL_SCANCODE_LCTRL] ? <a class="code hl_define" href="player_8c.html#ae68941f931e666b0822f2613e215baa4">SPRINT_SPEED</a> : <a class="code hl_define" href="player_8c.html#ad73b28bd01b01fc40fe385c789c9b36d">WALK_SPEED</a>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    player-&gt;<a class="code hl_variable" href="structPlayer.html#a4ac44400d53d463b6062437f9ee66702">vel</a>.<a class="code hl_variable" href="structVec3.html#a2814580e9b9372738c0a61197ea46b51">x</a> = wish_x * speed;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    player-&gt;<a class="code hl_variable" href="structPlayer.html#a4ac44400d53d463b6062437f9ee66702">vel</a>.<a class="code hl_variable" href="structVec3.html#abc1d241232cb04aa98217a942402ae68">y</a> = wish_y * speed;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="comment">/* 3. Вертикальная скорость. */</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keywordflow">if</span> (player-&gt;<a class="code hl_variable" href="structPlayer.html#a93dc54240bcd5bcccb02d340ac156ad6">fly</a>) {</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keywordtype">float</span> vertical = 0.0f;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keywordflow">if</span> (keys[SDL_SCANCODE_SPACE])  vertical += 1.0f;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keywordflow">if</span> (keys[SDL_SCANCODE_LSHIFT]) vertical -= 1.0f;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        player-&gt;<a class="code hl_variable" href="structPlayer.html#a4ac44400d53d463b6062437f9ee66702">vel</a>.<a class="code hl_variable" href="structVec3.html#a64f3f00cd2dd9076999eeb2f05210388">z</a> = vertical * speed;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        player-&gt;<a class="code hl_variable" href="structPlayer.html#a4ac44400d53d463b6062437f9ee66702">vel</a>.<a class="code hl_variable" href="structVec3.html#a64f3f00cd2dd9076999eeb2f05210388">z</a> -= <a class="code hl_define" href="player_8c.html#a6801baa546c6112d19eb095111d24720">GRAVITY</a> * dt;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="keywordflow">if</span> (player-&gt;<a class="code hl_variable" href="structPlayer.html#a4ac44400d53d463b6062437f9ee66702">vel</a>.<a class="code hl_variable" href="structVec3.html#a64f3f00cd2dd9076999eeb2f05210388">z</a> &lt; -<a class="code hl_define" href="player_8c.html#a591d2df5efffb2e6d47bd2e6f8191d69">MAX_FALL_SPEED</a>) player-&gt;<a class="code hl_variable" href="structPlayer.html#a4ac44400d53d463b6062437f9ee66702">vel</a>.<a class="code hl_variable" href="structVec3.html#a64f3f00cd2dd9076999eeb2f05210388">z</a> = -<a class="code hl_define" href="player_8c.html#a591d2df5efffb2e6d47bd2e6f8191d69">MAX_FALL_SPEED</a>;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">if</span> (player-&gt;<a class="code hl_variable" href="structPlayer.html#a51098c4bc3a16a6c76947828e6f81528">on_ground</a> &amp;&amp; keys[SDL_SCANCODE_SPACE]) player-&gt;<a class="code hl_variable" href="structPlayer.html#a4ac44400d53d463b6062437f9ee66702">vel</a>.<a class="code hl_variable" href="structVec3.html#a64f3f00cd2dd9076999eeb2f05210388">z</a> = <a class="code hl_define" href="player_8c.html#abc7556ca8fd1db5c1b2e2c0b0cdb533b">JUMP_SPEED</a>;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    }</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="comment">/* 4. Перемещение по каждой оси отдельно, при столкновении откатываем</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="comment">          только эту ось, поэтому вдоль стены можно скользить. */</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <a class="code hl_struct" href="structVec3.html">Vec3</a> p = player-&gt;<a class="code hl_variable" href="structPlayer.html#ac61f18ff0eca5fb1e5dae5ef786af9a7">pos</a>;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordtype">float</span> move_x = player-&gt;<a class="code hl_variable" href="structPlayer.html#a4ac44400d53d463b6062437f9ee66702">vel</a>.<a class="code hl_variable" href="structVec3.html#a2814580e9b9372738c0a61197ea46b51">x</a> * dt;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="keywordtype">float</span> move_y = player-&gt;<a class="code hl_variable" href="structPlayer.html#a4ac44400d53d463b6062437f9ee66702">vel</a>.<a class="code hl_variable" href="structVec3.html#abc1d241232cb04aa98217a942402ae68">y</a> * dt;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keywordtype">float</span> move_z = player-&gt;<a class="code hl_variable" href="structPlayer.html#a4ac44400d53d463b6062437f9ee66702">vel</a>.<a class="code hl_variable" href="structVec3.html#a64f3f00cd2dd9076999eeb2f05210388">z</a> * dt;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    player-&gt;<a class="code hl_variable" href="structPlayer.html#a51098c4bc3a16a6c76947828e6f81528">on_ground</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    p.<a class="code hl_variable" href="structVec3.html#a2814580e9b9372738c0a61197ea46b51">x</a> += move_x;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="player_8c.html#a643eb4bcf5e0e3b1acc08b65e1cd4764">body_collides</a>(world, p)) { p.<a class="code hl_variable" href="structVec3.html#a2814580e9b9372738c0a61197ea46b51">x</a> -= move_x; player-&gt;<a class="code hl_variable" href="structPlayer.html#a4ac44400d53d463b6062437f9ee66702">vel</a>.<a class="code hl_variable" href="structVec3.html#a2814580e9b9372738c0a61197ea46b51">x</a> = 0.0f; }</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    p.<a class="code hl_variable" href="structVec3.html#abc1d241232cb04aa98217a942402ae68">y</a> += move_y;</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="player_8c.html#a643eb4bcf5e0e3b1acc08b65e1cd4764">body_collides</a>(world, p)) { p.<a class="code hl_variable" href="structVec3.html#abc1d241232cb04aa98217a942402ae68">y</a> -= move_y; player-&gt;<a class="code hl_variable" href="structPlayer.html#a4ac44400d53d463b6062437f9ee66702">vel</a>.<a class="code hl_variable" href="structVec3.html#abc1d241232cb04aa98217a942402ae68">y</a> = 0.0f; }</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    p.<a class="code hl_variable" href="structVec3.html#a64f3f00cd2dd9076999eeb2f05210388">z</a> += move_z;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="player_8c.html#a643eb4bcf5e0e3b1acc08b65e1cd4764">body_collides</a>(world, p)) {</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        p.<a class="code hl_variable" href="structVec3.html#a64f3f00cd2dd9076999eeb2f05210388">z</a> -= move_z;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keywordflow">if</span> (player-&gt;<a class="code hl_variable" href="structPlayer.html#a4ac44400d53d463b6062437f9ee66702">vel</a>.<a class="code hl_variable" href="structVec3.html#a64f3f00cd2dd9076999eeb2f05210388">z</a> &lt; 0.0f) player-&gt;<a class="code hl_variable" href="structPlayer.html#a51098c4bc3a16a6c76947828e6f81528">on_ground</a> = <span class="keyword">true</span>;   <span class="comment">/* упёрлись вниз = стоим на земле */</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        player-&gt;<a class="code hl_variable" href="structPlayer.html#a4ac44400d53d463b6062437f9ee66702">vel</a>.<a class="code hl_variable" href="structVec3.html#a64f3f00cd2dd9076999eeb2f05210388">z</a> = 0.0f;                                 <span class="comment">/* упёрлись вверх = ударились головой */</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    }</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    player-&gt;<a class="code hl_variable" href="structPlayer.html#ac61f18ff0eca5fb1e5dae5ef786af9a7">pos</a> = p;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    cam-&gt;<a class="code hl_variable" href="structCamera.html#aebc8759cc76fc7fd6c094a55ae3b8df1">pos</a> = (<a class="code hl_struct" href="structVec3.html">Vec3</a>){p.<a class="code hl_variable" href="structVec3.html#a2814580e9b9372738c0a61197ea46b51">x</a>, p.<a class="code hl_variable" href="structVec3.html#abc1d241232cb04aa98217a942402ae68">y</a>, p.<a class="code hl_variable" href="structVec3.html#a64f3f00cd2dd9076999eeb2f05210388">z</a> + <a class="code hl_define" href="player_8c.html#ae65355c15f90f3cbe7570610a1f73b6f">EYE_HEIGHT</a>};            <span class="comment">/* камера в глазах */</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>}</div>
+</div>
+<div class="ttc" id="aplayer_8c_html_a1860570f568c1893b584246796096c59"><div class="ttname"><a href="player_8c.html#a1860570f568c1893b584246796096c59">SKIN</a></div><div class="ttdeci">#define SKIN</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00015">player.c:15</a></div></div>
+<div class="ttc" id="aplayer_8c_html_a2712b06fd52f25adca031d05c3e0c09b"><div class="ttname"><a href="player_8c.html#a2712b06fd52f25adca031d05c3e0c09b">PLAYER_HEIGHT</a></div><div class="ttdeci">#define PLAYER_HEIGHT</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00006">player.c:6</a></div></div>
+<div class="ttc" id="aplayer_8c_html_a31dc91eb8de7629547547323c6b931d7"><div class="ttname"><a href="player_8c.html#a31dc91eb8de7629547547323c6b931d7">is_solid</a></div><div class="ttdeci">static bool is_solid(const World *world, int cell_x, int cell_y, int cell_z)</div><div class="ttdoc">true, если ячейка твёрдая. Боковые границы, пол и потолок мира считаются твёрдыми.</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00022">player.c:22</a></div></div>
+<div class="ttc" id="aplayer_8c_html_a591d2df5efffb2e6d47bd2e6f8191d69"><div class="ttname"><a href="player_8c.html#a591d2df5efffb2e6d47bd2e6f8191d69">MAX_FALL_SPEED</a></div><div class="ttdeci">#define MAX_FALL_SPEED</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00013">player.c:13</a></div></div>
+<div class="ttc" id="aplayer_8c_html_a643eb4bcf5e0e3b1acc08b65e1cd4764"><div class="ttname"><a href="player_8c.html#a643eb4bcf5e0e3b1acc08b65e1cd4764">body_collides</a></div><div class="ttdeci">static bool body_collides(const World *world, Vec3 feet)</div><div class="ttdoc">true, если коробка тела с ногами в точке feet пересекается с твёрдым блоком. Перебираются все ячейки,...</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00032">player.c:32</a></div></div>
+<div class="ttc" id="aplayer_8c_html_a66e2cfef56c45408502832e947d2fbd3"><div class="ttname"><a href="player_8c.html#a66e2cfef56c45408502832e947d2fbd3">player_overlaps_cell</a></div><div class="ttdeci">bool player_overlaps_cell(const Player *player, int cx, int cy, int cz)</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00046">player.c:46</a></div></div>
+<div class="ttc" id="aplayer_8c_html_a6801baa546c6112d19eb095111d24720"><div class="ttname"><a href="player_8c.html#a6801baa546c6112d19eb095111d24720">GRAVITY</a></div><div class="ttdeci">#define GRAVITY</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00011">player.c:11</a></div></div>
+<div class="ttc" id="aplayer_8c_html_a94ea3ef35552c29289cb07ab21348795"><div class="ttname"><a href="player_8c.html#a94ea3ef35552c29289cb07ab21348795">PITCH_LIMIT</a></div><div class="ttdeci">#define PITCH_LIMIT</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00017">player.c:17</a></div></div>
+<div class="ttc" id="aplayer_8c_html_a9bbdad497aa84ad6f081dfde6efdc3b2"><div class="ttname"><a href="player_8c.html#a9bbdad497aa84ad6f081dfde6efdc3b2">player_init</a></div><div class="ttdeci">void player_init(Player *player, Vec3 feet)</div><div class="ttdoc">Ставит игрока в точку feet, на земле не стоит, режим ходьбы.</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00052">player.c:52</a></div></div>
+<div class="ttc" id="aplayer_8c_html_aa3a23c7a824a65262f03efc8b3fdfaab"><div class="ttname"><a href="player_8c.html#aa3a23c7a824a65262f03efc8b3fdfaab">MOUSE_SENS</a></div><div class="ttdeci">#define MOUSE_SENS</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00016">player.c:16</a></div></div>
+<div class="ttc" id="aplayer_8c_html_abb963d125e569c970613bf5c17f0ea36"><div class="ttname"><a href="player_8c.html#abb963d125e569c970613bf5c17f0ea36">player_update</a></div><div class="ttdeci">void player_update(Player *player, Camera *cam, const World *world, float dt)</div><div class="ttdoc">Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения.</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00059">player.c:59</a></div></div>
+<div class="ttc" id="aplayer_8c_html_abc7556ca8fd1db5c1b2e2c0b0cdb533b"><div class="ttname"><a href="player_8c.html#abc7556ca8fd1db5c1b2e2c0b0cdb533b">JUMP_SPEED</a></div><div class="ttdeci">#define JUMP_SPEED</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00012">player.c:12</a></div></div>
+<div class="ttc" id="aplayer_8c_html_ac022effeb0c598bf9cf074a539fef12f"><div class="ttname"><a href="player_8c.html#ac022effeb0c598bf9cf074a539fef12f">MAX_DT</a></div><div class="ttdeci">#define MAX_DT</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00014">player.c:14</a></div></div>
+<div class="ttc" id="aplayer_8c_html_ad73b28bd01b01fc40fe385c789c9b36d"><div class="ttname"><a href="player_8c.html#ad73b28bd01b01fc40fe385c789c9b36d">WALK_SPEED</a></div><div class="ttdeci">#define WALK_SPEED</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00008">player.c:8</a></div></div>
+<div class="ttc" id="aplayer_8c_html_ae65355c15f90f3cbe7570610a1f73b6f"><div class="ttname"><a href="player_8c.html#ae65355c15f90f3cbe7570610a1f73b6f">EYE_HEIGHT</a></div><div class="ttdeci">#define EYE_HEIGHT</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00007">player.c:7</a></div></div>
+<div class="ttc" id="aplayer_8c_html_ae68941f931e666b0822f2613e215baa4"><div class="ttname"><a href="player_8c.html#ae68941f931e666b0822f2613e215baa4">SPRINT_SPEED</a></div><div class="ttdeci">#define SPRINT_SPEED</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00009">player.c:9</a></div></div>
+<div class="ttc" id="aplayer_8c_html_aece71a7083e83bb6c4f063e157569a29"><div class="ttname"><a href="player_8c.html#aece71a7083e83bb6c4f063e157569a29">PLAYER_RADIUS</a></div><div class="ttdeci">#define PLAYER_RADIUS</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00005">player.c:5</a></div></div>
+<div class="ttc" id="aplayer_8c_html_aee3cf4d5bab77862b1dc6d22c47428fb"><div class="ttname"><a href="player_8c.html#aee3cf4d5bab77862b1dc6d22c47428fb">FLY_SPEED</a></div><div class="ttdeci">#define FLY_SPEED</div><div class="ttdef"><b>Definition</b> <a href="player_8c_source.html#l00010">player.c:10</a></div></div>
+<div class="ttc" id="aplayer_8h_html"><div class="ttname"><a href="player_8h.html">player.h</a></div></div>
+<div class="ttc" id="astructCamera_html"><div class="ttname"><a href="structCamera.html">Camera</a></div><div class="ttdef"><b>Definition</b> <a href="render_8h_source.html#l00023">render.h:23</a></div></div>
+<div class="ttc" id="astructCamera_html_ab56fcb39f580e8d2159cf2c9c6d9a65a"><div class="ttname"><a href="structCamera.html#ab56fcb39f580e8d2159cf2c9c6d9a65a">Camera::pitch</a></div><div class="ttdeci">float pitch</div><div class="ttdef"><b>Definition</b> <a href="render_8h_source.html#l00026">render.h:26</a></div></div>
+<div class="ttc" id="astructCamera_html_ad76701b22630f2df28a0ae15f0497a3a"><div class="ttname"><a href="structCamera.html#ad76701b22630f2df28a0ae15f0497a3a">Camera::yaw</a></div><div class="ttdeci">float yaw</div><div class="ttdef"><b>Definition</b> <a href="render_8h_source.html#l00025">render.h:25</a></div></div>
+<div class="ttc" id="astructCamera_html_aebc8759cc76fc7fd6c094a55ae3b8df1"><div class="ttname"><a href="structCamera.html#aebc8759cc76fc7fd6c094a55ae3b8df1">Camera::pos</a></div><div class="ttdeci">Vec3 pos</div><div class="ttdef"><b>Definition</b> <a href="render_8h_source.html#l00024">render.h:24</a></div></div>
+<div class="ttc" id="astructPlayer_html"><div class="ttname"><a href="structPlayer.html">Player</a></div><div class="ttdef"><b>Definition</b> <a href="player_8h_source.html#l00009">player.h:9</a></div></div>
+<div class="ttc" id="astructPlayer_html_a4ac44400d53d463b6062437f9ee66702"><div class="ttname"><a href="structPlayer.html#a4ac44400d53d463b6062437f9ee66702">Player::vel</a></div><div class="ttdeci">Vec3 vel</div><div class="ttdef"><b>Definition</b> <a href="player_8h_source.html#l00011">player.h:11</a></div></div>
+<div class="ttc" id="astructPlayer_html_a51098c4bc3a16a6c76947828e6f81528"><div class="ttname"><a href="structPlayer.html#a51098c4bc3a16a6c76947828e6f81528">Player::on_ground</a></div><div class="ttdeci">bool on_ground</div><div class="ttdef"><b>Definition</b> <a href="player_8h_source.html#l00012">player.h:12</a></div></div>
+<div class="ttc" id="astructPlayer_html_a93dc54240bcd5bcccb02d340ac156ad6"><div class="ttname"><a href="structPlayer.html#a93dc54240bcd5bcccb02d340ac156ad6">Player::fly</a></div><div class="ttdeci">bool fly</div><div class="ttdef"><b>Definition</b> <a href="player_8h_source.html#l00013">player.h:13</a></div></div>
+<div class="ttc" id="astructPlayer_html_ac61f18ff0eca5fb1e5dae5ef786af9a7"><div class="ttname"><a href="structPlayer.html#ac61f18ff0eca5fb1e5dae5ef786af9a7">Player::pos</a></div><div class="ttdeci">Vec3 pos</div><div class="ttdef"><b>Definition</b> <a href="player_8h_source.html#l00010">player.h:10</a></div></div>
+<div class="ttc" id="astructVec3_html"><div class="ttname"><a href="structVec3.html">Vec3</a></div><div class="ttdef"><b>Definition</b> <a href="raycast_8h_source.html#l00009">raycast.h:9</a></div></div>
+<div class="ttc" id="astructVec3_html_a2814580e9b9372738c0a61197ea46b51"><div class="ttname"><a href="structVec3.html#a2814580e9b9372738c0a61197ea46b51">Vec3::x</a></div><div class="ttdeci">float x</div><div class="ttdef"><b>Definition</b> <a href="raycast_8h_source.html#l00009">raycast.h:9</a></div></div>
+<div class="ttc" id="astructVec3_html_a64f3f00cd2dd9076999eeb2f05210388"><div class="ttname"><a href="structVec3.html#a64f3f00cd2dd9076999eeb2f05210388">Vec3::z</a></div><div class="ttdeci">float z</div><div class="ttdef"><b>Definition</b> <a href="raycast_8h_source.html#l00009">raycast.h:9</a></div></div>
+<div class="ttc" id="astructVec3_html_abc1d241232cb04aa98217a942402ae68"><div class="ttname"><a href="structVec3.html#abc1d241232cb04aa98217a942402ae68">Vec3::y</a></div><div class="ttdeci">float y</div><div class="ttdef"><b>Definition</b> <a href="raycast_8h_source.html#l00009">raycast.h:9</a></div></div>
+<div class="ttc" id="astructWorld_html"><div class="ttname"><a href="structWorld.html">World</a></div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00017">world.h:17</a></div></div>
+<div class="ttc" id="astructWorld_html_a3e370a39782d45436b5b3cc9576bd0bb"><div class="ttname"><a href="structWorld.html#a3e370a39782d45436b5b3cc9576bd0bb">World::sz</a></div><div class="ttdeci">uint16_t sz</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00018">world.h:18</a></div></div>
+<div class="ttc" id="astructWorld_html_ac6ce9b21151a683f405b63a1f81453f6"><div class="ttname"><a href="structWorld.html#ac6ce9b21151a683f405b63a1f81453f6">World::sy</a></div><div class="ttdeci">uint16_t sy</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00018">world.h:18</a></div></div>
+<div class="ttc" id="astructWorld_html_affae3972d72dac3887187f81e039ad6e"><div class="ttname"><a href="structWorld.html#affae3972d72dac3887187f81e039ad6e">World::sx</a></div><div class="ttdeci">uint16_t sx</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00018">world.h:18</a></div></div>
+<div class="ttc" id="aworld_8h_html_aff4670b147e3baf19a45f522119fa4a9"><div class="ttname"><a href="world_8h.html#aff4670b147e3baf19a45f522119fa4a9">world_get</a></div><div class="ttdeci">static uint8_t world_get(const World *w, int x, int y, int z)</div><div class="ttdoc">Возвращает тип блока; вне границ мира - 0 (воздух).</div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00059">world.h:59</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<map id="src/worldgen.c" name="src/worldgen.c">
+<area shape="rect" id="Node000001" title=" " alt="" coords="153,5,269,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="46,79,114,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,33,114,74,112,70,188,28"/>
+<area shape="rect" id="Node000003" href="$worldgen_8h.html" title=" " alt="" coords="138,79,283,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="213,31,213,65,208,65,208,31"/>
+<area shape="rect" id="Node000009" href="$blocks_8h.html" title=" " alt="" coords="307,79,434,104"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="237,28,333,71,331,75,235,33"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="211,299,282,324"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="215,104,245,285,240,285,210,105"/>
+<area shape="rect" id="Node000005" href="$world_8h.html" title=" " alt="" coords="126,152,197,177"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="205,106,179,142,175,139,200,103"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="171,176,235,285,231,288,166,179"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,299,88,324"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="145,180,118,200,91,227,72,257,58,287,53,284,68,254,87,224,115,196,142,175"/>
+<area shape="rect" id="Node000007" href="$arena_8h.html" title=" " alt="" coords="101,225,171,251"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="160,179,147,213,142,212,155,177"/>
+<area shape="poly" id="edge9_Node000007_Node000004" title=" " alt="" coords="155,248,218,289,215,293,152,253"/>
+<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="123,253,74,292,70,288,120,249"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="112,299,187,324"/>
+<area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="141,251,147,285,142,286,136,251"/>
+</map>

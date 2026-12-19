@@ -1,0 +1,291 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>3D-render-3D-DDA: Файл src/world.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">3D-render-3D-DDA
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Функции</a>  </div>
+  <div class="headertitle"><div class="title">Файл world.c</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="world_8h_source.html">include/world.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Граф включаемых заголовочных файлов для world.c:</div>
+<div class="dyncontent">
+<div class="center"><img src="world_8c__incl.png" border="0" usemap="#asrc_2world_8c" alt=""/></div>
+<map name="asrc_2world_8c" id="asrc_2world_8c">
+<area shape="rect" title=" " alt="" coords="92,5,184,31"/>
+<area shape="rect" href="world_8h.html" title=" " alt="" coords="77,79,199,104"/>
+<area shape="poly" title=" " alt="" coords="141,31,141,65,135,65,135,31"/>
+<area shape="rect" title=" " alt="" coords="5,225,76,251"/>
+<area shape="poly" title=" " alt="" coords="130,106,92,154,55,214,51,212,88,150,126,102"/>
+<area shape="rect" title=" " alt="" coords="199,225,282,251"/>
+<area shape="poly" title=" " alt="" coords="150,103,187,150,228,212,224,215,183,154,145,106"/>
+<area shape="rect" href="arena_8h.html" title=" " alt="" coords="103,152,173,177"/>
+<area shape="poly" title=" " alt="" coords="141,104,141,138,135,138,135,104"/>
+<area shape="poly" title=" " alt="" coords="124,180,69,219,66,215,121,175"/>
+<area shape="poly" title=" " alt="" coords="156,175,214,215,211,219,153,180"/>
+<area shape="rect" title=" " alt="" coords="101,225,175,251"/>
+<area shape="poly" title=" " alt="" coords="141,178,141,212,135,212,135,178"/>
+</map>
+</div>
+</div>
+<p><a href="world_8c_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:aa8a0b753cec98ab9e83b248322bbc69e" id="r_aa8a0b753cec98ab9e83b248322bbc69e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="world_8c.html#aa8a0b753cec98ab9e83b248322bbc69e">world_init</a> (<a class="el" href="structWorld.html">World</a> *w, <a class="el" href="structArena.html">Arena</a> *a, uint16_t sx, uint16_t sy, uint16_t sz)</td></tr>
+<tr class="memdesc:aa8a0b753cec98ab9e83b248322bbc69e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выделяет память под мир в арене (всё нули: весь мир - воздух).  <br /></td></tr>
+<tr class="separator:aa8a0b753cec98ab9e83b248322bbc69e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab225d2cefffbb5105cb799aa7eefa75a" id="r_ab225d2cefffbb5105cb799aa7eefa75a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a">world_set</a> (<a class="el" href="structWorld.html">World</a> *w, int x, int y, int z, uint8_t block)</td></tr>
+<tr class="memdesc:ab225d2cefffbb5105cb799aa7eefa75a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Записывает блок (и обновляет маски обоих уровней кирпичей); вне границ мира ничего не делает.  <br /></td></tr>
+<tr class="separator:ab225d2cefffbb5105cb799aa7eefa75a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Функции</h2>
+<a id="aa8a0b753cec98ab9e83b248322bbc69e" name="aa8a0b753cec98ab9e83b248322bbc69e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8a0b753cec98ab9e83b248322bbc69e">&#9670;&#160;</a></span>world_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool world_init </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structArena.html">Arena</a> *&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>sx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>sy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>sz</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Выделяет память под мир в арене (всё нули: весь мир - воздух). </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sx,sy,sz</td><td>размеры в блоках; каждый должен быть кратен SUPERBRICK_SIZE и не равен нулю </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>true при успехе </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="world_8c_source.html">world.c</a> строка <a class="el" href="world_8c_source.html#l00003">3</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="world_8c_aa8a0b753cec98ab9e83b248322bbc69e_cgraph.png" border="0" usemap="#aworld_8c_aa8a0b753cec98ab9e83b248322bbc69e_cgraph" alt=""/></div>
+<map name="aworld_8c_aa8a0b753cec98ab9e83b248322bbc69e_cgraph" id="aworld_8c_aa8a0b753cec98ab9e83b248322bbc69e_cgraph">
+<area shape="rect" title="Выделяет память под мир в арене (всё нули: весь мир &#45; воздух)." alt="" coords="5,5,92,31"/>
+<area shape="rect" href="arena_8c.html#a94ab311abb21741fd345802118a2771b" title="Выделяет n байт из арены с заданным выравниванием." alt="" coords="140,5,237,31"/>
+<area shape="poly" title=" " alt="" coords="92,15,126,15,126,21,92,21"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="world_8c_aa8a0b753cec98ab9e83b248322bbc69e_icgraph.png" border="0" usemap="#aworld_8c_aa8a0b753cec98ab9e83b248322bbc69e_icgraph" alt=""/></div>
+<map name="aworld_8c_aa8a0b753cec98ab9e83b248322bbc69e_icgraph" id="aworld_8c_aa8a0b753cec98ab9e83b248322bbc69e_icgraph">
+<area shape="rect" title="Выделяет память под мир в арене (всё нули: весь мир &#45; воздух)." alt="" coords="108,5,195,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ab225d2cefffbb5105cb799aa7eefa75a" name="ab225d2cefffbb5105cb799aa7eefa75a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab225d2cefffbb5105cb799aa7eefa75a">&#9670;&#160;</a></span>world_set()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void world_set </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>block</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Записывает блок (и обновляет маски обоих уровней кирпичей); вне границ мира ничего не делает. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="world_8c_source.html">world.c</a> строка <a class="el" href="world_8c_source.html#l00037">37</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="world_8c_ab225d2cefffbb5105cb799aa7eefa75a_cgraph.png" border="0" usemap="#aworld_8c_ab225d2cefffbb5105cb799aa7eefa75a_cgraph" alt=""/></div>
+<map name="aworld_8c_ab225d2cefffbb5105cb799aa7eefa75a_cgraph" id="aworld_8c_ab225d2cefffbb5105cb799aa7eefa75a_cgraph">
+<area shape="rect" title="Записывает блок (и обновляет маски обоих уровней кирпичей); вне границ мира ничего не делает." alt="" coords="5,29,91,55"/>
+<area shape="rect" href="world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="139,29,281,55"/>
+<area shape="poly" title=" " alt="" coords="91,39,125,39,125,45,91,45"/>
+<area shape="rect" href="world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="329,55,469,80"/>
+<area shape="poly" title=" " alt="" coords="282,49,316,54,315,59,281,54"/>
+<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="525,5,664,31"/>
+<area shape="poly" title=" " alt="" coords="281,35,511,20,511,26,282,40"/>
+<area shape="poly" title=" " alt="" coords="450,52,530,32,531,37,451,57"/>
+<area shape="rect" href="world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="517,55,672,80"/>
+<area shape="poly" title=" " alt="" coords="470,65,503,65,503,70,470,70"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="world_8c_ab225d2cefffbb5105cb799aa7eefa75a_icgraph.png" border="0" usemap="#aworld_8c_ab225d2cefffbb5105cb799aa7eefa75a_icgraph" alt=""/></div>
+<map name="aworld_8c_ab225d2cefffbb5105cb799aa7eefa75a_icgraph" id="aworld_8c_ab225d2cefffbb5105cb799aa7eefa75a_icgraph">
+<area shape="rect" title="Записывает блок (и обновляет маски обоих уровней кирпичей); вне границ мира ничего не делает." alt="" coords="745,107,831,132"/>
+<area shape="rect" href="interact_8c.html#abeeac7caa6cfb7cc43e000df77cc5b9e" title="Ломает блок под прицелом. Нижний слой мира (z = 0) не ломается." alt="" coords="451,5,567,31"/>
+<area shape="poly" title=" " alt="" coords="762,99,732,74,696,52,630,32,567,23,567,18,632,27,698,48,735,69,766,95"/>
+<area shape="rect" href="interact_8c.html#aefbe95d91448c7c60f51eb0828318200" title="Ставит блок на ту грань целевого блока, в которую смотрит игрок." alt="" coords="288,56,403,81"/>
+<area shape="poly" title=" " alt="" coords="732,116,403,78,403,73,732,110"/>
+<area shape="rect" href="worldgen_8c.html#ab529f41d2774e865177d542dee1cc11c" title="Сажает дерево: ствол из блоков бревна и шапка из листвы." alt="" coords="465,132,553,157"/>
+<area shape="poly" title=" " alt="" coords="732,127,553,143,553,138,732,122"/>
+<area shape="rect" href="worldgen_8c.html#a9f18c8b16820f1ce607153f09d3ca978" title="Генерирует мир: плавные холмы (симплекс&#45;шум), коренная порода внизу, камень, земля,..." alt="" coords="108,132,240,157"/>
+<area shape="poly" title=" " alt="" coords="770,144,739,174,719,188,698,198,630,216,559,224,487,222,418,215,353,203,294,188,207,160,209,155,296,183,354,197,419,209,488,217,558,218,629,211,696,193,717,183,735,170,766,141"/>
+<area shape="rect" href="worldgen_8c.html#abd8ce0dd52fc009cdecde108847f4e5d" title="Ставит блок, только если ячейка пуста (листва не должна затирать стволы и землю)." alt="" coords="615,157,697,183"/>
+<area shape="poly" title=" " alt="" coords="742,140,691,160,689,155,741,135"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,56,60,81"/>
+<area shape="poly" title=" " alt="" coords="437,23,285,32,197,40,108,53,61,64,60,58,108,47,196,35,285,27,437,17"/>
+<area shape="poly" title=" " alt="" coords="274,71,60,71,60,66,274,66"/>
+<area shape="rect" href="worldgen_8c.html#a10e0d96d1a8e5a14b70ff4187b2c3657" title="Расставляет деревья: по одному на клетку TREE_CELL x TREE_CELL с вероятностью, зависящей от &quot;лесистос..." alt="" coords="292,132,399,157"/>
+<area shape="poly" title=" " alt="" coords="451,147,399,147,399,142,451,142"/>
+<area shape="poly" title=" " alt="" coords="278,147,240,147,240,142,278,142"/>
+<area shape="poly" title=" " alt="" coords="136,128,56,84,58,79,138,123"/>
+<area shape="poly" title=" " alt="" coords="600,163,553,155,554,150,601,158"/>
+</map>
+</div>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

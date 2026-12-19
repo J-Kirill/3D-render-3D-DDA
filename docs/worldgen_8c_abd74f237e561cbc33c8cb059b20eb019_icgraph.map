@@ -1,0 +1,9 @@
+<map id="smooth_step" name="smooth_step">
+<area shape="rect" id="Node000001" title=" " alt="" coords="443,5,549,31"/>
+<area shape="rect" id="Node000002" href="$worldgen_8c.html#a10e0d96d1a8e5a14b70ff4187b2c3657" title="Расставляет деревья: по одному на клетку TREE_CELL x TREE_CELL с вероятностью, зависящей от &quot;лесистос..." alt="" coords="288,5,395,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="429,21,395,21,395,15,429,15"/>
+<area shape="rect" id="Node000003" href="$worldgen_8c.html#a9f18c8b16820f1ce607153f09d3ca978" title="Генерирует мир: плавные холмы (симплекс&#45;шум), коренная порода внизу, камень, земля,..." alt="" coords="108,5,240,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="274,21,240,21,240,15,274,15"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>

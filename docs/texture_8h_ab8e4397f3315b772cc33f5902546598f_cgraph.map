@@ -1,0 +1,9 @@
+<map id="texture_load_bmp" name="texture_load_bmp">
+<area shape="rect" id="Node000001" title="Загружает BMP (несжатый, 24 или 32 бита на пиксель) в арену." alt="" coords="5,55,145,80"/>
+<area shape="rect" id="Node000002" href="$arena_8c.html#a94ab311abb21741fd345802118a2771b" title="Выделяет n байт из арены с заданным выравниванием." alt="" coords="193,5,291,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,52,184,32,186,37,120,57"/>
+<area shape="rect" id="Node000003" href="$texture_8c.html#ab256555739af43486410405225226e70" title=" " alt="" coords="201,55,283,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="146,65,187,65,187,70,146,70"/>
+<area shape="rect" id="Node000004" href="$texture_8c.html#a864b65c83fce0f574a053f9d95568de8" title=" " alt="" coords="201,104,283,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="120,77,188,98,186,103,118,83"/>
+</map>

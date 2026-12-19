@@ -1,0 +1,9 @@
+<map id="read_u16" name="read_u16">
+<area shape="rect" id="Node000001" title=" " alt="" coords="448,5,531,31"/>
+<area shape="rect" id="Node000002" href="$texture_8c.html#ab8e4397f3315b772cc33f5902546598f" title="Загружает BMP (несжатый, 24 или 32 бита на пиксель) в арену." alt="" coords="260,5,400,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="434,21,400,21,400,15,434,15"/>
+<area shape="rect" id="Node000003" href="$texture_8c.html#a19fbc8aba66557286bfe6efcadedd247" title="Загружает все текстуры игры из папки и заполняет таблицу блоков." alt="" coords="108,5,212,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="246,21,212,21,212,15,246,15"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>

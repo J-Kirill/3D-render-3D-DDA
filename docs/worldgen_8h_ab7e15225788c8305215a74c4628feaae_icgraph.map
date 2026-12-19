@@ -1,0 +1,10 @@
+<map id="worldgen_surface_z" name="worldgen_surface_z">
+<area shape="rect" id="Node000001" title="Высота поверхности в колонке (x, y)." alt="" coords="443,5,593,31"/>
+<area shape="rect" id="Node000002" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="429,21,60,21,60,15,429,15"/>
+<area shape="rect" id="Node000003" href="$worldgen_8c.html#a10e0d96d1a8e5a14b70ff4187b2c3657" title="Расставляет деревья: по одному на клетку TREE_CELL x TREE_CELL с вероятностью, зависящей от &quot;лесистос..." alt="" coords="288,31,395,56"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="429,33,396,38,395,33,428,28"/>
+<area shape="rect" id="Node000004" href="$worldgen_8c.html#a9f18c8b16820f1ce607153f09d3ca978" title="Генерирует мир: плавные холмы (симплекс&#45;шум), коренная порода внизу, камень, земля,..." alt="" coords="108,31,240,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="274,46,240,46,240,41,274,41"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="94,32,60,25,61,20,95,26"/>
+</map>

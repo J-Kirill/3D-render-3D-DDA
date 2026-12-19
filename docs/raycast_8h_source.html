@@ -1,0 +1,128 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>3D-render-3D-DDA: Исходный файл src/include/raycast.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">3D-render-3D-DDA
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_b0856f6b0d80ccb263b2f415c91f9e17.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">raycast.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="raycast_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef INC_3D_RENDER_3D_DDA_RAYCAST_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define INC_3D_RENDER_3D_DDA_RAYCAST_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="world_8h.html">world.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="structVec3.html#a2814580e9b9372738c0a61197ea46b51">    9</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{ <span class="keywordtype">float</span> <a class="code hl_variable" href="structVec3.html#a2814580e9b9372738c0a61197ea46b51">x</a>, y, z; } <a class="code hl_struct" href="structVec3.html">Vec3</a>;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="foldopen" id="foldopen00012" data-start="{" data-end="};">
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="structHit.html">   12</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="structHit.html#a9830546becb83ec0afd69633db0f4b0c">   13</a></span>    uint8_t <a class="code hl_variable" href="structHit.html#a9830546becb83ec0afd69633db0f4b0c">block</a>;  </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="structHit.html#aa11f92f8915e060ebe693c0ffe528a00">   14</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structHit.html#aa11f92f8915e060ebe693c0ffe528a00">axis</a>;       </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="structHit.html#a25d012e24e4d704f4ebfe80979fd1bd6">   15</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structHit.html#a25d012e24e4d704f4ebfe80979fd1bd6">sign</a>;       </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="structHit.html#a1ae6a3d9a5c8b1225a827d247947bc25">   16</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structHit.html#a1ae6a3d9a5c8b1225a827d247947bc25">t</a>;        </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="structHit.html#a1210102c40a73ac7a145c08656bceb99">   17</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structHit.html#a1210102c40a73ac7a145c08656bceb99">x</a>, y, z;    </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="structHit.html#a60a3bb66252c9467be909f22347628fb">   18</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structHit.html#a60a3bb66252c9467be909f22347628fb">steps</a>;      </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>} <a class="code hl_struct" href="structHit.html">Hit</a>;</div>
+</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="keywordtype">bool</span> <a class="code hl_function" href="raycast_8h.html#a22f619082f01ec01a2ea548f3e148068">raycast</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structWorld.html">World</a> *w, <a class="code hl_struct" href="structVec3.html">Vec3</a> o, <a class="code hl_struct" href="structVec3.html">Vec3</a> d, <span class="keywordtype">float</span> max_t, <a class="code hl_struct" href="structHit.html">Hit</a> *hit);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="raycast_8h.html#a181458e3e610af203a3cec7ae00850a9">   33</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="raycast_8h.html#a181458e3e610af203a3cec7ae00850a9">raycast_asm</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structWorld.html">World</a> *w, <a class="code hl_struct" href="structVec3.html">Vec3</a> o, <a class="code hl_struct" href="structVec3.html">Vec3</a> d, <span class="keywordtype">float</span> max_t, <a class="code hl_struct" href="structHit.html">Hit</a> *hit);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#endif </span><span class="comment">//INC_3D_RENDER_3D_DDA_RAYCAST_H</span></div>
+<div class="ttc" id="araycast_8h_html_a181458e3e610af203a3cec7ae00850a9"><div class="ttname"><a href="raycast_8h.html#a181458e3e610af203a3cec7ae00850a9">raycast_asm</a></div><div class="ttdeci">bool raycast_asm(const World *w, Vec3 o, Vec3 d, float max_t, Hit *hit)</div><div class="ttdoc">Ассемблерная реализация raycast.</div></div>
+<div class="ttc" id="araycast_8h_html_a22f619082f01ec01a2ea548f3e148068"><div class="ttname"><a href="raycast_8h.html#a22f619082f01ec01a2ea548f3e148068">raycast</a></div><div class="ttdeci">bool raycast(const World *w, Vec3 o, Vec3 d, float max_t, Hit *hit)</div><div class="ttdoc">Трассирует луч по воксельной сетке (алгоритм 3D DDA).</div><div class="ttdef"><b>Definition</b> <a href="raycast_8c_source.html#l00048">raycast.c:48</a></div></div>
+<div class="ttc" id="astructHit_html"><div class="ttname"><a href="structHit.html">Hit</a></div><div class="ttdef"><b>Definition</b> <a href="raycast_8h_source.html#l00012">raycast.h:12</a></div></div>
+<div class="ttc" id="astructHit_html_a1210102c40a73ac7a145c08656bceb99"><div class="ttname"><a href="structHit.html#a1210102c40a73ac7a145c08656bceb99">Hit::x</a></div><div class="ttdeci">int x</div><div class="ttdef"><b>Definition</b> <a href="raycast_8h_source.html#l00017">raycast.h:17</a></div></div>
+<div class="ttc" id="astructHit_html_a1ae6a3d9a5c8b1225a827d247947bc25"><div class="ttname"><a href="structHit.html#a1ae6a3d9a5c8b1225a827d247947bc25">Hit::t</a></div><div class="ttdeci">float t</div><div class="ttdef"><b>Definition</b> <a href="raycast_8h_source.html#l00016">raycast.h:16</a></div></div>
+<div class="ttc" id="astructHit_html_a25d012e24e4d704f4ebfe80979fd1bd6"><div class="ttname"><a href="structHit.html#a25d012e24e4d704f4ebfe80979fd1bd6">Hit::sign</a></div><div class="ttdeci">int sign</div><div class="ttdef"><b>Definition</b> <a href="raycast_8h_source.html#l00015">raycast.h:15</a></div></div>
+<div class="ttc" id="astructHit_html_a60a3bb66252c9467be909f22347628fb"><div class="ttname"><a href="structHit.html#a60a3bb66252c9467be909f22347628fb">Hit::steps</a></div><div class="ttdeci">int steps</div><div class="ttdef"><b>Definition</b> <a href="raycast_8h_source.html#l00018">raycast.h:18</a></div></div>
+<div class="ttc" id="astructHit_html_a9830546becb83ec0afd69633db0f4b0c"><div class="ttname"><a href="structHit.html#a9830546becb83ec0afd69633db0f4b0c">Hit::block</a></div><div class="ttdeci">uint8_t block</div><div class="ttdef"><b>Definition</b> <a href="raycast_8h_source.html#l00013">raycast.h:13</a></div></div>
+<div class="ttc" id="astructHit_html_aa11f92f8915e060ebe693c0ffe528a00"><div class="ttname"><a href="structHit.html#aa11f92f8915e060ebe693c0ffe528a00">Hit::axis</a></div><div class="ttdeci">int axis</div><div class="ttdef"><b>Definition</b> <a href="raycast_8h_source.html#l00014">raycast.h:14</a></div></div>
+<div class="ttc" id="astructVec3_html"><div class="ttname"><a href="structVec3.html">Vec3</a></div><div class="ttdef"><b>Definition</b> <a href="raycast_8h_source.html#l00009">raycast.h:9</a></div></div>
+<div class="ttc" id="astructVec3_html_a2814580e9b9372738c0a61197ea46b51"><div class="ttname"><a href="structVec3.html#a2814580e9b9372738c0a61197ea46b51">Vec3::x</a></div><div class="ttdeci">float x</div><div class="ttdef"><b>Definition</b> <a href="raycast_8h_source.html#l00009">raycast.h:9</a></div></div>
+<div class="ttc" id="astructWorld_html"><div class="ttname"><a href="structWorld.html">World</a></div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00017">world.h:17</a></div></div>
+<div class="ttc" id="aworld_8h_html"><div class="ttname"><a href="world_8h.html">world.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

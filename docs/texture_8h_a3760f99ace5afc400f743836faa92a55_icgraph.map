@@ -1,0 +1,17 @@
+<map id="texture_for" name="texture_for">
+<area shape="rect" id="Node000001" title="Текстура для грани блока или NULL, если для неё текстуры нет." alt="" coords="561,31,656,56"/>
+<area shape="rect" id="Node000002" href="$hud_8c.html#a1c26623461706e1726f37eb9bafe0834" title="Рисует интерфейс поверх кадра: прицел в центре и панель блоков внизу." alt="" coords="111,5,197,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="547,43,197,23,197,18,548,37"/>
+<area shape="rect" id="Node000004" href="$render_8c.html#a64119513ca2d73ce1511539dc0c4161b" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="411,56,513,81"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="548,56,514,62,513,57,547,51"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,56,60,81"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="111,38,61,60,59,55,109,34"/>
+<area shape="rect" id="Node000005" href="$render_8c.html#ab86669abc3d335b3bac6cf9e04122a68" title="Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман." alt="" coords="250,56,361,81"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="397,71,361,71,361,66,397,66"/>
+<area shape="rect" id="Node000006" href="$render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="248,105,363,131"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="409,88,348,108,346,103,407,83"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="236,71,60,71,60,66,236,66"/>
+<area shape="rect" id="Node000007" href="$render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="108,107,200,132"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="234,121,200,122,200,116,234,116"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="109,104,59,82,61,77,111,99"/>
+</map>

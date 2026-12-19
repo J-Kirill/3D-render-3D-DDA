@@ -1,0 +1,348 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>3D-render-3D-DDA: Файл src/include/player.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">3D-render-3D-DDA
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_b0856f6b0d80ccb263b2f415c91f9e17.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Структуры данных</a> &#124;
+<a href="#func-members">Функции</a>  </div>
+  <div class="headertitle"><div class="title">Файл player.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="world_8h_source.html">world.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="render_8h_source.html">render.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Граф включаемых заголовочных файлов для player.h:</div>
+<div class="dyncontent">
+<div class="center"><img src="player_8h__incl.png" border="0" usemap="#asrc_2include_2player_8h" alt=""/></div>
+<map name="asrc_2include_2player_8h" id="asrc_2include_2player_8h">
+<area shape="rect" title=" " alt="" coords="165,5,313,31"/>
+<area shape="rect" title=" " alt="" coords="91,372,173,397"/>
+<area shape="poly" title=" " alt="" coords="174,33,119,50,65,76,42,93,24,113,12,136,8,164,8,239,10,259,17,278,40,313,70,341,101,363,98,367,67,345,36,316,12,281,5,261,3,239,3,163,7,135,20,110,38,89,62,71,117,45,172,28"/>
+<area shape="rect" href="world_8h.html" title=" " alt="" coords="294,225,365,251"/>
+<area shape="poly" title=" " alt="" coords="256,29,309,77,336,112,357,151,360,168,359,184,347,214,342,212,353,183,355,168,352,153,332,115,305,81,252,33"/>
+<area shape="rect" href="render_8h.html" title=" " alt="" coords="201,79,276,104"/>
+<area shape="poly" title=" " alt="" coords="241,31,241,65,236,65,236,31"/>
+<area shape="poly" title=" " alt="" coords="310,253,235,301,156,365,153,361,232,297,308,249"/>
+<area shape="rect" title=" " alt="" coords="370,372,441,397"/>
+<area shape="poly" title=" " alt="" coords="342,249,376,297,401,358,396,360,371,300,337,252"/>
+<area shape="rect" href="arena_8h.html" title=" " alt="" coords="246,299,317,324"/>
+<area shape="poly" title=" " alt="" coords="324,253,299,289,294,286,319,250"/>
+<area shape="poly" title=" " alt="" coords="258,326,170,368,168,364,256,322"/>
+<area shape="poly" title=" " alt="" coords="303,322,375,363,372,367,300,326"/>
+<area shape="rect" title=" " alt="" coords="244,372,319,397"/>
+<area shape="poly" title=" " alt="" coords="284,324,284,358,279,358,279,324"/>
+<area shape="poly" title=" " alt="" coords="202,98,171,103,138,113,108,130,84,154,71,179,66,206,68,234,74,263,95,317,118,359,114,361,90,319,69,265,62,235,61,206,66,177,79,150,105,125,136,108,170,98,201,92"/>
+<area shape="poly" title=" " alt="" coords="273,102,307,121,322,134,334,151,340,166,342,182,339,212,334,211,337,182,335,167,330,153,318,138,304,125,270,106"/>
+<area shape="poly" title=" " alt="" coords="273,102,315,121,356,150,386,184,405,224,426,273,430,295,428,324,418,360,413,359,423,324,425,296,421,274,400,226,381,187,353,154,312,126,270,107"/>
+<area shape="rect" title=" " alt="" coords="94,152,162,177"/>
+<area shape="poly" title=" " alt="" coords="222,106,159,147,156,142,219,102"/>
+<area shape="rect" href="raycast_8h.html" title=" " alt="" coords="237,152,320,177"/>
+<area shape="poly" title=" " alt="" coords="248,103,268,139,263,141,243,106"/>
+<area shape="rect" href="texture_8h.html" title=" " alt="" coords="174,225,255,251"/>
+<area shape="poly" title=" " alt="" coords="238,105,228,152,220,212,215,211,223,152,233,104"/>
+<area shape="poly" title=" " alt="" coords="238,179,198,197,179,211,163,227,146,259,137,294,133,329,133,358,128,358,128,329,132,293,141,257,159,224,176,207,195,193,236,174"/>
+<area shape="poly" title=" " alt="" coords="289,176,315,213,311,216,285,179"/>
+<area shape="poly" title=" " alt="" coords="310,175,345,194,378,224,396,257,406,293,410,329,410,359,405,359,405,329,401,294,391,259,374,227,342,199,307,180"/>
+<area shape="poly" title=" " alt="" coords="210,252,148,361,143,359,206,250"/>
+<area shape="poly" title=" " alt="" coords="244,248,286,269,330,297,364,328,391,359,386,363,360,332,326,301,283,273,242,253"/>
+<area shape="poly" title=" " alt="" coords="228,249,263,287,259,290,224,253"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Граф файлов, в которые включается этот файл:</div>
+<div class="dyncontent">
+<div class="center"><img src="player_8h__dep__incl.png" border="0" usemap="#asrc_2include_2player_8hdep" alt=""/></div>
+<map name="asrc_2include_2player_8hdep" id="asrc_2include_2player_8hdep">
+<area shape="rect" title=" " alt="" coords="128,5,276,31"/>
+<area shape="rect" href="interact_8h.html" title=" " alt="" coords="5,79,164,104"/>
+<area shape="poly" title=" " alt="" coords="173,40,105,81,102,76,170,35"/>
+<area shape="rect" href="main_8c.html" title="Точка входа: окно SDL2, кадровый буфер, мир, игрок и главный цикл." alt="" coords="157,152,247,177"/>
+<area shape="poly" title=" " alt="" coords="205,45,205,152,199,152,199,45"/>
+<area shape="rect" href="player_8c.html" title=" " alt="" coords="239,79,335,104"/>
+<area shape="poly" title=" " alt="" coords="228,37,275,76,272,80,224,41"/>
+<area shape="rect" href="interact_8c.html" title=" " alt="" coords="26,152,133,177"/>
+<area shape="poly" title=" " alt="" coords="85,118,83,152,78,152,80,118"/>
+<area shape="poly" title=" " alt="" coords="117,109,184,149,181,154,114,113"/>
+</map>
+</div>
+</div>
+<p><a href="player_8h_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Структуры данных</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structPlayer.html">Player</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a66e2cfef56c45408502832e947d2fbd3" id="r_a66e2cfef56c45408502832e947d2fbd3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8h.html#a66e2cfef56c45408502832e947d2fbd3">player_overlaps_cell</a> (const <a class="el" href="structPlayer.html">Player</a> *player, int cx, int cy, int cz)</td></tr>
+<tr class="separator:a66e2cfef56c45408502832e947d2fbd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9bbdad497aa84ad6f081dfde6efdc3b2" id="r_a9bbdad497aa84ad6f081dfde6efdc3b2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8h.html#a9bbdad497aa84ad6f081dfde6efdc3b2">player_init</a> (<a class="el" href="structPlayer.html">Player</a> *player, <a class="el" href="structVec3.html">Vec3</a> feet)</td></tr>
+<tr class="memdesc:a9bbdad497aa84ad6f081dfde6efdc3b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ставит игрока в точку feet, на земле не стоит, режим ходьбы.  <br /></td></tr>
+<tr class="separator:a9bbdad497aa84ad6f081dfde6efdc3b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb963d125e569c970613bf5c17f0ea36" id="r_abb963d125e569c970613bf5c17f0ea36"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8h.html#abb963d125e569c970613bf5c17f0ea36">player_update</a> (<a class="el" href="structPlayer.html">Player</a> *player, <a class="el" href="structCamera.html">Camera</a> *cam, const <a class="el" href="structWorld.html">World</a> *world, float dt)</td></tr>
+<tr class="memdesc:abb963d125e569c970613bf5c17f0ea36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения.  <br /></td></tr>
+<tr class="separator:abb963d125e569c970613bf5c17f0ea36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Функции</h2>
+<a id="a9bbdad497aa84ad6f081dfde6efdc3b2" name="a9bbdad497aa84ad6f081dfde6efdc3b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9bbdad497aa84ad6f081dfde6efdc3b2">&#9670;&#160;</a></span>player_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void player_init </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structPlayer.html">Player</a> *&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structVec3.html">Vec3</a>&#160;</td>
+          <td class="paramname"><em>feet</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ставит игрока в точку feet, на земле не стоит, режим ходьбы. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00052">52</a></p>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="player_8h_a9bbdad497aa84ad6f081dfde6efdc3b2_icgraph.png" border="0" usemap="#aplayer_8h_a9bbdad497aa84ad6f081dfde6efdc3b2_icgraph" alt=""/></div>
+<map name="aplayer_8h_a9bbdad497aa84ad6f081dfde6efdc3b2_icgraph" id="aplayer_8h_a9bbdad497aa84ad6f081dfde6efdc3b2_icgraph">
+<area shape="rect" title="Ставит игрока в точку feet, на земле не стоит, режим ходьбы." alt="" coords="108,5,199,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a66e2cfef56c45408502832e947d2fbd3" name="a66e2cfef56c45408502832e947d2fbd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66e2cfef56c45408502832e947d2fbd3">&#9670;&#160;</a></span>player_overlaps_cell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool player_overlaps_cell </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structPlayer.html">Player</a> *&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>cx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>cy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>cz</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00046">46</a></p>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="player_8h_a66e2cfef56c45408502832e947d2fbd3_icgraph.png" border="0" usemap="#aplayer_8h_a66e2cfef56c45408502832e947d2fbd3_icgraph" alt=""/></div>
+<map name="aplayer_8h_a66e2cfef56c45408502832e947d2fbd3_icgraph" id="aplayer_8h_a66e2cfef56c45408502832e947d2fbd3_icgraph">
+<area shape="rect" title=" " alt="" coords="271,5,427,31"/>
+<area shape="rect" href="interact_8c.html#aefbe95d91448c7c60f51eb0828318200" title="Ставит блок на ту грань целевого блока, в которую смотрит игрок." alt="" coords="108,5,223,31"/>
+<area shape="poly" title=" " alt="" coords="257,21,223,21,223,15,257,15"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="abb963d125e569c970613bf5c17f0ea36" name="abb963d125e569c970613bf5c17f0ea36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb963d125e569c970613bf5c17f0ea36">&#9670;&#160;</a></span>player_update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void player_update </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structPlayer.html">Player</a> *&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structCamera.html">Camera</a> *&#160;</td>
+          <td class="paramname"><em>cam</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>игрок </td></tr>
+    <tr><td class="paramname">cam</td><td>камера (меняются углы и положение глаз) </td></tr>
+    <tr><td class="paramname">world</td><td>мир (для столкновений) </td></tr>
+    <tr><td class="paramname">dt</td><td>время кадра в секундах </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00059">59</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="player_8h_abb963d125e569c970613bf5c17f0ea36_cgraph.png" border="0" usemap="#aplayer_8h_abb963d125e569c970613bf5c17f0ea36_cgraph" alt=""/></div>
+<map name="aplayer_8h_abb963d125e569c970613bf5c17f0ea36_cgraph" id="aplayer_8h_abb963d125e569c970613bf5c17f0ea36_cgraph">
+<area shape="rect" title="Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения." alt="" coords="5,29,120,55"/>
+<area shape="rect" href="player_8c.html#a643eb4bcf5e0e3b1acc08b65e1cd4764" title="true, если коробка тела с ногами в точке feet пересекается с твёрдым блоком. Перебираются все ячейки,..." alt="" coords="168,29,279,55"/>
+<area shape="poly" title=" " alt="" coords="120,39,154,39,154,45,120,45"/>
+<area shape="rect" href="player_8c.html#a31dc91eb8de7629547547323c6b931d7" title="true, если ячейка твёрдая. Боковые границы, пол и потолок мира считаются твёрдыми." alt="" coords="327,29,397,55"/>
+<area shape="poly" title=" " alt="" coords="279,39,313,39,313,45,279,45"/>
+<area shape="rect" href="world_8h.html#aff4670b147e3baf19a45f522119fa4a9" title="Возвращает тип блока; вне границ мира &#45; 0 (воздух)." alt="" coords="445,29,532,55"/>
+<area shape="poly" title=" " alt="" coords="398,39,431,39,431,45,398,45"/>
+<area shape="rect" href="world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="580,29,723,55"/>
+<area shape="poly" title=" " alt="" coords="532,39,566,39,566,45,532,45"/>
+<area shape="rect" href="world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="771,55,911,80"/>
+<area shape="poly" title=" " alt="" coords="723,49,757,54,757,59,722,54"/>
+<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="967,5,1105,31"/>
+<area shape="poly" title=" " alt="" coords="723,35,952,20,953,26,723,40"/>
+<area shape="poly" title=" " alt="" coords="891,52,971,32,972,37,892,57"/>
+<area shape="rect" href="world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="959,55,1113,80"/>
+<area shape="poly" title=" " alt="" coords="911,65,945,65,945,70,911,70"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="player_8h_abb963d125e569c970613bf5c17f0ea36_icgraph.png" border="0" usemap="#aplayer_8h_abb963d125e569c970613bf5c17f0ea36_icgraph" alt=""/></div>
+<map name="aplayer_8h_abb963d125e569c970613bf5c17f0ea36_icgraph" id="aplayer_8h_abb963d125e569c970613bf5c17f0ea36_icgraph">
+<area shape="rect" title="Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения." alt="" coords="108,5,223,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

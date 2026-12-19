@@ -1,0 +1,16 @@
+<map id="body_collides" name="body_collides">
+<area shape="rect" id="Node000001" title="true, если коробка тела с ногами в точке feet пересекается с твёрдым блоком. Перебираются все ячейки,..." alt="" coords="5,29,116,55"/>
+<area shape="rect" id="Node000002" href="$player_8c.html#a31dc91eb8de7629547547323c6b931d7" title="true, если ячейка твёрдая. Боковые границы, пол и потолок мира считаются твёрдыми." alt="" coords="164,29,235,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,39,150,39,150,45,116,45"/>
+<area shape="rect" id="Node000003" href="$world_8h.html#aff4670b147e3baf19a45f522119fa4a9" title="Возвращает тип блока; вне границ мира &#45; 0 (воздух)." alt="" coords="283,29,369,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="235,39,269,39,269,45,235,45"/>
+<area shape="rect" id="Node000004" href="$world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="417,29,560,55"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="369,39,404,39,404,45,369,45"/>
+<area shape="rect" id="Node000005" href="$world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="608,55,748,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="560,49,595,54,594,59,560,54"/>
+<area shape="rect" id="Node000006" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="804,5,943,31"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="560,35,790,20,790,26,560,40"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="728,52,808,32,810,37,730,57"/>
+<area shape="rect" id="Node000007" href="$world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="796,55,951,80"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="748,65,782,65,782,70,748,70"/>
+</map>

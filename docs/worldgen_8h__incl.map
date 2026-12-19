@@ -1,0 +1,16 @@
+<map id="src/include/worldgen.h" name="src/include/worldgen.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="113,5,281,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="211,225,282,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,30,244,211,238,212,197,32"/>
+<area shape="rect" id="Node000003" href="$world_8h.html" title=" " alt="" coords="126,79,197,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,32,176,68,171,65,189,30"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="171,103,235,212,231,215,166,106"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,225,88,251"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="145,106,118,127,91,154,72,184,58,213,53,211,68,181,87,150,115,123,142,102"/>
+<area shape="rect" id="Node000005" href="$arena_8h.html" title=" " alt="" coords="101,152,171,177"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="160,105,147,140,142,138,155,103"/>
+<area shape="poly" id="edge7_Node000005_Node000002" title=" " alt="" coords="155,175,218,215,215,220,152,180"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="123,179,74,219,70,214,120,175"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="112,225,187,251"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="141,177,147,211,142,212,136,178"/>
+</map>

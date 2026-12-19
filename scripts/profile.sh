@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-BUILD_DIR="${1:-cmake-build-bench}"
+BUILD_DIR="${1:-cmake-build-profiling-asm}"
 EXE="$BUILD_DIR/raycast_bench"
 PROFILE_EXE="$BUILD_DIR/raycast_bench_profile"
 REPORT_DIR="$BUILD_DIR/reports"

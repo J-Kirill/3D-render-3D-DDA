@@ -1,0 +1,5 @@
+<map id="shade" name="shade">
+<area shape="rect" id="Node000001" title="Применяет яркость грани и туман к цвету." alt="" coords="5,5,67,31"/>
+<area shape="rect" id="Node000002" href="$render_8h.html#aa843f8d6b1ea004a4c4e9c25ca4d7ea5" title="Упаковывает компоненты в 32&#45;битный цвет формата ARGB8888 (альфа 0xFF, непрозрачный)." alt="" coords="115,5,157,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="67,15,101,15,101,21,67,21"/>
+</map>

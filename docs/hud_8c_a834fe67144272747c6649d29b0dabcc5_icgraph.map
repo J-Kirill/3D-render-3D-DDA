@@ -1,0 +1,7 @@
+<map id="draw_texture" name="draw_texture">
+<area shape="rect" id="Node000001" title="Рисует текстуру в квадрат side x side пикселей (ближайший пиксель)." alt="" coords="241,5,349,31"/>
+<area shape="rect" id="Node000002" href="$hud_8c.html#a1c26623461706e1726f37eb9bafe0834" title="Рисует интерфейс поверх кадра: прицел в центре и панель блоков внизу." alt="" coords="108,5,193,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="228,21,193,21,193,15,228,15"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>

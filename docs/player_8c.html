@@ -1,0 +1,733 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>3D-render-3D-DDA: Файл src/player.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">3D-render-3D-DDA
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#define-members">Макросы</a> &#124;
+<a href="#func-members">Функции</a>  </div>
+  <div class="headertitle"><div class="title">Файл player.c</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;math.h&gt;</code><br />
+<code>#include &lt;SDL2/SDL.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="player_8h_source.html">include/player.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Граф включаемых заголовочных файлов для player.c:</div>
+<div class="dyncontent">
+<div class="center"><img src="player_8c__incl.png" border="0" usemap="#asrc_2player_8c" alt=""/></div>
+<map name="asrc_2player_8c" id="asrc_2player_8c">
+<area shape="rect" title=" " alt="" coords="374,5,470,31"/>
+<area shape="rect" title=" " alt="" coords="5,225,73,251"/>
+<area shape="poly" title=" " alt="" coords="403,33,73,221,70,216,401,28"/>
+<area shape="rect" title=" " alt="" coords="509,79,605,104"/>
+<area shape="poly" title=" " alt="" coords="445,28,524,70,521,74,442,33"/>
+<area shape="rect" href="player_8h.html" title=" " alt="" coords="359,79,485,104"/>
+<area shape="poly" title=" " alt="" coords="425,31,425,65,419,65,419,31"/>
+<area shape="rect" title=" " alt="" coords="445,445,527,471"/>
+<area shape="poly" title=" " alt="" coords="469,101,518,119,569,146,591,164,609,185,620,209,625,236,625,313,622,335,614,355,589,391,556,420,523,441,520,437,553,415,585,387,610,353,617,333,619,313,619,237,615,211,604,188,587,168,566,151,516,124,467,107"/>
+<area shape="rect" href="world_8h.html" title=" " alt="" coords="397,299,468,324"/>
+<area shape="poly" title=" " alt="" coords="433,103,467,153,485,188,498,225,501,238,498,252,483,274,464,292,460,289,479,271,493,250,495,238,493,226,480,190,462,156,429,106"/>
+<area shape="rect" href="render_8h.html" title=" " alt="" coords="326,152,401,177"/>
+<area shape="poly" title=" " alt="" coords="414,106,383,143,379,140,410,103"/>
+<area shape="poly" title=" " alt="" coords="440,324,480,432,475,433,435,325"/>
+<area shape="rect" title=" " alt="" coords="177,445,248,471"/>
+<area shape="poly" title=" " alt="" coords="398,325,345,344,290,374,257,404,230,436,226,433,253,401,287,370,343,339,396,320"/>
+<area shape="rect" href="arena_8h.html" title=" " alt="" coords="301,372,372,397"/>
+<area shape="poly" title=" " alt="" coords="419,326,365,366,362,361,416,322"/>
+<area shape="poly" title=" " alt="" coords="362,395,450,437,448,442,360,400"/>
+<area shape="poly" title=" " alt="" coords="318,400,246,441,243,436,315,395"/>
+<area shape="rect" title=" " alt="" coords="299,445,374,471"/>
+<area shape="poly" title=" " alt="" coords="339,398,339,432,334,432,334,398"/>
+<area shape="poly" title=" " alt="" coords="326,177,87,229,86,224,325,172"/>
+<area shape="poly" title=" " alt="" coords="402,170,453,188,477,203,497,224,521,267,528,306,523,348,513,398,500,434,495,432,507,397,518,347,522,307,516,269,493,227,474,207,450,193,400,175"/>
+<area shape="poly" title=" " alt="" coords="368,177,376,210,391,249,416,287,411,290,386,252,371,212,363,178"/>
+<area shape="poly" title=" " alt="" coords="351,179,299,229,268,263,242,300,224,335,215,372,213,403,213,431,208,431,207,403,210,372,219,333,237,297,264,259,295,225,348,175"/>
+<area shape="rect" href="raycast_8h.html" title=" " alt="" coords="401,225,483,251"/>
+<area shape="poly" title=" " alt="" coords="378,175,421,214,417,218,374,179"/>
+<area shape="rect" href="texture_8h.html" title=" " alt="" coords="277,299,359,324"/>
+<area shape="poly" title=" " alt="" coords="362,179,328,286,323,285,357,177"/>
+<area shape="poly" title=" " alt="" coords="455,249,470,271,483,298,491,334,494,370,492,432,487,432,489,370,486,334,478,300,466,274,450,253"/>
+<area shape="poly" title=" " alt="" coords="443,251,439,286,433,285,438,251"/>
+<area shape="poly" title=" " alt="" coords="401,247,333,264,298,280,266,301,243,330,228,365,219,401,216,432,211,431,214,400,223,363,238,327,263,297,295,275,332,259,400,242"/>
+<area shape="poly" title=" " alt="" coords="333,322,464,434,460,438,330,326"/>
+<area shape="poly" title=" " alt="" coords="300,326,273,346,247,374,231,403,221,432,216,431,226,401,243,370,269,342,297,322"/>
+<area shape="poly" title=" " alt="" coords="324,324,333,358,328,360,319,325"/>
+</map>
+</div>
+</div>
+<p><a href="player_8c_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Макросы</h2></td></tr>
+<tr class="memitem:aece71a7083e83bb6c4f063e157569a29" id="r_aece71a7083e83bb6c4f063e157569a29"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#aece71a7083e83bb6c4f063e157569a29">PLAYER_RADIUS</a>&#160;&#160;&#160;0.3f    /* половина ширины тела по X и Y, блоков */</td></tr>
+<tr class="separator:aece71a7083e83bb6c4f063e157569a29"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2712b06fd52f25adca031d05c3e0c09b" id="r_a2712b06fd52f25adca031d05c3e0c09b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#a2712b06fd52f25adca031d05c3e0c09b">PLAYER_HEIGHT</a>&#160;&#160;&#160;1.8f    /* высота тела */</td></tr>
+<tr class="separator:a2712b06fd52f25adca031d05c3e0c09b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae65355c15f90f3cbe7570610a1f73b6f" id="r_ae65355c15f90f3cbe7570610a1f73b6f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#ae65355c15f90f3cbe7570610a1f73b6f">EYE_HEIGHT</a>&#160;&#160;&#160;1.62f   /* высота глаз над ногами */</td></tr>
+<tr class="separator:ae65355c15f90f3cbe7570610a1f73b6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad73b28bd01b01fc40fe385c789c9b36d" id="r_ad73b28bd01b01fc40fe385c789c9b36d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#ad73b28bd01b01fc40fe385c789c9b36d">WALK_SPEED</a>&#160;&#160;&#160;5.5f    /* блоков в секунду */</td></tr>
+<tr class="separator:ad73b28bd01b01fc40fe385c789c9b36d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae68941f931e666b0822f2613e215baa4" id="r_ae68941f931e666b0822f2613e215baa4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#ae68941f931e666b0822f2613e215baa4">SPRINT_SPEED</a>&#160;&#160;&#160;9.5f    /* с зажатым Ctrl */</td></tr>
+<tr class="separator:ae68941f931e666b0822f2613e215baa4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee3cf4d5bab77862b1dc6d22c47428fb" id="r_aee3cf4d5bab77862b1dc6d22c47428fb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#aee3cf4d5bab77862b1dc6d22c47428fb">FLY_SPEED</a>&#160;&#160;&#160;60.0f</td></tr>
+<tr class="separator:aee3cf4d5bab77862b1dc6d22c47428fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6801baa546c6112d19eb095111d24720" id="r_a6801baa546c6112d19eb095111d24720"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#a6801baa546c6112d19eb095111d24720">GRAVITY</a>&#160;&#160;&#160;25.0f   /* ускорение вниз, блоков/с^2 */</td></tr>
+<tr class="separator:a6801baa546c6112d19eb095111d24720"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc7556ca8fd1db5c1b2e2c0b0cdb533b" id="r_abc7556ca8fd1db5c1b2e2c0b0cdb533b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#abc7556ca8fd1db5c1b2e2c0b0cdb533b">JUMP_SPEED</a>&#160;&#160;&#160;7.5f    /* начальная скорость прыжка */</td></tr>
+<tr class="separator:abc7556ca8fd1db5c1b2e2c0b0cdb533b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a591d2df5efffb2e6d47bd2e6f8191d69" id="r_a591d2df5efffb2e6d47bd2e6f8191d69"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#a591d2df5efffb2e6d47bd2e6f8191d69">MAX_FALL_SPEED</a>&#160;&#160;&#160;40.0f</td></tr>
+<tr class="separator:a591d2df5efffb2e6d47bd2e6f8191d69"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac022effeb0c598bf9cf074a539fef12f" id="r_ac022effeb0c598bf9cf074a539fef12f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#ac022effeb0c598bf9cf074a539fef12f">MAX_DT</a>&#160;&#160;&#160;0.05f   /* больше этого кадр не считаем (защита от &quot;телепорта&quot; через стены) */</td></tr>
+<tr class="separator:ac022effeb0c598bf9cf074a539fef12f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1860570f568c1893b584246796096c59" id="r_a1860570f568c1893b584246796096c59"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#a1860570f568c1893b584246796096c59">SKIN</a>&#160;&#160;&#160;0.001f  /* маленький зазор, чтобы касание грани не считалось пересечением */</td></tr>
+<tr class="separator:a1860570f568c1893b584246796096c59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3a23c7a824a65262f03efc8b3fdfaab" id="r_aa3a23c7a824a65262f03efc8b3fdfaab"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#aa3a23c7a824a65262f03efc8b3fdfaab">MOUSE_SENS</a>&#160;&#160;&#160;0.0025f /* радиан на один пиксель сдвига мыши */</td></tr>
+<tr class="separator:aa3a23c7a824a65262f03efc8b3fdfaab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94ea3ef35552c29289cb07ab21348795" id="r_a94ea3ef35552c29289cb07ab21348795"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#a94ea3ef35552c29289cb07ab21348795">PITCH_LIMIT</a>&#160;&#160;&#160;1.5707f /* предел наклона камеры вверх/вниз, радианы (Pi/2)*/</td></tr>
+<tr class="separator:a94ea3ef35552c29289cb07ab21348795"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a31dc91eb8de7629547547323c6b931d7" id="r_a31dc91eb8de7629547547323c6b931d7"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#a31dc91eb8de7629547547323c6b931d7">is_solid</a> (const <a class="el" href="structWorld.html">World</a> *world, int cell_x, int cell_y, int cell_z)</td></tr>
+<tr class="memdesc:a31dc91eb8de7629547547323c6b931d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">true, если ячейка твёрдая. Боковые границы, пол и потолок мира считаются твёрдыми.  <br /></td></tr>
+<tr class="separator:a31dc91eb8de7629547547323c6b931d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a643eb4bcf5e0e3b1acc08b65e1cd4764" id="r_a643eb4bcf5e0e3b1acc08b65e1cd4764"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#a643eb4bcf5e0e3b1acc08b65e1cd4764">body_collides</a> (const <a class="el" href="structWorld.html">World</a> *world, <a class="el" href="structVec3.html">Vec3</a> feet)</td></tr>
+<tr class="memdesc:a643eb4bcf5e0e3b1acc08b65e1cd4764"><td class="mdescLeft">&#160;</td><td class="mdescRight">true, если коробка тела с ногами в точке feet пересекается с твёрдым блоком. Перебираются все ячейки, которых коробка касается.  <br /></td></tr>
+<tr class="separator:a643eb4bcf5e0e3b1acc08b65e1cd4764"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66e2cfef56c45408502832e947d2fbd3" id="r_a66e2cfef56c45408502832e947d2fbd3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#a66e2cfef56c45408502832e947d2fbd3">player_overlaps_cell</a> (const <a class="el" href="structPlayer.html">Player</a> *player, int cx, int cy, int cz)</td></tr>
+<tr class="separator:a66e2cfef56c45408502832e947d2fbd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9bbdad497aa84ad6f081dfde6efdc3b2" id="r_a9bbdad497aa84ad6f081dfde6efdc3b2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#a9bbdad497aa84ad6f081dfde6efdc3b2">player_init</a> (<a class="el" href="structPlayer.html">Player</a> *player, <a class="el" href="structVec3.html">Vec3</a> feet)</td></tr>
+<tr class="memdesc:a9bbdad497aa84ad6f081dfde6efdc3b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ставит игрока в точку feet, на земле не стоит, режим ходьбы.  <br /></td></tr>
+<tr class="separator:a9bbdad497aa84ad6f081dfde6efdc3b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb963d125e569c970613bf5c17f0ea36" id="r_abb963d125e569c970613bf5c17f0ea36"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="player_8c.html#abb963d125e569c970613bf5c17f0ea36">player_update</a> (<a class="el" href="structPlayer.html">Player</a> *player, <a class="el" href="structCamera.html">Camera</a> *cam, const <a class="el" href="structWorld.html">World</a> *world, float dt)</td></tr>
+<tr class="memdesc:abb963d125e569c970613bf5c17f0ea36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения.  <br /></td></tr>
+<tr class="separator:abb963d125e569c970613bf5c17f0ea36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Макросы</h2>
+<a id="ae65355c15f90f3cbe7570610a1f73b6f" name="ae65355c15f90f3cbe7570610a1f73b6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae65355c15f90f3cbe7570610a1f73b6f">&#9670;&#160;</a></span>EYE_HEIGHT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define EYE_HEIGHT&#160;&#160;&#160;1.62f   /* высота глаз над ногами */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00007">7</a></p>
+
+</div>
+</div>
+<a id="aee3cf4d5bab77862b1dc6d22c47428fb" name="aee3cf4d5bab77862b1dc6d22c47428fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee3cf4d5bab77862b1dc6d22c47428fb">&#9670;&#160;</a></span>FLY_SPEED</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define FLY_SPEED&#160;&#160;&#160;60.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00010">10</a></p>
+
+</div>
+</div>
+<a id="a6801baa546c6112d19eb095111d24720" name="a6801baa546c6112d19eb095111d24720"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6801baa546c6112d19eb095111d24720">&#9670;&#160;</a></span>GRAVITY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GRAVITY&#160;&#160;&#160;25.0f   /* ускорение вниз, блоков/с^2 */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00011">11</a></p>
+
+</div>
+</div>
+<a id="abc7556ca8fd1db5c1b2e2c0b0cdb533b" name="abc7556ca8fd1db5c1b2e2c0b0cdb533b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc7556ca8fd1db5c1b2e2c0b0cdb533b">&#9670;&#160;</a></span>JUMP_SPEED</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define JUMP_SPEED&#160;&#160;&#160;7.5f    /* начальная скорость прыжка */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00012">12</a></p>
+
+</div>
+</div>
+<a id="ac022effeb0c598bf9cf074a539fef12f" name="ac022effeb0c598bf9cf074a539fef12f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac022effeb0c598bf9cf074a539fef12f">&#9670;&#160;</a></span>MAX_DT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX_DT&#160;&#160;&#160;0.05f   /* больше этого кадр не считаем (защита от &quot;телепорта&quot; через стены) */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00014">14</a></p>
+
+</div>
+</div>
+<a id="a591d2df5efffb2e6d47bd2e6f8191d69" name="a591d2df5efffb2e6d47bd2e6f8191d69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a591d2df5efffb2e6d47bd2e6f8191d69">&#9670;&#160;</a></span>MAX_FALL_SPEED</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX_FALL_SPEED&#160;&#160;&#160;40.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00013">13</a></p>
+
+</div>
+</div>
+<a id="aa3a23c7a824a65262f03efc8b3fdfaab" name="aa3a23c7a824a65262f03efc8b3fdfaab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3a23c7a824a65262f03efc8b3fdfaab">&#9670;&#160;</a></span>MOUSE_SENS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOUSE_SENS&#160;&#160;&#160;0.0025f /* радиан на один пиксель сдвига мыши */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00016">16</a></p>
+
+</div>
+</div>
+<a id="a94ea3ef35552c29289cb07ab21348795" name="a94ea3ef35552c29289cb07ab21348795"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94ea3ef35552c29289cb07ab21348795">&#9670;&#160;</a></span>PITCH_LIMIT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PITCH_LIMIT&#160;&#160;&#160;1.5707f /* предел наклона камеры вверх/вниз, радианы (Pi/2)*/</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00017">17</a></p>
+
+</div>
+</div>
+<a id="a2712b06fd52f25adca031d05c3e0c09b" name="a2712b06fd52f25adca031d05c3e0c09b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2712b06fd52f25adca031d05c3e0c09b">&#9670;&#160;</a></span>PLAYER_HEIGHT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PLAYER_HEIGHT&#160;&#160;&#160;1.8f    /* высота тела */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00006">6</a></p>
+
+</div>
+</div>
+<a id="aece71a7083e83bb6c4f063e157569a29" name="aece71a7083e83bb6c4f063e157569a29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aece71a7083e83bb6c4f063e157569a29">&#9670;&#160;</a></span>PLAYER_RADIUS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PLAYER_RADIUS&#160;&#160;&#160;0.3f    /* половина ширины тела по X и Y, блоков */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00005">5</a></p>
+
+</div>
+</div>
+<a id="a1860570f568c1893b584246796096c59" name="a1860570f568c1893b584246796096c59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1860570f568c1893b584246796096c59">&#9670;&#160;</a></span>SKIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SKIN&#160;&#160;&#160;0.001f  /* маленький зазор, чтобы касание грани не считалось пересечением */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00015">15</a></p>
+
+</div>
+</div>
+<a id="ae68941f931e666b0822f2613e215baa4" name="ae68941f931e666b0822f2613e215baa4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae68941f931e666b0822f2613e215baa4">&#9670;&#160;</a></span>SPRINT_SPEED</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SPRINT_SPEED&#160;&#160;&#160;9.5f    /* с зажатым Ctrl */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00009">9</a></p>
+
+</div>
+</div>
+<a id="ad73b28bd01b01fc40fe385c789c9b36d" name="ad73b28bd01b01fc40fe385c789c9b36d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad73b28bd01b01fc40fe385c789c9b36d">&#9670;&#160;</a></span>WALK_SPEED</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define WALK_SPEED&#160;&#160;&#160;5.5f    /* блоков в секунду */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00008">8</a></p>
+
+</div>
+</div>
+<h2 class="groupheader">Функции</h2>
+<a id="a643eb4bcf5e0e3b1acc08b65e1cd4764" name="a643eb4bcf5e0e3b1acc08b65e1cd4764"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a643eb4bcf5e0e3b1acc08b65e1cd4764">&#9670;&#160;</a></span>body_collides()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool body_collides </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structVec3.html">Vec3</a>&#160;</td>
+          <td class="paramname"><em>feet</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>true, если коробка тела с ногами в точке feet пересекается с твёрдым блоком. Перебираются все ячейки, которых коробка касается. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00032">32</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="player_8c_a643eb4bcf5e0e3b1acc08b65e1cd4764_cgraph.png" border="0" usemap="#aplayer_8c_a643eb4bcf5e0e3b1acc08b65e1cd4764_cgraph" alt=""/></div>
+<map name="aplayer_8c_a643eb4bcf5e0e3b1acc08b65e1cd4764_cgraph" id="aplayer_8c_a643eb4bcf5e0e3b1acc08b65e1cd4764_cgraph">
+<area shape="rect" title="true, если коробка тела с ногами в точке feet пересекается с твёрдым блоком. Перебираются все ячейки,..." alt="" coords="5,29,116,55"/>
+<area shape="rect" href="player_8c.html#a31dc91eb8de7629547547323c6b931d7" title="true, если ячейка твёрдая. Боковые границы, пол и потолок мира считаются твёрдыми." alt="" coords="164,29,235,55"/>
+<area shape="poly" title=" " alt="" coords="116,39,150,39,150,45,116,45"/>
+<area shape="rect" href="world_8h.html#aff4670b147e3baf19a45f522119fa4a9" title="Возвращает тип блока; вне границ мира &#45; 0 (воздух)." alt="" coords="283,29,369,55"/>
+<area shape="poly" title=" " alt="" coords="235,39,269,39,269,45,235,45"/>
+<area shape="rect" href="world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="417,29,560,55"/>
+<area shape="poly" title=" " alt="" coords="369,39,404,39,404,45,369,45"/>
+<area shape="rect" href="world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="608,55,748,80"/>
+<area shape="poly" title=" " alt="" coords="560,49,595,54,594,59,560,54"/>
+<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="804,5,943,31"/>
+<area shape="poly" title=" " alt="" coords="560,35,790,20,790,26,560,40"/>
+<area shape="poly" title=" " alt="" coords="728,52,808,32,810,37,730,57"/>
+<area shape="rect" href="world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="796,55,951,80"/>
+<area shape="poly" title=" " alt="" coords="748,65,782,65,782,70,748,70"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="player_8c_a643eb4bcf5e0e3b1acc08b65e1cd4764_icgraph.png" border="0" usemap="#aplayer_8c_a643eb4bcf5e0e3b1acc08b65e1cd4764_icgraph" alt=""/></div>
+<map name="aplayer_8c_a643eb4bcf5e0e3b1acc08b65e1cd4764_icgraph" id="aplayer_8c_a643eb4bcf5e0e3b1acc08b65e1cd4764_icgraph">
+<area shape="rect" title="true, если коробка тела с ногами в точке feet пересекается с твёрдым блоком. Перебираются все ячейки,..." alt="" coords="271,5,381,31"/>
+<area shape="rect" href="player_8c.html#abb963d125e569c970613bf5c17f0ea36" title="Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения." alt="" coords="108,5,223,31"/>
+<area shape="poly" title=" " alt="" coords="257,21,223,21,223,15,257,15"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a31dc91eb8de7629547547323c6b931d7" name="a31dc91eb8de7629547547323c6b931d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31dc91eb8de7629547547323c6b931d7">&#9670;&#160;</a></span>is_solid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool is_solid </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>cell_x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>cell_y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>cell_z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>true, если ячейка твёрдая. Боковые границы, пол и потолок мира считаются твёрдыми. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00022">22</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="player_8c_a31dc91eb8de7629547547323c6b931d7_cgraph.png" border="0" usemap="#aplayer_8c_a31dc91eb8de7629547547323c6b931d7_cgraph" alt=""/></div>
+<map name="aplayer_8c_a31dc91eb8de7629547547323c6b931d7_cgraph" id="aplayer_8c_a31dc91eb8de7629547547323c6b931d7_cgraph">
+<area shape="rect" title="true, если ячейка твёрдая. Боковые границы, пол и потолок мира считаются твёрдыми." alt="" coords="5,29,76,55"/>
+<area shape="rect" href="world_8h.html#aff4670b147e3baf19a45f522119fa4a9" title="Возвращает тип блока; вне границ мира &#45; 0 (воздух)." alt="" coords="124,29,211,55"/>
+<area shape="poly" title=" " alt="" coords="77,39,110,39,110,45,77,45"/>
+<area shape="rect" href="world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="259,29,401,55"/>
+<area shape="poly" title=" " alt="" coords="211,39,245,39,245,45,211,45"/>
+<area shape="rect" href="world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="449,55,589,80"/>
+<area shape="poly" title=" " alt="" coords="402,49,436,54,435,59,401,54"/>
+<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="645,5,784,31"/>
+<area shape="poly" title=" " alt="" coords="401,35,631,20,631,26,402,40"/>
+<area shape="poly" title=" " alt="" coords="570,52,650,32,651,37,571,57"/>
+<area shape="rect" href="world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="637,55,792,80"/>
+<area shape="poly" title=" " alt="" coords="590,65,623,65,623,70,590,70"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="player_8c_a31dc91eb8de7629547547323c6b931d7_icgraph.png" border="0" usemap="#aplayer_8c_a31dc91eb8de7629547547323c6b931d7_icgraph" alt=""/></div>
+<map name="aplayer_8c_a31dc91eb8de7629547547323c6b931d7_icgraph" id="aplayer_8c_a31dc91eb8de7629547547323c6b931d7_icgraph">
+<area shape="rect" title="true, если ячейка твёрдая. Боковые границы, пол и потолок мира считаются твёрдыми." alt="" coords="429,5,500,31"/>
+<area shape="rect" href="player_8c.html#a643eb4bcf5e0e3b1acc08b65e1cd4764" title="true, если коробка тела с ногами в точке feet пересекается с твёрдым блоком. Перебираются все ячейки,..." alt="" coords="271,5,381,31"/>
+<area shape="poly" title=" " alt="" coords="416,21,382,21,382,15,416,15"/>
+<area shape="rect" href="player_8c.html#abb963d125e569c970613bf5c17f0ea36" title="Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения." alt="" coords="108,5,223,31"/>
+<area shape="poly" title=" " alt="" coords="257,21,223,21,223,15,257,15"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a9bbdad497aa84ad6f081dfde6efdc3b2" name="a9bbdad497aa84ad6f081dfde6efdc3b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9bbdad497aa84ad6f081dfde6efdc3b2">&#9670;&#160;</a></span>player_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void player_init </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structPlayer.html">Player</a> *&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structVec3.html">Vec3</a>&#160;</td>
+          <td class="paramname"><em>feet</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ставит игрока в точку feet, на земле не стоит, режим ходьбы. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00052">52</a></p>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="player_8c_a9bbdad497aa84ad6f081dfde6efdc3b2_icgraph.png" border="0" usemap="#aplayer_8c_a9bbdad497aa84ad6f081dfde6efdc3b2_icgraph" alt=""/></div>
+<map name="aplayer_8c_a9bbdad497aa84ad6f081dfde6efdc3b2_icgraph" id="aplayer_8c_a9bbdad497aa84ad6f081dfde6efdc3b2_icgraph">
+<area shape="rect" title="Ставит игрока в точку feet, на земле не стоит, режим ходьбы." alt="" coords="108,5,199,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a66e2cfef56c45408502832e947d2fbd3" name="a66e2cfef56c45408502832e947d2fbd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66e2cfef56c45408502832e947d2fbd3">&#9670;&#160;</a></span>player_overlaps_cell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool player_overlaps_cell </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structPlayer.html">Player</a> *&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>cx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>cy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>cz</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00046">46</a></p>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="player_8c_a66e2cfef56c45408502832e947d2fbd3_icgraph.png" border="0" usemap="#aplayer_8c_a66e2cfef56c45408502832e947d2fbd3_icgraph" alt=""/></div>
+<map name="aplayer_8c_a66e2cfef56c45408502832e947d2fbd3_icgraph" id="aplayer_8c_a66e2cfef56c45408502832e947d2fbd3_icgraph">
+<area shape="rect" title=" " alt="" coords="271,5,427,31"/>
+<area shape="rect" href="interact_8c.html#aefbe95d91448c7c60f51eb0828318200" title="Ставит блок на ту грань целевого блока, в которую смотрит игрок." alt="" coords="108,5,223,31"/>
+<area shape="poly" title=" " alt="" coords="257,21,223,21,223,15,257,15"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="abb963d125e569c970613bf5c17f0ea36" name="abb963d125e569c970613bf5c17f0ea36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb963d125e569c970613bf5c17f0ea36">&#9670;&#160;</a></span>player_update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void player_update </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structPlayer.html">Player</a> *&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structCamera.html">Camera</a> *&#160;</td>
+          <td class="paramname"><em>cam</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>игрок </td></tr>
+    <tr><td class="paramname">cam</td><td>камера (меняются углы и положение глаз) </td></tr>
+    <tr><td class="paramname">world</td><td>мир (для столкновений) </td></tr>
+    <tr><td class="paramname">dt</td><td>время кадра в секундах </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="player_8c_source.html">player.c</a> строка <a class="el" href="player_8c_source.html#l00059">59</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="player_8c_abb963d125e569c970613bf5c17f0ea36_cgraph.png" border="0" usemap="#aplayer_8c_abb963d125e569c970613bf5c17f0ea36_cgraph" alt=""/></div>
+<map name="aplayer_8c_abb963d125e569c970613bf5c17f0ea36_cgraph" id="aplayer_8c_abb963d125e569c970613bf5c17f0ea36_cgraph">
+<area shape="rect" title="Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения." alt="" coords="5,29,120,55"/>
+<area shape="rect" href="player_8c.html#a643eb4bcf5e0e3b1acc08b65e1cd4764" title="true, если коробка тела с ногами в точке feet пересекается с твёрдым блоком. Перебираются все ячейки,..." alt="" coords="168,29,279,55"/>
+<area shape="poly" title=" " alt="" coords="120,39,154,39,154,45,120,45"/>
+<area shape="rect" href="player_8c.html#a31dc91eb8de7629547547323c6b931d7" title="true, если ячейка твёрдая. Боковые границы, пол и потолок мира считаются твёрдыми." alt="" coords="327,29,397,55"/>
+<area shape="poly" title=" " alt="" coords="279,39,313,39,313,45,279,45"/>
+<area shape="rect" href="world_8h.html#aff4670b147e3baf19a45f522119fa4a9" title="Возвращает тип блока; вне границ мира &#45; 0 (воздух)." alt="" coords="445,29,532,55"/>
+<area shape="poly" title=" " alt="" coords="398,39,431,39,431,45,398,45"/>
+<area shape="rect" href="world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="580,29,723,55"/>
+<area shape="poly" title=" " alt="" coords="532,39,566,39,566,45,532,45"/>
+<area shape="rect" href="world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="771,55,911,80"/>
+<area shape="poly" title=" " alt="" coords="723,49,757,54,757,59,722,54"/>
+<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="967,5,1105,31"/>
+<area shape="poly" title=" " alt="" coords="723,35,952,20,953,26,723,40"/>
+<area shape="poly" title=" " alt="" coords="891,52,971,32,972,37,892,57"/>
+<area shape="rect" href="world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="959,55,1113,80"/>
+<area shape="poly" title=" " alt="" coords="911,65,945,65,945,70,911,70"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="player_8c_abb963d125e569c970613bf5c17f0ea36_icgraph.png" border="0" usemap="#aplayer_8c_abb963d125e569c970613bf5c17f0ea36_icgraph" alt=""/></div>
+<map name="aplayer_8c_abb963d125e569c970613bf5c17f0ea36_icgraph" id="aplayer_8c_abb963d125e569c970613bf5c17f0ea36_icgraph">
+<area shape="rect" title="Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения." alt="" coords="108,5,223,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

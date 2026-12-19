@@ -1,0 +1,15 @@
+<map id="src/world.c" name="src/world.c">
+<area shape="rect" id="Node000001" title=" " alt="" coords="92,5,184,31"/>
+<area shape="rect" id="Node000002" href="$world_8h.html" title=" " alt="" coords="77,79,199,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,31,141,65,135,65,135,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,225,76,251"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="130,106,92,154,55,214,51,212,88,150,126,102"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="199,225,282,251"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="150,103,187,150,228,212,224,215,183,154,145,106"/>
+<area shape="rect" id="Node000005" href="$arena_8h.html" title=" " alt="" coords="103,152,173,177"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="141,104,141,138,135,138,135,104"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="124,180,69,219,66,215,121,175"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="156,175,214,215,211,219,153,180"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="101,225,175,251"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="141,178,141,212,135,212,135,178"/>
+</map>

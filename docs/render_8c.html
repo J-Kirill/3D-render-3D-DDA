@@ -1,0 +1,1227 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>3D-render-3D-DDA: Файл src/render.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">3D-render-3D-DDA
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Структуры данных</a> &#124;
+<a href="#define-members">Макросы</a> &#124;
+<a href="#func-members">Функции</a> &#124;
+<a href="#var-members">Переменные</a>  </div>
+  <div class="headertitle"><div class="title">Файл render.c</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;math.h&gt;</code><br />
+<code>#include &lt;pthread.h&gt;</code><br />
+<code>#include &lt;stdatomic.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="render_8h_source.html">include/render.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="blocks_8h_source.html">include/blocks.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Граф включаемых заголовочных файлов для render.c:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c__incl.png" border="0" usemap="#asrc_2render_8c" alt=""/></div>
+<map name="asrc_2render_8c" id="asrc_2render_8c">
+<area shape="rect" title=" " alt="" coords="292,5,389,31"/>
+<area shape="rect" title=" " alt="" coords="5,152,73,177"/>
+<area shape="poly" title=" " alt="" coords="293,30,217,48,176,63,137,81,94,111,61,143,57,140,91,107,134,76,174,58,215,43,291,25"/>
+<area shape="rect" title=" " alt="" coords="299,79,383,104"/>
+<area shape="poly" title=" " alt="" coords="343,31,343,65,338,65,338,31"/>
+<area shape="rect" title=" " alt="" coords="407,79,506,104"/>
+<area shape="poly" title=" " alt="" coords="361,28,427,69,425,74,358,33"/>
+<area shape="rect" href="render_8h.html" title=" " alt="" coords="148,79,275,104"/>
+<area shape="poly" title=" " alt="" coords="321,33,246,74,244,69,319,28"/>
+<area shape="rect" href="blocks_8h.html" title=" " alt="" coords="531,79,657,104"/>
+<area shape="poly" title=" " alt="" coords="382,28,540,72,539,77,381,33"/>
+<area shape="poly" title=" " alt="" coords="185,106,81,149,79,144,183,102"/>
+<area shape="rect" title=" " alt="" coords="419,372,502,397"/>
+<area shape="poly" title=" " alt="" coords="276,99,337,117,368,131,396,150,430,183,452,215,465,251,478,298,479,330,473,360,468,358,474,330,473,299,460,253,447,217,426,186,392,154,365,136,335,122,274,104"/>
+<area shape="rect" title=" " alt="" coords="177,372,248,397"/>
+<area shape="poly" title=" " alt="" coords="208,105,193,143,176,197,168,260,169,292,175,323,184,342,195,360,191,363,179,345,170,325,164,293,162,260,171,196,188,141,203,103"/>
+<area shape="rect" href="world_8h.html" title=" " alt="" coords="305,225,376,251"/>
+<area shape="poly" title=" " alt="" coords="224,102,289,176,323,213,319,217,285,179,220,106"/>
+<area shape="rect" href="raycast_8h.html" title=" " alt="" coords="299,152,382,177"/>
+<area shape="poly" title=" " alt="" coords="233,102,308,143,306,147,231,106"/>
+<area shape="rect" href="texture_8h.html" title=" " alt="" coords="200,225,281,251"/>
+<area shape="poly" title=" " alt="" coords="216,104,238,211,233,212,211,105"/>
+<area shape="poly" title=" " alt="" coords="367,248,400,268,431,297,448,327,458,358,453,359,443,329,427,300,396,273,364,253"/>
+<area shape="poly" title=" " alt="" coords="332,253,234,363,230,360,328,249"/>
+<area shape="rect" href="arena_8h.html" title=" " alt="" coords="301,299,372,324"/>
+<area shape="poly" title=" " alt="" coords="343,251,341,285,335,285,337,251"/>
+<area shape="poly" title=" " alt="" coords="358,322,430,363,427,367,355,326"/>
+<area shape="poly" title=" " alt="" coords="318,326,246,367,243,363,315,322"/>
+<area shape="rect" title=" " alt="" coords="299,372,374,397"/>
+<area shape="poly" title=" " alt="" coords="339,324,339,358,334,358,334,324"/>
+<area shape="poly" title=" " alt="" coords="357,176,408,224,435,259,456,298,464,329,465,358,460,359,459,329,452,300,431,262,404,228,354,180"/>
+<area shape="poly" title=" " alt="" coords="300,172,271,178,240,188,212,204,189,227,182,242,178,259,179,295,189,330,202,359,197,361,184,332,174,296,172,259,177,241,185,224,209,200,238,183,269,173,299,167"/>
+<area shape="poly" title=" " alt="" coords="343,178,343,212,338,212,338,178"/>
+<area shape="poly" title=" " alt="" coords="283,248,334,268,386,296,421,327,447,359,443,363,417,331,383,301,332,272,281,253"/>
+<area shape="poly" title=" " alt="" coords="241,252,220,359,215,358,236,251"/>
+<area shape="poly" title=" " alt="" coords="258,249,311,288,308,292,255,253"/>
+</map>
+</div>
+</div>
+<p><a href="render_8c_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Структуры данных</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structRenderJob.html">RenderJob</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Общие параметры кадра, неизменные до завершения всех потоков.  <a href="structRenderJob.html#details">Подробнее...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Макросы</h2></td></tr>
+<tr class="memitem:ad5a69c724f1ab6c7df1a3d13b70e6073" id="r_ad5a69c724f1ab6c7df1a3d13b70e6073"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#ad5a69c724f1ab6c7df1a3d13b70e6073">RENDER_RAYCAST</a>&#160;&#160;&#160;<a class="el" href="raycast_8h.html#a22f619082f01ec01a2ea548f3e148068">raycast</a></td></tr>
+<tr class="separator:ad5a69c724f1ab6c7df1a3d13b70e6073"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae4f6058c45a018de2c45bc43f0c405ae" id="r_ae4f6058c45a018de2c45bc43f0c405ae"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#ae4f6058c45a018de2c45bc43f0c405ae">MAX_DIST</a>&#160;&#160;&#160;192.0f      /* дальность луча, блоков */</td></tr>
+<tr class="separator:ae4f6058c45a018de2c45bc43f0c405ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b8c2f8bc93ca2985646172310404bc9" id="r_a7b8c2f8bc93ca2985646172310404bc9"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a7b8c2f8bc93ca2985646172310404bc9">FOG_START</a>&#160;&#160;&#160;160.0f      /* с этого расстояния начинается туман; к <a class="el" href="render_8c.html#ae4f6058c45a018de2c45bc43f0c405ae">MAX_DIST</a> блок полностью тонет в нём */</td></tr>
+<tr class="separator:a7b8c2f8bc93ca2985646172310404bc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afcac42921ac80a44153cf3c987f961ef" id="r_afcac42921ac80a44153cf3c987f961ef"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#afcac42921ac80a44153cf3c987f961ef">SKY_R</a>&#160;&#160;&#160;135</td></tr>
+<tr class="separator:afcac42921ac80a44153cf3c987f961ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a112b14be65a48d6419d81bf725f7fa1d" id="r_a112b14be65a48d6419d81bf725f7fa1d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a112b14be65a48d6419d81bf725f7fa1d">SKY_G</a>&#160;&#160;&#160;206</td></tr>
+<tr class="separator:a112b14be65a48d6419d81bf725f7fa1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a645efa81f6d792d8dd7f4b39d4127972" id="r_a645efa81f6d792d8dd7f4b39d4127972"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a645efa81f6d792d8dd7f4b39d4127972">SKY_B</a>&#160;&#160;&#160;235</td></tr>
+<tr class="separator:a645efa81f6d792d8dd7f4b39d4127972"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2d1dd204329d8eab64c0cd778ed2f95" id="r_aa2d1dd204329d8eab64c0cd778ed2f95"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#aa2d1dd204329d8eab64c0cd778ed2f95">RENDER_THREADS</a>&#160;&#160;&#160;32</td></tr>
+<tr class="separator:aa2d1dd204329d8eab64c0cd778ed2f95"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57a35abdaab4ce1835710dac3a771b22" id="r_a57a35abdaab4ce1835710dac3a771b22"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a57a35abdaab4ce1835710dac3a771b22">RENDER_CHUNK_ROWS</a>&#160;&#160;&#160;4</td></tr>
+<tr class="separator:a57a35abdaab4ce1835710dac3a771b22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a8fb34e992d04de23c34503de00852a80" id="r_a8fb34e992d04de23c34503de00852a80"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a8fb34e992d04de23c34503de00852a80">face_light</a> (int axis, int sign)</td></tr>
+<tr class="memdesc:a8fb34e992d04de23c34503de00852a80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Яркость грани в долях 1/256: верх светлее всего, низ темнее, боковые по-разному.  <br /></td></tr>
+<tr class="separator:a8fb34e992d04de23c34503de00852a80"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af0af22b7f9441ed86136157b61ad58dc" id="r_af0af22b7f9441ed86136157b61ad58dc"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#af0af22b7f9441ed86136157b61ad58dc">shade</a> (uint32_t color, int light256, int fog256)</td></tr>
+<tr class="memdesc:af0af22b7f9441ed86136157b61ad58dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Применяет яркость грани и туман к цвету.  <br /></td></tr>
+<tr class="separator:af0af22b7f9441ed86136157b61ad58dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a746734cb8a9404680b284107024009ee" id="r_a746734cb8a9404680b284107024009ee"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a746734cb8a9404680b284107024009ee">flat_color</a> (uint8_t id)</td></tr>
+<tr class="memdesc:a746734cb8a9404680b284107024009ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сплошной цвет блока без текстуры (запасной вариант, если файла текстуры нет).  <br /></td></tr>
+<tr class="separator:a746734cb8a9404680b284107024009ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a62fd755594f35077f5c44cdb7d43eea2" id="r_a62fd755594f35077f5c44cdb7d43eea2"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a62fd755594f35077f5c44cdb7d43eea2">highlight</a> (uint32_t color)</td></tr>
+<tr class="memdesc:a62fd755594f35077f5c44cdb7d43eea2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Осветляет цвет: смешивает с белым, доля 77/256 (около 30%).  <br /></td></tr>
+<tr class="separator:a62fd755594f35077f5c44cdb7d43eea2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64119513ca2d73ce1511539dc0c4161b" id="r_a64119513ca2d73ce1511539dc0c4161b"><td class="memItemLeft" align="right" valign="top">static uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a64119513ca2d73ce1511539dc0c4161b">render_rows</a> (uint32_t *fb, int <a class="el" href="main_8c.html#a649b8f01fd6c0f47ff3cbddaeba63bfb">W</a>, int <a class="el" href="main_8c.html#abec92cc72a096640b821b8cd56a02495">H</a>, const <a class="el" href="structWorld.html">World</a> *w, const <a class="el" href="structCamera.html">Camera</a> *c, const <a class="el" href="structTextureSet.html">TextureSet</a> *textures, const <a class="el" href="structBlockTarget.html">BlockTarget</a> *target, int y_begin, int y_end)</td></tr>
+<tr class="memdesc:a64119513ca2d73ce1511539dc0c4161b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Рисует строки [y_begin, y_end) общего кадрового буфера.  <br /></td></tr>
+<tr class="separator:a64119513ca2d73ce1511539dc0c4161b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1274a8e76923d63b1cc3f4d9e435680" id="r_ad1274a8e76923d63b1cc3f4d9e435680"><td class="memItemLeft" align="right" valign="top">static void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680">render_worker</a> (void *arg)</td></tr>
+<tr class="memdesc:ad1274a8e76923d63b1cc3f4d9e435680"><td class="mdescLeft">&#160;</td><td class="mdescRight">Рабочий поток: берёт очередные строки, пока не закончится кадр.  <br /></td></tr>
+<tr class="separator:ad1274a8e76923d63b1cc3f4d9e435680"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af8493bad2aa681d1bd0ebb900a1de7aa" id="r_af8493bad2aa681d1bd0ebb900a1de7aa"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa">render_init</a> (int <a class="el" href="render_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>)</td></tr>
+<tr class="memdesc:af8493bad2aa681d1bd0ebb900a1de7aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт постоянный пул рабочих потоков (1 — последовательный режим).  <br /></td></tr>
+<tr class="separator:af8493bad2aa681d1bd0ebb900a1de7aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d440e427c7a0fb11fb397065c979f42" id="r_a4d440e427c7a0fb11fb397065c979f42"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a4d440e427c7a0fb11fb397065c979f42">render_destroy</a> (void)</td></tr>
+<tr class="memdesc:a4d440e427c7a0fb11fb397065c979f42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Останавливает пул и освобождает ресурсы. Вызывать между кадрами.  <br /></td></tr>
+<tr class="separator:a4d440e427c7a0fb11fb397065c979f42"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab86669abc3d335b3bac6cf9e04122a68" id="r_ab86669abc3d335b3bac6cf9e04122a68"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#ab86669abc3d335b3bac6cf9e04122a68">render_frame</a> (uint32_t *fb, int <a class="el" href="main_8c.html#a649b8f01fd6c0f47ff3cbddaeba63bfb">W</a>, int <a class="el" href="main_8c.html#abec92cc72a096640b821b8cd56a02495">H</a>, const <a class="el" href="structWorld.html">World</a> *w, const <a class="el" href="structCamera.html">Camera</a> *c, const <a class="el" href="structTextureSet.html">TextureSet</a> *textures, const <a class="el" href="structBlockTarget.html">BlockTarget</a> *target)</td></tr>
+<tr class="memdesc:ab86669abc3d335b3bac6cf9e04122a68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман.  <br /></td></tr>
+<tr class="separator:ab86669abc3d335b3bac6cf9e04122a68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Переменные</h2></td></tr>
+<tr class="memitem:a6cd2f67b409a96566678f09b54bfcce6" id="r_a6cd2f67b409a96566678f09b54bfcce6"><td class="memItemLeft" >struct {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a665b3a0200586dba32bc3c95ec572345" id="r_a665b3a0200586dba32bc3c95ec572345"><td class="memItemLeft" >&#160;&#160;&#160;pthread_t&#160;&#160;&#160;<a class="el" href="render_8c.html#a444a9e7829f0f25ff3d45efd0ead9e52">threads</a> [<a class="el" href="render_8c.html#aa2d1dd204329d8eab64c0cd778ed2f95">RENDER_THREADS</a>]&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a665b3a0200586dba32bc3c95ec572345"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c3f837f7f46405cba22feebf315f1dc" id="r_a6c3f837f7f46405cba22feebf315f1dc"><td class="memItemLeft" >&#160;&#160;&#160;pthread_mutex_t&#160;&#160;&#160;<a class="el" href="render_8c.html#a4acff8232e4aec9cd5c6dc200ac55ef3">mutex</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a6c3f837f7f46405cba22feebf315f1dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afcd6f32b3bf35d0dc5a1aaea7930f7e2" id="r_afcd6f32b3bf35d0dc5a1aaea7930f7e2"><td class="memItemLeft" >&#160;&#160;&#160;pthread_cond_t&#160;&#160;&#160;<a class="el" href="render_8c.html#ab74f19dc6c3ddacab0836347f57082ca">start</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:afcd6f32b3bf35d0dc5a1aaea7930f7e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aab84c83e65b2fc3d2cf5af3e3ae25acd" id="r_aab84c83e65b2fc3d2cf5af3e3ae25acd"><td class="memItemLeft" >&#160;&#160;&#160;pthread_cond_t&#160;&#160;&#160;<a class="el" href="render_8c.html#aba47632bdb6d911ae56229c7ef017723">done</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:aab84c83e65b2fc3d2cf5af3e3ae25acd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aced881ca29ad7f85b432db3be6fbbe3d" id="r_aced881ca29ad7f85b432db3be6fbbe3d"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="structRenderJob.html">RenderJob</a>&#160;&#160;&#160;<a class="el" href="render_8c.html#a7a8a979f7291fa24cd81525f58fae569">job</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:aced881ca29ad7f85b432db3be6fbbe3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9bb0e75339bb3e4fa703b9ffdf4b7eb4" id="r_a9bb0e75339bb3e4fa703b9ffdf4b7eb4"><td class="memItemLeft" >&#160;&#160;&#160;atomic_int&#160;&#160;&#160;<a class="el" href="render_8c.html#a0523b829416fa1d102c65acbaf3706d2">next_row</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a9bb0e75339bb3e4fa703b9ffdf4b7eb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95c3f289799c1c5da2c451f0e3fe9e4f" id="r_a95c3f289799c1c5da2c451f0e3fe9e4f"><td class="memItemLeft" >&#160;&#160;&#160;uint64_t&#160;&#160;&#160;<a class="el" href="render_8c.html#ae45b583f8dd7afc184e1fc3bca91bc04">generation</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a95c3f289799c1c5da2c451f0e3fe9e4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a522d4600a632edb558e2d4a919bb4925" id="r_a522d4600a632edb558e2d4a919bb4925"><td class="memItemLeft" >&#160;&#160;&#160;uint64_t&#160;&#160;&#160;<a class="el" href="render_8c.html#addb470e25f9728317223799ea18c6d10">total_steps</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a522d4600a632edb558e2d4a919bb4925"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a08aecb00c6cd63be2e2a9cfa2089712a" id="r_a08aecb00c6cd63be2e2a9cfa2089712a"><td class="memItemLeft" >&#160;&#160;&#160;int&#160;&#160;&#160;<a class="el" href="render_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a08aecb00c6cd63be2e2a9cfa2089712a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adbc87de443e4a67f9e9e6dfcf4d77c01" id="r_adbc87de443e4a67f9e9e6dfcf4d77c01"><td class="memItemLeft" >&#160;&#160;&#160;int&#160;&#160;&#160;<a class="el" href="render_8c.html#a8f742a514df155060c3a2cc0457680a9">remaining</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:adbc87de443e4a67f9e9e6dfcf4d77c01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64a273e9b78aff26ab09a573379c7ef1" id="r_a64a273e9b78aff26ab09a573379c7ef1"><td class="memItemLeft" >&#160;&#160;&#160;bool&#160;&#160;&#160;<a class="el" href="render_8c.html#a53a2d16dac430353052f49aaa0cce34a">stop</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a64a273e9b78aff26ab09a573379c7ef1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6cd2f67b409a96566678f09b54bfcce6" id="r_a6cd2f67b409a96566678f09b54bfcce6"><td class="memItemLeft" valign="top">}&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a6cd2f67b409a96566678f09b54bfcce6">pool</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memdesc:a6cd2f67b409a96566678f09b54bfcce6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Постоянный пул; mutex защищает состояние кадра, next_row — атомарный счётчик свободных строк.  <br /></td></tr>
+<tr class="separator:a6cd2f67b409a96566678f09b54bfcce6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Макросы</h2>
+<a id="a7b8c2f8bc93ca2985646172310404bc9" name="a7b8c2f8bc93ca2985646172310404bc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b8c2f8bc93ca2985646172310404bc9">&#9670;&#160;</a></span>FOG_START</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define FOG_START&#160;&#160;&#160;160.0f      /* с этого расстояния начинается туман; к <a class="el" href="render_8c.html#ae4f6058c45a018de2c45bc43f0c405ae">MAX_DIST</a> блок полностью тонет в нём */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00015">15</a></p>
+
+</div>
+</div>
+<a id="ae4f6058c45a018de2c45bc43f0c405ae" name="ae4f6058c45a018de2c45bc43f0c405ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4f6058c45a018de2c45bc43f0c405ae">&#9670;&#160;</a></span>MAX_DIST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX_DIST&#160;&#160;&#160;192.0f      /* дальность луча, блоков */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00014">14</a></p>
+
+</div>
+</div>
+<a id="a57a35abdaab4ce1835710dac3a771b22" name="a57a35abdaab4ce1835710dac3a771b22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57a35abdaab4ce1835710dac3a771b22">&#9670;&#160;</a></span>RENDER_CHUNK_ROWS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RENDER_CHUNK_ROWS&#160;&#160;&#160;4</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00148">148</a></p>
+
+</div>
+</div>
+<a id="ad5a69c724f1ab6c7df1a3d13b70e6073" name="ad5a69c724f1ab6c7df1a3d13b70e6073"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5a69c724f1ab6c7df1a3d13b70e6073">&#9670;&#160;</a></span>RENDER_RAYCAST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RENDER_RAYCAST&#160;&#160;&#160;<a class="el" href="raycast_8h.html#a22f619082f01ec01a2ea548f3e148068">raycast</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00011">11</a></p>
+
+</div>
+</div>
+<a id="aa2d1dd204329d8eab64c0cd778ed2f95" name="aa2d1dd204329d8eab64c0cd778ed2f95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2d1dd204329d8eab64c0cd778ed2f95">&#9670;&#160;</a></span>RENDER_THREADS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RENDER_THREADS&#160;&#160;&#160;32</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00145">145</a></p>
+
+</div>
+</div>
+<a id="a645efa81f6d792d8dd7f4b39d4127972" name="a645efa81f6d792d8dd7f4b39d4127972"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a645efa81f6d792d8dd7f4b39d4127972">&#9670;&#160;</a></span>SKY_B</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SKY_B&#160;&#160;&#160;235</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00019">19</a></p>
+
+</div>
+</div>
+<a id="a112b14be65a48d6419d81bf725f7fa1d" name="a112b14be65a48d6419d81bf725f7fa1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a112b14be65a48d6419d81bf725f7fa1d">&#9670;&#160;</a></span>SKY_G</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SKY_G&#160;&#160;&#160;206</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00018">18</a></p>
+
+</div>
+</div>
+<a id="afcac42921ac80a44153cf3c987f961ef" name="afcac42921ac80a44153cf3c987f961ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcac42921ac80a44153cf3c987f961ef">&#9670;&#160;</a></span>SKY_R</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SKY_R&#160;&#160;&#160;135</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00017">17</a></p>
+
+</div>
+</div>
+<h2 class="groupheader">Функции</h2>
+<a id="a8fb34e992d04de23c34503de00852a80" name="a8fb34e992d04de23c34503de00852a80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fb34e992d04de23c34503de00852a80">&#9670;&#160;</a></span>face_light()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int face_light </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>axis</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>sign</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Яркость грани в долях 1/256: верх светлее всего, низ темнее, боковые по-разному. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">axis</td><td>ось последнего шага DDA (0 = X, 1 = Y, 2 = Z) </td></tr>
+    <tr><td class="paramname">sign</td><td>направление шага по оси: +1 или -1 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00026">26</a></p>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c_a8fb34e992d04de23c34503de00852a80_icgraph.png" border="0" usemap="#arender_8c_a8fb34e992d04de23c34503de00852a80_icgraph" alt=""/></div>
+<map name="arender_8c_a8fb34e992d04de23c34503de00852a80_icgraph" id="arender_8c_a8fb34e992d04de23c34503de00852a80_icgraph">
+<area shape="rect" title="Яркость грани в долях 1/256: верх светлее всего, низ темнее, боковые по&#45;разному." alt="" coords="580,29,667,55"/>
+<area shape="rect" href="render_8c.html#a64119513ca2d73ce1511539dc0c4161b" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="429,29,532,55"/>
+<area shape="poly" title=" " alt="" coords="567,45,532,45,532,39,567,39"/>
+<area shape="rect" href="render_8c.html#ab86669abc3d335b3bac6cf9e04122a68" title="Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман." alt="" coords="108,5,219,31"/>
+<area shape="poly" title=" " alt="" coords="416,40,219,25,219,19,416,34"/>
+<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="267,55,381,80"/>
+<area shape="poly" title=" " alt="" coords="416,55,382,61,381,55,415,50"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,31,60,56"/>
+<area shape="poly" title=" " alt="" coords="95,34,61,41,60,36,94,29"/>
+<area shape="rect" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="117,55,209,80"/>
+<area shape="poly" title=" " alt="" coords="253,70,210,70,210,65,253,65"/>
+<area shape="poly" title=" " alt="" coords="104,59,60,51,61,46,104,54"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a746734cb8a9404680b284107024009ee" name="a746734cb8a9404680b284107024009ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a746734cb8a9404680b284107024009ee">&#9670;&#160;</a></span>flat_color()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static uint32_t flat_color </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сплошной цвет блока без текстуры (запасной вариант, если файла текстуры нет). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00048">48</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c_a746734cb8a9404680b284107024009ee_cgraph.png" border="0" usemap="#arender_8c_a746734cb8a9404680b284107024009ee_cgraph" alt=""/></div>
+<map name="arender_8c_a746734cb8a9404680b284107024009ee_cgraph" id="arender_8c_a746734cb8a9404680b284107024009ee_cgraph">
+<area shape="rect" title="Сплошной цвет блока без текстуры (запасной вариант, если файла текстуры нет)." alt="" coords="5,5,88,31"/>
+<area shape="rect" href="render_8h.html#aa843f8d6b1ea004a4c4e9c25ca4d7ea5" title="Упаковывает компоненты в 32&#45;битный цвет формата ARGB8888 (альфа 0xFF, непрозрачный)." alt="" coords="136,5,179,31"/>
+<area shape="poly" title=" " alt="" coords="88,15,122,15,122,21,88,21"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c_a746734cb8a9404680b284107024009ee_icgraph.png" border="0" usemap="#arender_8c_a746734cb8a9404680b284107024009ee_icgraph" alt=""/></div>
+<map name="arender_8c_a746734cb8a9404680b284107024009ee_icgraph" id="arender_8c_a746734cb8a9404680b284107024009ee_icgraph">
+<area shape="rect" title="Сплошной цвет блока без текстуры (запасной вариант, если файла текстуры нет)." alt="" coords="580,29,663,55"/>
+<area shape="rect" href="render_8c.html#a64119513ca2d73ce1511539dc0c4161b" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="429,29,532,55"/>
+<area shape="poly" title=" " alt="" coords="566,45,532,45,532,39,566,39"/>
+<area shape="rect" href="render_8c.html#ab86669abc3d335b3bac6cf9e04122a68" title="Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман." alt="" coords="108,5,219,31"/>
+<area shape="poly" title=" " alt="" coords="416,40,219,25,219,19,416,34"/>
+<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="267,55,381,80"/>
+<area shape="poly" title=" " alt="" coords="416,55,382,61,381,55,415,50"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,31,60,56"/>
+<area shape="poly" title=" " alt="" coords="95,34,61,41,60,36,94,29"/>
+<area shape="rect" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="117,55,209,80"/>
+<area shape="poly" title=" " alt="" coords="253,70,210,70,210,65,253,65"/>
+<area shape="poly" title=" " alt="" coords="104,59,60,51,61,46,104,54"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a62fd755594f35077f5c44cdb7d43eea2" name="a62fd755594f35077f5c44cdb7d43eea2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62fd755594f35077f5c44cdb7d43eea2">&#9670;&#160;</a></span>highlight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static uint32_t highlight </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>color</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Осветляет цвет: смешивает с белым, доля 77/256 (около 30%). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00065">65</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c_a62fd755594f35077f5c44cdb7d43eea2_cgraph.png" border="0" usemap="#arender_8c_a62fd755594f35077f5c44cdb7d43eea2_cgraph" alt=""/></div>
+<map name="arender_8c_a62fd755594f35077f5c44cdb7d43eea2_cgraph" id="arender_8c_a62fd755594f35077f5c44cdb7d43eea2_cgraph">
+<area shape="rect" title="Осветляет цвет: смешивает с белым, доля 77/256 (около 30%)." alt="" coords="5,5,84,31"/>
+<area shape="rect" href="render_8h.html#aa843f8d6b1ea004a4c4e9c25ca4d7ea5" title="Упаковывает компоненты в 32&#45;битный цвет формата ARGB8888 (альфа 0xFF, непрозрачный)." alt="" coords="132,5,175,31"/>
+<area shape="poly" title=" " alt="" coords="84,15,119,15,119,21,84,21"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c_a62fd755594f35077f5c44cdb7d43eea2_icgraph.png" border="0" usemap="#arender_8c_a62fd755594f35077f5c44cdb7d43eea2_icgraph" alt=""/></div>
+<map name="arender_8c_a62fd755594f35077f5c44cdb7d43eea2_icgraph" id="arender_8c_a62fd755594f35077f5c44cdb7d43eea2_icgraph">
+<area shape="rect" title="Осветляет цвет: смешивает с белым, доля 77/256 (около 30%)." alt="" coords="580,29,659,55"/>
+<area shape="rect" href="render_8c.html#a64119513ca2d73ce1511539dc0c4161b" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="429,29,532,55"/>
+<area shape="poly" title=" " alt="" coords="566,45,532,45,532,39,566,39"/>
+<area shape="rect" href="render_8c.html#ab86669abc3d335b3bac6cf9e04122a68" title="Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман." alt="" coords="108,5,219,31"/>
+<area shape="poly" title=" " alt="" coords="416,40,219,25,219,19,416,34"/>
+<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="267,55,381,80"/>
+<area shape="poly" title=" " alt="" coords="416,55,382,61,381,55,415,50"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,31,60,56"/>
+<area shape="poly" title=" " alt="" coords="95,34,61,41,60,36,94,29"/>
+<area shape="rect" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="117,55,209,80"/>
+<area shape="poly" title=" " alt="" coords="253,70,210,70,210,65,253,65"/>
+<area shape="poly" title=" " alt="" coords="104,59,60,51,61,46,104,54"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a4d440e427c7a0fb11fb397065c979f42" name="a4d440e427c7a0fb11fb397065c979f42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d440e427c7a0fb11fb397065c979f42">&#9670;&#160;</a></span>render_destroy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void render_destroy </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Останавливает пул и освобождает ресурсы. Вызывать между кадрами. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00242">242</a></p>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c_a4d440e427c7a0fb11fb397065c979f42_icgraph.png" border="0" usemap="#arender_8c_a4d440e427c7a0fb11fb397065c979f42_icgraph" alt=""/></div>
+<map name="arender_8c_a4d440e427c7a0fb11fb397065c979f42_icgraph" id="arender_8c_a4d440e427c7a0fb11fb397065c979f42_icgraph">
+<area shape="rect" title="Останавливает пул и освобождает ресурсы. Вызывать между кадрами." alt="" coords="248,5,368,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="234,21,60,21,60,15,234,15"/>
+<area shape="rect" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="108,31,200,56"/>
+<area shape="poly" title=" " alt="" coords="235,33,201,38,200,33,234,27"/>
+<area shape="poly" title=" " alt="" coords="94,34,60,26,61,21,95,28"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ab86669abc3d335b3bac6cf9e04122a68" name="ab86669abc3d335b3bac6cf9e04122a68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab86669abc3d335b3bac6cf9e04122a68">&#9670;&#160;</a></span>render_frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t render_frame </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t *&#160;</td>
+          <td class="paramname"><em>fb</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>W</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>H</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structCamera.html">Camera</a> *&#160;</td>
+          <td class="paramname"><em>c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structTextureSet.html">TextureSet</a> *&#160;</td>
+          <td class="paramname"><em>textures</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structBlockTarget.html">BlockTarget</a> *&#160;</td>
+          <td class="paramname"><em>target</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fb</td><td>кадровый буфер W*H пикселей ARGB8888 </td></tr>
+    <tr><td class="paramname">W,H</td><td>размеры буфера </td></tr>
+    <tr><td class="paramname">w</td><td>мир </td></tr>
+    <tr><td class="paramname">c</td><td>камера </td></tr>
+    <tr><td class="paramname">textures</td><td>набор текстур (блоки без текстуры рисуются сплошным цветом) </td></tr>
+    <tr><td class="paramname">target</td><td>блок под прицелом для подсветки или NULL </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Заметки</dt><dd>Блокирует вызывающий поток до завершения кадра; мир и текстуры нельзя изменять во время вызова. </dd></dl>
+<dl class="section return"><dt>Возвращает</dt><dd>суммарное число шагов DDA по всем лучам (для статистики) </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00255">255</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c_ab86669abc3d335b3bac6cf9e04122a68_cgraph.png" border="0" usemap="#arender_8c_ab86669abc3d335b3bac6cf9e04122a68_cgraph" alt=""/></div>
+<map name="arender_8c_ab86669abc3d335b3bac6cf9e04122a68_cgraph" id="arender_8c_ab86669abc3d335b3bac6cf9e04122a68_cgraph">
+<area shape="rect" title="Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман." alt="" coords="5,156,116,181"/>
+<area shape="rect" href="render_8c.html#a64119513ca2d73ce1511539dc0c4161b" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="164,156,267,181"/>
+<area shape="poly" title=" " alt="" coords="116,166,150,166,150,171,116,171"/>
+<area shape="rect" href="render_8c.html#a8fb34e992d04de23c34503de00852a80" title="Яркость грани в долях 1/256: верх светлее всего, низ темнее, боковые по&#45;разному." alt="" coords="333,5,420,31"/>
+<area shape="poly" title=" " alt="" coords="221,154,256,100,282,68,313,40,320,35,323,40,316,44,286,72,260,103,226,157"/>
+<area shape="rect" href="render_8c.html#a746734cb8a9404680b284107024009ee" title="Сплошной цвет блока без текстуры (запасной вариант, если файла текстуры нет)." alt="" coords="335,55,418,80"/>
+<area shape="poly" title=" " alt="" coords="232,154,313,97,335,84,338,89,316,102,235,158"/>
+<area shape="rect" href="render_8h.html#aa843f8d6b1ea004a4c4e9c25ca4d7ea5" title="Упаковывает компоненты в 32&#45;битный цвет формата ARGB8888 (альфа 0xFF, непрозрачный)." alt="" coords="487,131,529,156"/>
+<area shape="poly" title=" " alt="" coords="256,153,314,141,400,136,473,138,473,143,400,141,315,146,257,159"/>
+<area shape="rect" href="render_8c.html#a62fd755594f35077f5c44cdb7d43eea2" title="Осветляет цвет: смешивает с белым, доля 77/256 (около 30%)." alt="" coords="337,156,416,181"/>
+<area shape="poly" title=" " alt="" coords="267,166,324,166,324,171,267,171"/>
+<area shape="rect" href="render_8c.html#af0af22b7f9441ed86136157b61ad58dc" title="Применяет яркость грани и туман к цвету." alt="" coords="346,205,407,231"/>
+<area shape="poly" title=" " alt="" coords="258,179,333,202,332,207,257,184"/>
+<area shape="rect" href="texture_8h.html#a3760f99ace5afc400f743836faa92a55" title="Текстура для грани блока или NULL, если для неё текстуры нет." alt="" coords="329,255,424,280"/>
+<area shape="poly" title=" " alt="" coords="233,180,270,209,316,240,329,247,327,251,313,244,267,213,230,184"/>
+<area shape="rect" href="texture_8h.html#ace9e3a65f52728a33e2288424e9c694a" title="Цвет текстуры в точке (u, v), ближайший пиксель, без сглаживания." alt="" coords="315,304,439,329"/>
+<area shape="poly" title=" " alt="" coords="226,180,261,232,287,262,316,289,326,296,323,300,313,293,283,266,257,235,222,183"/>
+<area shape="poly" title=" " alt="" coords="405,78,440,97,478,121,475,125,437,102,402,83"/>
+<area shape="poly" title=" " alt="" coords="416,159,473,147,474,153,417,164"/>
+<area shape="poly" title=" " alt="" coords="407,205,437,190,479,162,482,167,440,195,409,210"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c_ab86669abc3d335b3bac6cf9e04122a68_icgraph.png" border="0" usemap="#arender_8c_ab86669abc3d335b3bac6cf9e04122a68_icgraph" alt=""/></div>
+<map name="arender_8c_ab86669abc3d335b3bac6cf9e04122a68_icgraph" id="arender_8c_ab86669abc3d335b3bac6cf9e04122a68_icgraph">
+<area shape="rect" title="Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман." alt="" coords="108,5,219,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="af8493bad2aa681d1bd0ebb900a1de7aa" name="af8493bad2aa681d1bd0ebb900a1de7aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8493bad2aa681d1bd0ebb900a1de7aa">&#9670;&#160;</a></span>render_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool render_init </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>count</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт постоянный пул рабочих потоков (1 — последовательный режим). </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">count</td><td>число потоков рендеринга, от 1 до 32 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>true при успехе </dd></dl>
+<dl class="section note"><dt>Заметки</dt><dd>Вызывать из главного потока до render_frame. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00211">211</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c_af8493bad2aa681d1bd0ebb900a1de7aa_cgraph.png" border="0" usemap="#arender_8c_af8493bad2aa681d1bd0ebb900a1de7aa_cgraph" alt=""/></div>
+<map name="arender_8c_af8493bad2aa681d1bd0ebb900a1de7aa_cgraph" id="arender_8c_af8493bad2aa681d1bd0ebb900a1de7aa_cgraph">
+<area shape="rect" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="5,132,97,157"/>
+<area shape="rect" href="render_8c.html#a4d440e427c7a0fb11fb397065c979f42" title="Останавливает пул и освобождает ресурсы. Вызывать между кадрами." alt="" coords="145,107,265,132"/>
+<area shape="poly" title=" " alt="" coords="97,135,131,129,132,134,98,140"/>
+<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="148,156,263,181"/>
+<area shape="poly" title=" " alt="" coords="98,149,135,155,134,160,97,154"/>
+<area shape="rect" href="render_8c.html#a64119513ca2d73ce1511539dc0c4161b" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="313,156,416,181"/>
+<area shape="poly" title=" " alt="" coords="263,166,300,166,300,171,263,171"/>
+<area shape="rect" href="render_8c.html#a8fb34e992d04de23c34503de00852a80" title="Яркость грани в долях 1/256: верх светлее всего, низ темнее, боковые по&#45;разному." alt="" coords="483,5,569,31"/>
+<area shape="poly" title=" " alt="" coords="371,154,405,100,432,68,462,40,469,35,472,40,466,44,435,72,410,103,375,157"/>
+<area shape="rect" href="render_8c.html#a746734cb8a9404680b284107024009ee" title="Сплошной цвет блока без текстуры (запасной вариант, если файла текстуры нет)." alt="" coords="485,55,567,80"/>
+<area shape="poly" title=" " alt="" coords="381,154,463,97,485,84,487,89,465,102,384,158"/>
+<area shape="rect" href="render_8h.html#aa843f8d6b1ea004a4c4e9c25ca4d7ea5" title="Упаковывает компоненты в 32&#45;битный цвет формата ARGB8888 (альфа 0xFF, непрозрачный)." alt="" coords="636,131,679,156"/>
+<area shape="poly" title=" " alt="" coords="405,153,464,141,549,136,622,138,622,143,549,141,464,146,406,159"/>
+<area shape="rect" href="render_8c.html#a62fd755594f35077f5c44cdb7d43eea2" title="Осветляет цвет: смешивает с белым, доля 77/256 (около 30%)." alt="" coords="487,156,565,181"/>
+<area shape="poly" title=" " alt="" coords="416,166,473,166,473,171,416,171"/>
+<area shape="rect" href="render_8c.html#af0af22b7f9441ed86136157b61ad58dc" title="Применяет яркость грани и туман к цвету." alt="" coords="495,205,557,231"/>
+<area shape="poly" title=" " alt="" coords="408,179,483,202,481,207,406,184"/>
+<area shape="rect" href="texture_8h.html#a3760f99ace5afc400f743836faa92a55" title="Текстура для грани блока или NULL, если для неё текстуры нет." alt="" coords="479,255,573,280"/>
+<area shape="poly" title=" " alt="" coords="383,180,419,209,465,240,479,247,476,251,463,244,416,213,379,184"/>
+<area shape="rect" href="texture_8h.html#ace9e3a65f52728a33e2288424e9c694a" title="Цвет текстуры в точке (u, v), ближайший пиксель, без сглаживания." alt="" coords="464,304,588,329"/>
+<area shape="poly" title=" " alt="" coords="375,180,410,232,436,262,466,289,475,296,472,300,462,293,432,266,406,235,371,183"/>
+<area shape="poly" title=" " alt="" coords="554,78,589,97,627,121,624,125,587,102,552,83"/>
+<area shape="poly" title=" " alt="" coords="565,159,622,147,623,153,566,164"/>
+<area shape="poly" title=" " alt="" coords="556,205,587,190,628,162,631,167,589,195,558,210"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c_af8493bad2aa681d1bd0ebb900a1de7aa_icgraph.png" border="0" usemap="#arender_8c_af8493bad2aa681d1bd0ebb900a1de7aa_icgraph" alt=""/></div>
+<map name="arender_8c_af8493bad2aa681d1bd0ebb900a1de7aa_icgraph" id="arender_8c_af8493bad2aa681d1bd0ebb900a1de7aa_icgraph">
+<area shape="rect" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="108,5,200,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a64119513ca2d73ce1511539dc0c4161b" name="a64119513ca2d73ce1511539dc0c4161b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64119513ca2d73ce1511539dc0c4161b">&#9670;&#160;</a></span>render_rows()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static uint64_t render_rows </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t *&#160;</td>
+          <td class="paramname"><em>fb</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>W</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>H</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structCamera.html">Camera</a> *&#160;</td>
+          <td class="paramname"><em>c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structTextureSet.html">TextureSet</a> *&#160;</td>
+          <td class="paramname"><em>textures</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structBlockTarget.html">BlockTarget</a> *&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y_begin</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y_end</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Рисует строки [y_begin, y_end) общего кадрового буфера. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00074">74</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c_a64119513ca2d73ce1511539dc0c4161b_cgraph.png" border="0" usemap="#arender_8c_a64119513ca2d73ce1511539dc0c4161b_cgraph" alt=""/></div>
+<map name="arender_8c_a64119513ca2d73ce1511539dc0c4161b_cgraph" id="arender_8c_a64119513ca2d73ce1511539dc0c4161b_cgraph">
+<area shape="rect" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="5,156,108,181"/>
+<area shape="rect" href="render_8c.html#a8fb34e992d04de23c34503de00852a80" title="Яркость грани в долях 1/256: верх светлее всего, низ темнее, боковые по&#45;разному." alt="" coords="175,5,261,31"/>
+<area shape="poly" title=" " alt="" coords="63,154,97,100,124,68,154,40,161,35,164,40,158,44,127,72,102,103,67,157"/>
+<area shape="rect" href="render_8c.html#a746734cb8a9404680b284107024009ee" title="Сплошной цвет блока без текстуры (запасной вариант, если файла текстуры нет)." alt="" coords="177,55,259,80"/>
+<area shape="poly" title=" " alt="" coords="73,154,155,97,177,84,179,89,157,102,76,158"/>
+<area shape="rect" href="render_8h.html#aa843f8d6b1ea004a4c4e9c25ca4d7ea5" title="Упаковывает компоненты в 32&#45;битный цвет формата ARGB8888 (альфа 0xFF, непрозрачный)." alt="" coords="328,131,371,156"/>
+<area shape="poly" title=" " alt="" coords="97,153,156,141,241,136,314,138,314,143,241,141,156,146,98,159"/>
+<area shape="rect" href="render_8c.html#a62fd755594f35077f5c44cdb7d43eea2" title="Осветляет цвет: смешивает с белым, доля 77/256 (около 30%)." alt="" coords="179,156,257,181"/>
+<area shape="poly" title=" " alt="" coords="108,166,165,166,165,171,108,171"/>
+<area shape="rect" href="render_8c.html#af0af22b7f9441ed86136157b61ad58dc" title="Применяет яркость грани и туман к цвету." alt="" coords="187,205,249,231"/>
+<area shape="poly" title=" " alt="" coords="100,179,175,202,173,207,98,184"/>
+<area shape="rect" href="texture_8h.html#a3760f99ace5afc400f743836faa92a55" title="Текстура для грани блока или NULL, если для неё текстуры нет." alt="" coords="171,255,265,280"/>
+<area shape="poly" title=" " alt="" coords="75,180,111,209,157,240,171,247,168,251,155,244,108,213,71,184"/>
+<area shape="rect" href="texture_8h.html#ace9e3a65f52728a33e2288424e9c694a" title="Цвет текстуры в точке (u, v), ближайший пиксель, без сглаживания." alt="" coords="156,304,280,329"/>
+<area shape="poly" title=" " alt="" coords="67,180,102,232,128,262,158,289,167,296,164,300,154,293,124,266,98,235,63,183"/>
+<area shape="poly" title=" " alt="" coords="246,78,281,97,319,121,316,125,279,102,244,83"/>
+<area shape="poly" title=" " alt="" coords="257,159,314,147,315,153,258,164"/>
+<area shape="poly" title=" " alt="" coords="248,205,279,190,320,162,323,167,281,195,250,210"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c_a64119513ca2d73ce1511539dc0c4161b_icgraph.png" border="0" usemap="#arender_8c_a64119513ca2d73ce1511539dc0c4161b_icgraph" alt=""/></div>
+<map name="arender_8c_a64119513ca2d73ce1511539dc0c4161b_icgraph" id="arender_8c_a64119513ca2d73ce1511539dc0c4161b_icgraph">
+<area shape="rect" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="429,29,532,55"/>
+<area shape="rect" href="render_8c.html#ab86669abc3d335b3bac6cf9e04122a68" title="Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман." alt="" coords="108,5,219,31"/>
+<area shape="poly" title=" " alt="" coords="416,40,219,25,219,19,416,34"/>
+<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="267,55,381,80"/>
+<area shape="poly" title=" " alt="" coords="416,55,382,61,381,55,415,50"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,31,60,56"/>
+<area shape="poly" title=" " alt="" coords="95,34,61,41,60,36,94,29"/>
+<area shape="rect" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="117,55,209,80"/>
+<area shape="poly" title=" " alt="" coords="253,70,210,70,210,65,253,65"/>
+<area shape="poly" title=" " alt="" coords="104,59,60,51,61,46,104,54"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ad1274a8e76923d63b1cc3f4d9e435680" name="ad1274a8e76923d63b1cc3f4d9e435680"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1274a8e76923d63b1cc3f4d9e435680">&#9670;&#160;</a></span>render_worker()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void * render_worker </td>
+          <td>(</td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>arg</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Рабочий поток: берёт очередные строки, пока не закончится кадр. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00176">176</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c_ad1274a8e76923d63b1cc3f4d9e435680_cgraph.png" border="0" usemap="#arender_8c_ad1274a8e76923d63b1cc3f4d9e435680_cgraph" alt=""/></div>
+<map name="arender_8c_ad1274a8e76923d63b1cc3f4d9e435680_cgraph" id="arender_8c_ad1274a8e76923d63b1cc3f4d9e435680_cgraph">
+<area shape="rect" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="5,156,120,181"/>
+<area shape="rect" href="render_8c.html#a64119513ca2d73ce1511539dc0c4161b" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="168,156,271,181"/>
+<area shape="poly" title=" " alt="" coords="120,166,154,166,154,171,120,171"/>
+<area shape="rect" href="render_8c.html#a8fb34e992d04de23c34503de00852a80" title="Яркость грани в долях 1/256: верх светлее всего, низ темнее, боковые по&#45;разному." alt="" coords="337,5,424,31"/>
+<area shape="poly" title=" " alt="" coords="225,154,260,100,286,68,317,40,324,35,327,40,320,44,290,72,264,103,230,157"/>
+<area shape="rect" href="render_8c.html#a746734cb8a9404680b284107024009ee" title="Сплошной цвет блока без текстуры (запасной вариант, если файла текстуры нет)." alt="" coords="339,55,422,80"/>
+<area shape="poly" title=" " alt="" coords="236,154,317,97,339,84,342,89,320,102,239,158"/>
+<area shape="rect" href="render_8h.html#aa843f8d6b1ea004a4c4e9c25ca4d7ea5" title="Упаковывает компоненты в 32&#45;битный цвет формата ARGB8888 (альфа 0xFF, непрозрачный)." alt="" coords="491,131,533,156"/>
+<area shape="poly" title=" " alt="" coords="260,153,318,141,404,136,477,138,477,143,404,141,319,146,261,159"/>
+<area shape="rect" href="render_8c.html#a62fd755594f35077f5c44cdb7d43eea2" title="Осветляет цвет: смешивает с белым, доля 77/256 (около 30%)." alt="" coords="341,156,420,181"/>
+<area shape="poly" title=" " alt="" coords="271,166,328,166,328,171,271,171"/>
+<area shape="rect" href="render_8c.html#af0af22b7f9441ed86136157b61ad58dc" title="Применяет яркость грани и туман к цвету." alt="" coords="350,205,411,231"/>
+<area shape="poly" title=" " alt="" coords="262,179,337,202,336,207,261,184"/>
+<area shape="rect" href="texture_8h.html#a3760f99ace5afc400f743836faa92a55" title="Текстура для грани блока или NULL, если для неё текстуры нет." alt="" coords="333,255,428,280"/>
+<area shape="poly" title=" " alt="" coords="237,180,274,209,320,240,333,247,331,251,317,244,271,213,234,184"/>
+<area shape="rect" href="texture_8h.html#ace9e3a65f52728a33e2288424e9c694a" title="Цвет текстуры в точке (u, v), ближайший пиксель, без сглаживания." alt="" coords="319,304,443,329"/>
+<area shape="poly" title=" " alt="" coords="230,180,265,232,291,262,320,289,330,296,327,300,317,293,287,266,261,235,226,183"/>
+<area shape="poly" title=" " alt="" coords="409,78,444,97,482,121,479,125,441,102,406,83"/>
+<area shape="poly" title=" " alt="" coords="420,159,477,147,478,153,421,164"/>
+<area shape="poly" title=" " alt="" coords="411,205,441,190,483,162,486,167,444,195,413,210"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c_ad1274a8e76923d63b1cc3f4d9e435680_icgraph.png" border="0" usemap="#arender_8c_ad1274a8e76923d63b1cc3f4d9e435680_icgraph" alt=""/></div>
+<map name="arender_8c_ad1274a8e76923d63b1cc3f4d9e435680_icgraph" id="arender_8c_ad1274a8e76923d63b1cc3f4d9e435680_icgraph">
+<area shape="rect" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="248,5,363,31"/>
+<area shape="rect" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="108,5,200,31"/>
+<area shape="poly" title=" " alt="" coords="234,21,200,21,200,15,234,15"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="af0af22b7f9441ed86136157b61ad58dc" name="af0af22b7f9441ed86136157b61ad58dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0af22b7f9441ed86136157b61ad58dc">&#9670;&#160;</a></span>shade()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static uint32_t shade </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>color</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>light256</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>fog256</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Применяет яркость грани и туман к цвету. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">color</td><td>исходный цвет (текстура или сплошной) </td></tr>
+    <tr><td class="paramname">light256</td><td>яркость, 0..256 (256 = без изменений) </td></tr>
+    <tr><td class="paramname">fog256</td><td>доля тумана, 0..256 (0 = нет тумана, 256 = цвет неба) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00037">37</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c_af0af22b7f9441ed86136157b61ad58dc_cgraph.png" border="0" usemap="#arender_8c_af0af22b7f9441ed86136157b61ad58dc_cgraph" alt=""/></div>
+<map name="arender_8c_af0af22b7f9441ed86136157b61ad58dc_cgraph" id="arender_8c_af0af22b7f9441ed86136157b61ad58dc_cgraph">
+<area shape="rect" title="Применяет яркость грани и туман к цвету." alt="" coords="5,5,67,31"/>
+<area shape="rect" href="render_8h.html#aa843f8d6b1ea004a4c4e9c25ca4d7ea5" title="Упаковывает компоненты в 32&#45;битный цвет формата ARGB8888 (альфа 0xFF, непрозрачный)." alt="" coords="115,5,157,31"/>
+<area shape="poly" title=" " alt="" coords="67,15,101,15,101,21,67,21"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="render_8c_af0af22b7f9441ed86136157b61ad58dc_icgraph.png" border="0" usemap="#arender_8c_af0af22b7f9441ed86136157b61ad58dc_icgraph" alt=""/></div>
+<map name="arender_8c_af0af22b7f9441ed86136157b61ad58dc_icgraph" id="arender_8c_af0af22b7f9441ed86136157b61ad58dc_icgraph">
+<area shape="rect" title="Применяет яркость грани и туман к цвету." alt="" coords="580,29,641,55"/>
+<area shape="rect" href="render_8c.html#a64119513ca2d73ce1511539dc0c4161b" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="429,29,532,55"/>
+<area shape="poly" title=" " alt="" coords="566,45,532,45,532,39,566,39"/>
+<area shape="rect" href="render_8c.html#ab86669abc3d335b3bac6cf9e04122a68" title="Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман." alt="" coords="108,5,219,31"/>
+<area shape="poly" title=" " alt="" coords="416,40,219,25,219,19,416,34"/>
+<area shape="rect" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="267,55,381,80"/>
+<area shape="poly" title=" " alt="" coords="416,55,382,61,381,55,415,50"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,31,60,56"/>
+<area shape="poly" title=" " alt="" coords="95,34,61,41,60,36,94,29"/>
+<area shape="rect" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="117,55,209,80"/>
+<area shape="poly" title=" " alt="" coords="253,70,210,70,210,65,253,65"/>
+<area shape="poly" title=" " alt="" coords="104,59,60,51,61,46,104,54"/>
+</map>
+</div>
+
+</div>
+</div>
+<h2 class="groupheader">Переменные</h2>
+<a id="ad43c3812e6d13e0518d9f8b8f463ffcf" name="ad43c3812e6d13e0518d9f8b8f463ffcf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad43c3812e6d13e0518d9f8b8f463ffcf">&#9670;&#160;</a></span>count</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int count</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00171">171</a></p>
+
+</div>
+</div>
+<a id="aba47632bdb6d911ae56229c7ef017723" name="aba47632bdb6d911ae56229c7ef017723"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba47632bdb6d911ae56229c7ef017723">&#9670;&#160;</a></span>done</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pthread_cond_t done</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00167">167</a></p>
+
+</div>
+</div>
+<a id="ae45b583f8dd7afc184e1fc3bca91bc04" name="ae45b583f8dd7afc184e1fc3bca91bc04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae45b583f8dd7afc184e1fc3bca91bc04">&#9670;&#160;</a></span>generation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t generation</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00170">170</a></p>
+
+</div>
+</div>
+<a id="a7a8a979f7291fa24cd81525f58fae569" name="a7a8a979f7291fa24cd81525f58fae569"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a8a979f7291fa24cd81525f58fae569">&#9670;&#160;</a></span>job</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structRenderJob.html">RenderJob</a> job</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00168">168</a></p>
+
+</div>
+</div>
+<a id="a4acff8232e4aec9cd5c6dc200ac55ef3" name="a4acff8232e4aec9cd5c6dc200ac55ef3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4acff8232e4aec9cd5c6dc200ac55ef3">&#9670;&#160;</a></span>mutex</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pthread_mutex_t mutex</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00166">166</a></p>
+
+</div>
+</div>
+<a id="a0523b829416fa1d102c65acbaf3706d2" name="a0523b829416fa1d102c65acbaf3706d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0523b829416fa1d102c65acbaf3706d2">&#9670;&#160;</a></span>next_row</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">atomic_int next_row</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00169">169</a></p>
+
+</div>
+</div>
+<a id="a6cd2f67b409a96566678f09b54bfcce6" name="a6cd2f67b409a96566678f09b54bfcce6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cd2f67b409a96566678f09b54bfcce6">&#9670;&#160;</a></span>[struct]</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct  { ... }  pool</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Постоянный пул; mutex защищает состояние кадра, next_row — атомарный счётчик свободных строк. </p>
+
+</div>
+</div>
+<a id="a8f742a514df155060c3a2cc0457680a9" name="a8f742a514df155060c3a2cc0457680a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f742a514df155060c3a2cc0457680a9">&#9670;&#160;</a></span>remaining</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int remaining</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00171">171</a></p>
+
+</div>
+</div>
+<a id="ab74f19dc6c3ddacab0836347f57082ca" name="ab74f19dc6c3ddacab0836347f57082ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab74f19dc6c3ddacab0836347f57082ca">&#9670;&#160;</a></span>start</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pthread_cond_t start</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00167">167</a></p>
+
+</div>
+</div>
+<a id="a53a2d16dac430353052f49aaa0cce34a" name="a53a2d16dac430353052f49aaa0cce34a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53a2d16dac430353052f49aaa0cce34a">&#9670;&#160;</a></span>stop</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool stop</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00172">172</a></p>
+
+</div>
+</div>
+<a id="a444a9e7829f0f25ff3d45efd0ead9e52" name="a444a9e7829f0f25ff3d45efd0ead9e52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a444a9e7829f0f25ff3d45efd0ead9e52">&#9670;&#160;</a></span>threads</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pthread_t threads[<a class="el" href="render_8c.html#aa2d1dd204329d8eab64c0cd778ed2f95">RENDER_THREADS</a>]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00165">165</a></p>
+
+</div>
+</div>
+<a id="addb470e25f9728317223799ea18c6d10" name="addb470e25f9728317223799ea18c6d10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#addb470e25f9728317223799ea18c6d10">&#9670;&#160;</a></span>total_steps</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t total_steps</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a> строка <a class="el" href="render_8c_source.html#l00170">170</a></p>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

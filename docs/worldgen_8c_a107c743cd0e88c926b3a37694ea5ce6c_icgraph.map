@@ -1,0 +1,10 @@
+<map id="fractal_noise" name="fractal_noise">
+<area shape="rect" id="Node000001" title="Несколько слоёв симплекс&#45;шума: крупные холмы плюс мелкие неровности. Результат около &#45;1...." alt="" coords="443,31,549,56"/>
+<area shape="rect" id="Node000002" href="$worldgen_8c.html#a10e0d96d1a8e5a14b70ff4187b2c3657" title="Расставляет деревья: по одному на клетку TREE_CELL x TREE_CELL с вероятностью, зависящей от &quot;лесистос..." alt="" coords="288,5,395,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="429,35,395,29,396,24,430,30"/>
+<area shape="rect" id="Node000003" href="$worldgen_8c.html#a9f18c8b16820f1ce607153f09d3ca978" title="Генерирует мир: плавные холмы (симплекс&#45;шум), коренная порода внизу, камень, земля,..." alt="" coords="108,31,240,56"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="429,46,240,46,240,41,429,41"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="275,31,241,36,240,31,274,25"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,31,60,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="94,46,60,46,60,41,94,41"/>
+</map>

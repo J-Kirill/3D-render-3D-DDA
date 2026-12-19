@@ -1,0 +1,26 @@
+<map id="render_init" name="render_init">
+<area shape="rect" id="Node000001" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="5,132,97,157"/>
+<area shape="rect" id="Node000002" href="$render_8c.html#a4d440e427c7a0fb11fb397065c979f42" title="Останавливает пул и освобождает ресурсы. Вызывать между кадрами." alt="" coords="145,107,265,132"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,135,131,129,132,134,98,140"/>
+<area shape="rect" id="Node000003" href="$render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="148,156,263,181"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="98,149,135,155,134,160,97,154"/>
+<area shape="rect" id="Node000004" href="$render_8c.html#a64119513ca2d73ce1511539dc0c4161b" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="313,156,416,181"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="263,166,300,166,300,171,263,171"/>
+<area shape="rect" id="Node000005" href="$render_8c.html#a8fb34e992d04de23c34503de00852a80" title="Яркость грани в долях 1/256: верх светлее всего, низ темнее, боковые по&#45;разному." alt="" coords="483,5,569,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="371,154,405,100,432,68,462,40,469,35,472,40,466,44,435,72,410,103,375,157"/>
+<area shape="rect" id="Node000006" href="$render_8c.html#a746734cb8a9404680b284107024009ee" title="Сплошной цвет блока без текстуры (запасной вариант, если файла текстуры нет)." alt="" coords="485,55,567,80"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="381,154,463,97,485,84,487,89,465,102,384,158"/>
+<area shape="rect" id="Node000007" href="$render_8h.html#aa843f8d6b1ea004a4c4e9c25ca4d7ea5" title="Упаковывает компоненты в 32&#45;битный цвет формата ARGB8888 (альфа 0xFF, непрозрачный)." alt="" coords="636,131,679,156"/>
+<area shape="poly" id="edge9_Node000004_Node000007" title=" " alt="" coords="405,153,464,141,549,136,622,138,622,143,549,141,464,146,406,159"/>
+<area shape="rect" id="Node000008" href="$render_8c.html#a62fd755594f35077f5c44cdb7d43eea2" title="Осветляет цвет: смешивает с белым, доля 77/256 (около 30%)." alt="" coords="487,156,565,181"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="416,166,473,166,473,171,416,171"/>
+<area shape="rect" id="Node000009" href="$render_8c.html#af0af22b7f9441ed86136157b61ad58dc" title="Применяет яркость грани и туман к цвету." alt="" coords="495,205,557,231"/>
+<area shape="poly" id="edge10_Node000004_Node000009" title=" " alt="" coords="408,179,483,202,481,207,406,184"/>
+<area shape="rect" id="Node000010" href="$texture_8h.html#a3760f99ace5afc400f743836faa92a55" title="Текстура для грани блока или NULL, если для неё текстуры нет." alt="" coords="479,255,573,280"/>
+<area shape="poly" id="edge12_Node000004_Node000010" title=" " alt="" coords="383,180,419,209,465,240,479,247,476,251,463,244,416,213,379,184"/>
+<area shape="rect" id="Node000011" href="$texture_8h.html#ace9e3a65f52728a33e2288424e9c694a" title="Цвет текстуры в точке (u, v), ближайший пиксель, без сглаживания." alt="" coords="464,304,588,329"/>
+<area shape="poly" id="edge13_Node000004_Node000011" title=" " alt="" coords="375,180,410,232,436,262,466,289,475,296,472,300,462,293,432,266,406,235,371,183"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="554,78,589,97,627,121,624,125,587,102,552,83"/>
+<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="565,159,622,147,623,153,566,164"/>
+<area shape="poly" id="edge11_Node000009_Node000007" title=" " alt="" coords="556,205,587,190,628,162,631,167,589,195,558,210"/>
+</map>

@@ -1,0 +1,170 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>3D-render-3D-DDA: Файл src/include/blocks.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">3D-render-3D-DDA
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_b0856f6b0d80ccb263b2f415c91f9e17.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#enum-members">Перечисления</a>  </div>
+  <div class="headertitle"><div class="title">Файл blocks.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><div class="dynheader">
+Граф файлов, в которые включается этот файл:</div>
+<div class="dyncontent">
+<div class="center"><img src="blocks_8h__dep__incl.png" border="0" usemap="#asrc_2include_2blocks_8hdep" alt=""/></div>
+<map name="asrc_2include_2blocks_8hdep" id="asrc_2include_2blocks_8hdep">
+<area shape="rect" title=" " alt="" coords="153,5,304,31"/>
+<area shape="rect" href="main_8c.html" title="Точка входа: окно SDL2, кадровый буфер, мир, игрок и главный цикл." alt="" coords="5,79,95,104"/>
+<area shape="poly" title=" " alt="" coords="188,38,80,81,78,76,187,33"/>
+<area shape="rect" href="render_8c.html" title=" " alt="" coords="119,79,216,104"/>
+<area shape="poly" title=" " alt="" coords="212,43,179,80,175,77,208,40"/>
+<area shape="rect" href="texture_8c.html" title=" " alt="" coords="240,79,343,104"/>
+<area shape="poly" title=" " alt="" coords="250,39,283,77,279,80,246,43"/>
+<area shape="rect" href="worldgen_8c.html" title=" " alt="" coords="367,79,483,104"/>
+<area shape="poly" title=" " alt="" coords="274,33,394,76,392,81,272,38"/>
+</map>
+</div>
+</div>
+<p><a href="blocks_8h_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Перечисления</h2></td></tr>
+<tr class="memitem:a06fc87d81c62e9abb8790b6e5713c55b" id="r_a06fc87d81c62e9abb8790b6e5713c55b"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <br />
+&#160;&#160;<a class="el" href="blocks_8h.html#a06fc87d81c62e9abb8790b6e5713c55ba8118427faa4471cdd2b0a55dcd2da946">BLOCK_AIR</a> = 0
+, <a class="el" href="blocks_8h.html#a06fc87d81c62e9abb8790b6e5713c55ba6125d327bfd1aea3cacb39a59e35f31a">BLOCK_GRASS</a>
+, <a class="el" href="blocks_8h.html#a06fc87d81c62e9abb8790b6e5713c55ba09790ff14a0a1ea3e5044f9591de5755">BLOCK_DIRT</a>
+, <a class="el" href="blocks_8h.html#a06fc87d81c62e9abb8790b6e5713c55bacd0032e7ff8d37267a5fd693a0171c33">BLOCK_STONE</a>
+, <br />
+&#160;&#160;<a class="el" href="blocks_8h.html#a06fc87d81c62e9abb8790b6e5713c55ba769f66f92184c3d0d55171883a8bc361">BLOCK_LOG</a>
+, <a class="el" href="blocks_8h.html#a06fc87d81c62e9abb8790b6e5713c55bad597f7632dca22a3bbcd45dfea1c4ed2">BLOCK_PLANKS</a>
+, <a class="el" href="blocks_8h.html#a06fc87d81c62e9abb8790b6e5713c55bafe9ba14c482f8764e8a70ba12d8bd2cb">BLOCK_LEAVES</a>
+, <a class="el" href="blocks_8h.html#a06fc87d81c62e9abb8790b6e5713c55bade19bc37f914587775071429dc537cd7">BLOCK_SAND</a>
+, <br />
+&#160;&#160;<a class="el" href="blocks_8h.html#a06fc87d81c62e9abb8790b6e5713c55ba511b9c07c56cfb23dc1ba54cbc692dee">BLOCK_COBBLE</a>
+, <a class="el" href="blocks_8h.html#a06fc87d81c62e9abb8790b6e5713c55baf20e5d795605010161f86764be4315da">BLOCK_BRICKS</a>
+, <a class="el" href="blocks_8h.html#a06fc87d81c62e9abb8790b6e5713c55bad4ec2abad674c1aa73743e421c4812e9">BLOCK_BEDROCK</a>
+, <a class="el" href="blocks_8h.html#a06fc87d81c62e9abb8790b6e5713c55ba05f54dcfa29a825992164246af3416f7">BLOCK_COUNT</a>
+<br />
+ }</td></tr>
+<tr class="separator:a06fc87d81c62e9abb8790b6e5713c55b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Перечисления</h2>
+<a id="a06fc87d81c62e9abb8790b6e5713c55b" name="a06fc87d81c62e9abb8790b6e5713c55b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06fc87d81c62e9abb8790b6e5713c55b">&#9670;&#160;</a></span>anonymous enum</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Типы блоков (значения в массиве мира). 0 = воздух. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Элементы перечислений</th></tr><tr><td class="fieldname"><a id="a06fc87d81c62e9abb8790b6e5713c55ba8118427faa4471cdd2b0a55dcd2da946" name="a06fc87d81c62e9abb8790b6e5713c55ba8118427faa4471cdd2b0a55dcd2da946"></a>BLOCK_AIR&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a06fc87d81c62e9abb8790b6e5713c55ba6125d327bfd1aea3cacb39a59e35f31a" name="a06fc87d81c62e9abb8790b6e5713c55ba6125d327bfd1aea3cacb39a59e35f31a"></a>BLOCK_GRASS&#160;</td><td class="fielddoc"><p>трава: сверху трава, сбоку земля с травой, снизу земля </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a06fc87d81c62e9abb8790b6e5713c55ba09790ff14a0a1ea3e5044f9591de5755" name="a06fc87d81c62e9abb8790b6e5713c55ba09790ff14a0a1ea3e5044f9591de5755"></a>BLOCK_DIRT&#160;</td><td class="fielddoc"><p>земля </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a06fc87d81c62e9abb8790b6e5713c55bacd0032e7ff8d37267a5fd693a0171c33" name="a06fc87d81c62e9abb8790b6e5713c55bacd0032e7ff8d37267a5fd693a0171c33"></a>BLOCK_STONE&#160;</td><td class="fielddoc"><p>камень </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a06fc87d81c62e9abb8790b6e5713c55ba769f66f92184c3d0d55171883a8bc361" name="a06fc87d81c62e9abb8790b6e5713c55ba769f66f92184c3d0d55171883a8bc361"></a>BLOCK_LOG&#160;</td><td class="fielddoc"><p>ствол: сверху и снизу срез, по бокам кора </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a06fc87d81c62e9abb8790b6e5713c55bad597f7632dca22a3bbcd45dfea1c4ed2" name="a06fc87d81c62e9abb8790b6e5713c55bad597f7632dca22a3bbcd45dfea1c4ed2"></a>BLOCK_PLANKS&#160;</td><td class="fielddoc"><p>доски </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a06fc87d81c62e9abb8790b6e5713c55bafe9ba14c482f8764e8a70ba12d8bd2cb" name="a06fc87d81c62e9abb8790b6e5713c55bafe9ba14c482f8764e8a70ba12d8bd2cb"></a>BLOCK_LEAVES&#160;</td><td class="fielddoc"><p>листва (непрозрачная) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a06fc87d81c62e9abb8790b6e5713c55bade19bc37f914587775071429dc537cd7" name="a06fc87d81c62e9abb8790b6e5713c55bade19bc37f914587775071429dc537cd7"></a>BLOCK_SAND&#160;</td><td class="fielddoc"><p>песок </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a06fc87d81c62e9abb8790b6e5713c55ba511b9c07c56cfb23dc1ba54cbc692dee" name="a06fc87d81c62e9abb8790b6e5713c55ba511b9c07c56cfb23dc1ba54cbc692dee"></a>BLOCK_COBBLE&#160;</td><td class="fielddoc"><p>булыжник </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a06fc87d81c62e9abb8790b6e5713c55baf20e5d795605010161f86764be4315da" name="a06fc87d81c62e9abb8790b6e5713c55baf20e5d795605010161f86764be4315da"></a>BLOCK_BRICKS&#160;</td><td class="fielddoc"><p>кирпич </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a06fc87d81c62e9abb8790b6e5713c55bad4ec2abad674c1aa73743e421c4812e9" name="a06fc87d81c62e9abb8790b6e5713c55bad4ec2abad674c1aa73743e421c4812e9"></a>BLOCK_BEDROCK&#160;</td><td class="fielddoc"><p>коренная порода: нижний слой мира </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a06fc87d81c62e9abb8790b6e5713c55ba05f54dcfa29a825992164246af3416f7" name="a06fc87d81c62e9abb8790b6e5713c55ba05f54dcfa29a825992164246af3416f7"></a>BLOCK_COUNT&#160;</td><td class="fielddoc"><p>число типов (не блок) </p>
+</td></tr>
+</table>
+
+<p class="definition">См. определение в файле <a class="el" href="blocks_8h_source.html">blocks.h</a> строка <a class="el" href="blocks_8h_source.html#l00005">5</a></p>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

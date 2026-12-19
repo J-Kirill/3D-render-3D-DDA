@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['raycast_0',['raycast',['../raycast_8h.html#a22f619082f01ec01a2ea548f3e148068',1,'raycast(const World *w, Vec3 o, Vec3 d, float max_t, Hit *hit):&#160;raycast.c'],['../raycast_8c.html#a22f619082f01ec01a2ea548f3e148068',1,'raycast(const World *w, Vec3 o, Vec3 d, float max_t, Hit *hit):&#160;raycast.c']]],
+  ['raycast_2ec_1',['raycast.c',['../raycast_8c.html',1,'']]],
+  ['raycast_2eh_2',['raycast.h',['../raycast_8h.html',1,'']]],
+  ['raycast_5fasm_3',['raycast_asm',['../raycast_8h.html#a181458e3e610af203a3cec7ae00850a9',1,'raycast.h']]],
+  ['reach_5fdistance_4',['REACH_DISTANCE',['../interact_8h.html#ac50ce096ba214237314c2ae0737dc287',1,'interact.h']]],
+  ['read_5fu16_5',['read_u16',['../texture_8c.html#ab256555739af43486410405225226e70',1,'texture.c']]],
+  ['read_5fu32_6',['read_u32',['../texture_8c.html#a864b65c83fce0f574a053f9d95568de8',1,'texture.c']]],
+  ['readme_2emd_7',['README.md',['../README_8md.html',1,'']]],
+  ['remaining_8',['remaining',['../render_8c.html#a8f742a514df155060c3a2cc0457680a9',1,'render.c']]],
+  ['render_203d_20dda_9',['3D-render-3D-DDA',['../index.html',1,'']]],
+  ['render_2ec_10',['render.c',['../render_8c.html',1,'']]],
+  ['render_2eh_11',['render.h',['../render_8h.html',1,'']]],
+  ['render_5fchunk_5frows_12',['RENDER_CHUNK_ROWS',['../render_8c.html#a57a35abdaab4ce1835710dac3a771b22',1,'render.c']]],
+  ['render_5fdestroy_13',['render_destroy',['../render_8h.html#a4d440e427c7a0fb11fb397065c979f42',1,'render_destroy(void):&#160;render.c'],['../render_8c.html#a4d440e427c7a0fb11fb397065c979f42',1,'render_destroy(void):&#160;render.c']]],
+  ['render_5fframe_14',['render_frame',['../render_8h.html#ab86669abc3d335b3bac6cf9e04122a68',1,'render_frame(uint32_t *fb, int W, int H, const World *w, const Camera *c, const TextureSet *textures, const BlockTarget *target):&#160;render.c'],['../render_8c.html#ab86669abc3d335b3bac6cf9e04122a68',1,'render_frame(uint32_t *fb, int W, int H, const World *w, const Camera *c, const TextureSet *textures, const BlockTarget *target):&#160;render.c']]],
+  ['render_5finit_15',['render_init',['../render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa',1,'render_init(int count):&#160;render.c'],['../render_8h.html#af8493bad2aa681d1bd0ebb900a1de7aa',1,'render_init(int count):&#160;render.c']]],
+  ['render_5fraycast_16',['RENDER_RAYCAST',['../render_8c.html#ad5a69c724f1ab6c7df1a3d13b70e6073',1,'render.c']]],
+  ['render_5frows_17',['render_rows',['../render_8c.html#a64119513ca2d73ce1511539dc0c4161b',1,'render.c']]],
+  ['render_5fthreads_18',['RENDER_THREADS',['../render_8c.html#aa2d1dd204329d8eab64c0cd778ed2f95',1,'render.c']]],
+  ['render_5fworker_19',['render_worker',['../render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680',1,'render.c']]],
+  ['render_5fworkers_20',['RENDER_WORKERS',['../main_8c.html#ae6bcdf2cdbe52b84997b5855c16d6999',1,'main.c']]],
+  ['renderjob_21',['RenderJob',['../structRenderJob.html',1,'']]],
+  ['rgb_22',['rgb',['../render_8h.html#aa843f8d6b1ea004a4c4e9c25ca4d7ea5',1,'render.h']]],
+  ['rock_5ft_23',['ROCK_T',['../worldgen_8c.html#affbf242fc52a099ec96b582eda7d9d20',1,'worldgen.c']]]
+];

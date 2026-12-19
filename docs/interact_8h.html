@@ -1,0 +1,411 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>3D-render-3D-DDA: Файл src/include/interact.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">3D-render-3D-DDA
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_b0856f6b0d80ccb263b2f415c91f9e17.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#define-members">Макросы</a> &#124;
+<a href="#func-members">Функции</a>  </div>
+  <div class="headertitle"><div class="title">Файл interact.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="world_8h_source.html">world.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="render_8h_source.html">render.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="player_8h_source.html">player.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Граф включаемых заголовочных файлов для interact.h:</div>
+<div class="dyncontent">
+<div class="center"><img src="interact_8h__incl.png" border="0" usemap="#asrc_2include_2interact_8h" alt=""/></div>
+<map name="asrc_2include_2interact_8h" id="asrc_2include_2interact_8h">
+<area shape="rect" title=" " alt="" coords="133,5,291,31"/>
+<area shape="rect" title=" " alt="" coords="417,445,500,471"/>
+<area shape="poly" title=" " alt="" coords="287,28,387,48,493,76,540,94,578,114,604,137,611,150,613,163,613,313,610,335,602,357,574,393,537,421,501,442,498,437,534,417,570,389,597,354,605,334,608,312,608,164,606,152,599,141,575,119,538,99,491,81,386,53,286,33"/>
+<area shape="rect" title=" " alt="" coords="99,445,170,471"/>
+<area shape="poly" title=" " alt="" coords="163,33,113,51,62,77,41,94,23,114,12,137,8,164,8,313,10,333,17,352,41,386,72,415,103,436,100,441,68,419,37,390,13,354,5,334,3,313,3,163,7,136,19,111,37,91,59,73,111,46,161,28"/>
+<area shape="rect" href="world_8h.html" title=" " alt="" coords="109,299,179,324"/>
+<area shape="poly" title=" " alt="" coords="212,31,152,286,147,285,207,30"/>
+<area shape="rect" href="render_8h.html" title=" " alt="" coords="249,152,324,177"/>
+<area shape="poly" title=" " alt="" coords="217,30,224,64,240,103,267,140,263,143,235,105,219,65,211,31"/>
+<area shape="rect" href="player_8h.html" title=" " alt="" coords="249,79,324,104"/>
+<area shape="poly" title=" " alt="" coords="226,29,266,67,263,71,222,33"/>
+<area shape="poly" title=" " alt="" coords="180,318,252,338,333,370,379,398,433,435,430,439,376,402,331,374,250,343,179,323"/>
+<area shape="poly" title=" " alt="" coords="146,325,139,432,134,431,141,324"/>
+<area shape="rect" href="arena_8h.html" title=" " alt="" coords="249,372,319,397"/>
+<area shape="poly" title=" " alt="" coords="168,322,250,363,248,368,165,326"/>
+<area shape="poly" title=" " alt="" coords="313,395,418,438,416,442,311,400"/>
+<area shape="poly" title=" " alt="" coords="261,400,173,442,170,437,259,395"/>
+<area shape="rect" title=" " alt="" coords="247,445,321,471"/>
+<area shape="poly" title=" " alt="" coords="287,398,287,432,281,432,281,398"/>
+<area shape="poly" title=" " alt="" coords="324,162,364,165,408,174,451,193,470,207,486,224,500,249,507,277,509,307,506,336,491,391,473,434,468,432,486,389,500,335,503,307,502,278,495,251,482,227,467,211,449,197,407,180,363,171,324,168"/>
+<area shape="poly" title=" " alt="" coords="256,180,217,197,173,223,131,257,114,277,100,300,94,317,91,334,96,370,108,404,122,433,117,435,103,407,90,372,86,334,88,315,95,297,110,274,128,253,170,219,215,193,253,175"/>
+<area shape="poly" title=" " alt="" coords="277,180,167,291,163,287,273,176"/>
+<area shape="rect" title=" " alt="" coords="403,225,471,251"/>
+<area shape="poly" title=" " alt="" coords="312,175,401,217,399,222,310,180"/>
+<area shape="rect" href="raycast_8h.html" title=" " alt="" coords="245,225,328,251"/>
+<area shape="poly" title=" " alt="" coords="289,178,289,212,284,212,284,178"/>
+<area shape="rect" href="texture_8h.html" title=" " alt="" coords="257,299,338,324"/>
+<area shape="poly" title=" " alt="" coords="304,176,325,197,343,224,345,242,341,260,322,290,317,287,336,258,340,242,337,226,321,200,300,180"/>
+<area shape="poly" title=" " alt="" coords="302,249,353,297,408,369,448,432,443,435,404,372,349,300,299,253"/>
+<area shape="poly" title=" " alt="" coords="281,253,153,435,149,432,276,249"/>
+<area shape="poly" title=" " alt="" coords="265,253,181,295,178,290,263,248"/>
+<area shape="poly" title=" " alt="" coords="316,322,378,370,441,433,438,437,374,374,313,326"/>
+<area shape="poly" title=" " alt="" coords="286,326,160,438,156,434,282,322"/>
+<area shape="poly" title=" " alt="" coords="298,325,291,359,286,358,293,324"/>
+<area shape="poly" title=" " alt="" coords="325,93,393,103,432,113,471,127,507,145,536,169,555,200,563,236,563,313,555,351,536,386,511,416,487,438,483,435,508,412,532,383,550,350,557,312,557,237,550,202,532,173,504,150,469,132,431,118,392,108,324,98"/>
+<area shape="poly" title=" " alt="" coords="278,106,239,154,193,226,159,288,154,285,189,223,235,150,274,102"/>
+<area shape="poly" title=" " alt="" coords="289,104,289,138,284,138,284,104"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Граф файлов, в которые включается этот файл:</div>
+<div class="dyncontent">
+<div class="center"><img src="interact_8h__dep__incl.png" border="0" usemap="#asrc_2include_2interact_8hdep" alt=""/></div>
+<map name="asrc_2include_2interact_8hdep" id="asrc_2include_2interact_8hdep">
+<area shape="rect" title=" " alt="" coords="41,5,199,31"/>
+<area shape="rect" href="interact_8c.html" title=" " alt="" coords="5,79,112,104"/>
+<area shape="poly" title=" " alt="" coords="103,43,71,80,67,77,99,40"/>
+<area shape="rect" href="main_8c.html" title="Точка входа: окно SDL2, кадровый буфер, мир, игрок и главный цикл." alt="" coords="137,79,226,104"/>
+<area shape="poly" title=" " alt="" coords="141,40,173,77,169,80,137,43"/>
+</map>
+</div>
+</div>
+<p><a href="interact_8h_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Макросы</h2></td></tr>
+<tr class="memitem:ac50ce096ba214237314c2ae0737dc287" id="r_ac50ce096ba214237314c2ae0737dc287"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interact_8h.html#ac50ce096ba214237314c2ae0737dc287">REACH_DISTANCE</a>&#160;&#160;&#160;6.0f</td></tr>
+<tr class="separator:ac50ce096ba214237314c2ae0737dc287"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a6ade0839e76771328efb7015dd7a6200" id="r_a6ade0839e76771328efb7015dd7a6200"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structBlockTarget.html">BlockTarget</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interact_8h.html#a6ade0839e76771328efb7015dd7a6200">interact_pick</a> (const <a class="el" href="structWorld.html">World</a> *w, const <a class="el" href="structCamera.html">Camera</a> *cam)</td></tr>
+<tr class="memdesc:a6ade0839e76771328efb7015dd7a6200"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ищет блок под прицелом: луч из глаз камеры строго по центру экрана.  <br /></td></tr>
+<tr class="separator:a6ade0839e76771328efb7015dd7a6200"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abeeac7caa6cfb7cc43e000df77cc5b9e" id="r_abeeac7caa6cfb7cc43e000df77cc5b9e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interact_8h.html#abeeac7caa6cfb7cc43e000df77cc5b9e">interact_break</a> (<a class="el" href="structWorld.html">World</a> *w, const <a class="el" href="structBlockTarget.html">BlockTarget</a> *target)</td></tr>
+<tr class="memdesc:abeeac7caa6cfb7cc43e000df77cc5b9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ломает блок под прицелом. Нижний слой мира (z = 0) не ломается.  <br /></td></tr>
+<tr class="separator:abeeac7caa6cfb7cc43e000df77cc5b9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aefbe95d91448c7c60f51eb0828318200" id="r_aefbe95d91448c7c60f51eb0828318200"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interact_8h.html#aefbe95d91448c7c60f51eb0828318200">interact_place</a> (<a class="el" href="structWorld.html">World</a> *w, const <a class="el" href="structBlockTarget.html">BlockTarget</a> *target, uint8_t block, const <a class="el" href="structPlayer.html">Player</a> *player)</td></tr>
+<tr class="memdesc:aefbe95d91448c7c60f51eb0828318200"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ставит блок на ту грань целевого блока, в которую смотрит игрок.  <br /></td></tr>
+<tr class="separator:aefbe95d91448c7c60f51eb0828318200"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Макросы</h2>
+<a id="ac50ce096ba214237314c2ae0737dc287" name="ac50ce096ba214237314c2ae0737dc287"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac50ce096ba214237314c2ae0737dc287">&#9670;&#160;</a></span>REACH_DISTANCE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REACH_DISTANCE&#160;&#160;&#160;6.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Дальность, на которой можно ломать и ставить блоки, в блоках. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="interact_8h_source.html">interact.h</a> строка <a class="el" href="interact_8h_source.html#l00011">11</a></p>
+
+</div>
+</div>
+<h2 class="groupheader">Функции</h2>
+<a id="abeeac7caa6cfb7cc43e000df77cc5b9e" name="abeeac7caa6cfb7cc43e000df77cc5b9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abeeac7caa6cfb7cc43e000df77cc5b9e">&#9670;&#160;</a></span>interact_break()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool interact_break </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structBlockTarget.html">BlockTarget</a> *&#160;</td>
+          <td class="paramname"><em>target</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ломает блок под прицелом. Нижний слой мира (z = 0) не ломается. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>true, если блок удалён </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="interact_8c_source.html">interact.c</a> строка <a class="el" href="interact_8c_source.html#l00010">10</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="interact_8h_abeeac7caa6cfb7cc43e000df77cc5b9e_cgraph.png" border="0" usemap="#ainteract_8h_abeeac7caa6cfb7cc43e000df77cc5b9e_cgraph" alt=""/></div>
+<map name="ainteract_8h_abeeac7caa6cfb7cc43e000df77cc5b9e_cgraph" id="ainteract_8h_abeeac7caa6cfb7cc43e000df77cc5b9e_cgraph">
+<area shape="rect" title="Ломает блок под прицелом. Нижний слой мира (z = 0) не ломается." alt="" coords="5,29,121,55"/>
+<area shape="rect" href="world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a" title="Записывает блок (и обновляет маски обоих уровней кирпичей); вне границ мира ничего не делает." alt="" coords="169,29,255,55"/>
+<area shape="poly" title=" " alt="" coords="122,39,155,39,155,45,122,45"/>
+<area shape="rect" href="world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="303,29,445,55"/>
+<area shape="poly" title=" " alt="" coords="255,39,289,39,289,45,255,45"/>
+<area shape="rect" href="world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="493,55,633,80"/>
+<area shape="poly" title=" " alt="" coords="446,49,480,54,479,59,445,54"/>
+<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="689,5,828,31"/>
+<area shape="poly" title=" " alt="" coords="445,35,675,20,675,26,446,40"/>
+<area shape="poly" title=" " alt="" coords="614,52,694,32,695,37,615,57"/>
+<area shape="rect" href="world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="681,55,836,80"/>
+<area shape="poly" title=" " alt="" coords="634,65,667,65,667,70,634,70"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="interact_8h_abeeac7caa6cfb7cc43e000df77cc5b9e_icgraph.png" border="0" usemap="#ainteract_8h_abeeac7caa6cfb7cc43e000df77cc5b9e_icgraph" alt=""/></div>
+<map name="ainteract_8h_abeeac7caa6cfb7cc43e000df77cc5b9e_icgraph" id="ainteract_8h_abeeac7caa6cfb7cc43e000df77cc5b9e_icgraph">
+<area shape="rect" title="Ломает блок под прицелом. Нижний слой мира (z = 0) не ломается." alt="" coords="108,5,224,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a6ade0839e76771328efb7015dd7a6200" name="a6ade0839e76771328efb7015dd7a6200"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ade0839e76771328efb7015dd7a6200">&#9670;&#160;</a></span>interact_pick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structBlockTarget.html">BlockTarget</a> interact_pick </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structCamera.html">Camera</a> *&#160;</td>
+          <td class="paramname"><em>cam</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ищет блок под прицелом: луч из глаз камеры строго по центру экрана. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">w</td><td>мир </td></tr>
+    <tr><td class="paramname">cam</td><td>камера (положение глаз и направление взгляда) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>цель; valid = false, если в пределах REACH_DISTANCE блока нет </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="interact_8c_source.html">interact.c</a> строка <a class="el" href="interact_8c_source.html#l00003">3</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="interact_8h_a6ade0839e76771328efb7015dd7a6200_cgraph.png" border="0" usemap="#ainteract_8h_a6ade0839e76771328efb7015dd7a6200_cgraph" alt=""/></div>
+<map name="ainteract_8h_a6ade0839e76771328efb7015dd7a6200_cgraph" id="ainteract_8h_a6ade0839e76771328efb7015dd7a6200_cgraph">
+<area shape="rect" title="Ищет блок под прицелом: луч из глаз камеры строго по центру экрана." alt="" coords="5,80,112,105"/>
+<area shape="rect" href="render_8h.html#a3daee930ad21cfeed11c464f5df06ece" title="Единичный вектор взгляда камеры (центр экрана)." alt="" coords="160,55,288,80"/>
+<area shape="poly" title=" " alt="" coords="112,82,146,77,147,82,113,87"/>
+<area shape="rect" href="raycast_8c.html#a22f619082f01ec01a2ea548f3e148068" title="Трассирует луч по воксельной сетке (алгоритм 3D DDA)." alt="" coords="189,104,259,129"/>
+<area shape="poly" title=" " alt="" coords="113,98,175,107,174,112,112,103"/>
+<area shape="rect" href="raycast_8c.html#ac808b611f06f3eeb8034811c3ec89bba" title="Подготовка одной оси: направление шага и обратная величина компоненты направления." alt="" coords="360,5,452,31"/>
+<area shape="poly" title=" " alt="" coords="259,103,287,89,301,77,310,65,319,52,334,40,346,33,348,38,338,44,323,56,314,68,305,81,289,94,261,108"/>
+<area shape="rect" href="raycast_8c.html#a20053672d8e6fd427353e9ba7193dc1d" title="Момент t, когда луч пересечёт ближайшую границу ячейки по одной оси." alt="" coords="346,55,466,80"/>
+<area shape="poly" title=" " alt="" coords="259,105,345,81,346,86,260,110"/>
+<area shape="rect" href="raycast_8c.html#a720d69e8ef4bafa474fb048c0b0f07d9" title="Блок входа в кирпич по одной оси." alt="" coords="363,104,449,129"/>
+<area shape="poly" title=" " alt="" coords="259,114,349,114,349,119,259,119"/>
+<area shape="rect" href="world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="336,205,476,231"/>
+<area shape="poly" title=" " alt="" coords="245,127,337,184,364,197,361,202,335,188,243,132"/>
+<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="532,156,671,181"/>
+<area shape="poly" title=" " alt="" coords="260,122,336,138,519,160,518,165,336,143,259,128"/>
+<area shape="poly" title=" " alt="" coords="456,203,536,182,538,187,458,208"/>
+<area shape="rect" href="world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="524,205,679,231"/>
+<area shape="poly" title=" " alt="" coords="476,215,510,215,510,221,476,221"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="interact_8h_a6ade0839e76771328efb7015dd7a6200_icgraph.png" border="0" usemap="#ainteract_8h_a6ade0839e76771328efb7015dd7a6200_icgraph" alt=""/></div>
+<map name="ainteract_8h_a6ade0839e76771328efb7015dd7a6200_icgraph" id="ainteract_8h_a6ade0839e76771328efb7015dd7a6200_icgraph">
+<area shape="rect" title="Ищет блок под прицелом: луч из глаз камеры строго по центру экрана." alt="" coords="108,5,215,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="aefbe95d91448c7c60f51eb0828318200" name="aefbe95d91448c7c60f51eb0828318200"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefbe95d91448c7c60f51eb0828318200">&#9670;&#160;</a></span>interact_place()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool interact_place </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structBlockTarget.html">BlockTarget</a> *&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>block</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structPlayer.html">Player</a> *&#160;</td>
+          <td class="paramname"><em>player</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ставит блок на ту грань целевого блока, в которую смотрит игрок. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">block</td><td>тип ставимого блока (не 0) </td></tr>
+    <tr><td class="paramname">player</td><td>игрок: поставить блок внутрь его тела нельзя </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>true, если блок поставлен </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="interact_8c_source.html">interact.c</a> строка <a class="el" href="interact_8c_source.html#l00017">17</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="interact_8h_aefbe95d91448c7c60f51eb0828318200_cgraph.png" border="0" usemap="#ainteract_8h_aefbe95d91448c7c60f51eb0828318200_cgraph" alt=""/></div>
+<map name="ainteract_8h_aefbe95d91448c7c60f51eb0828318200_cgraph" id="ainteract_8h_aefbe95d91448c7c60f51eb0828318200_cgraph">
+<area shape="rect" title="Ставит блок на ту грань целевого блока, в которую смотрит игрок." alt="" coords="5,55,120,80"/>
+<area shape="rect" href="player_8c.html#a66e2cfef56c45408502832e947d2fbd3" title=" " alt="" coords="168,5,324,31"/>
+<area shape="poly" title=" " alt="" coords="110,52,184,32,185,37,111,57"/>
+<area shape="rect" href="world_8h.html#aff4670b147e3baf19a45f522119fa4a9" title="Возвращает тип блока; вне границ мира &#45; 0 (воздух)." alt="" coords="203,55,289,80"/>
+<area shape="poly" title=" " alt="" coords="120,65,189,65,189,70,120,70"/>
+<area shape="rect" href="world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a" title="Записывает блок (и обновляет маски обоих уровней кирпичей); вне границ мира ничего не делает." alt="" coords="203,104,289,129"/>
+<area shape="poly" title=" " alt="" coords="111,77,191,99,189,104,110,83"/>
+<area shape="rect" href="world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="372,80,515,105"/>
+<area shape="poly" title=" " alt="" coords="290,70,358,79,358,84,289,75"/>
+<area shape="rect" href="world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="563,105,703,131"/>
+<area shape="poly" title=" " alt="" coords="515,100,549,104,549,109,514,105"/>
+<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="759,56,897,81"/>
+<area shape="poly" title=" " alt="" coords="515,86,744,71,745,76,515,91"/>
+<area shape="poly" title=" " alt="" coords="683,103,763,82,764,87,684,108"/>
+<area shape="rect" href="world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="751,105,905,131"/>
+<area shape="poly" title=" " alt="" coords="703,115,737,115,737,121,703,121"/>
+<area shape="poly" title=" " alt="" coords="289,109,358,100,359,106,289,114"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="interact_8h_aefbe95d91448c7c60f51eb0828318200_icgraph.png" border="0" usemap="#ainteract_8h_aefbe95d91448c7c60f51eb0828318200_icgraph" alt=""/></div>
+<map name="ainteract_8h_aefbe95d91448c7c60f51eb0828318200_icgraph" id="ainteract_8h_aefbe95d91448c7c60f51eb0828318200_icgraph">
+<area shape="rect" title="Ставит блок на ту грань целевого блока, в которую смотрит игрок." alt="" coords="108,5,223,31"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

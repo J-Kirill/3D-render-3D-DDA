@@ -1,0 +1,304 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>3D-render-3D-DDA: Файл src/include/raycast.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">3D-render-3D-DDA
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_b0856f6b0d80ccb263b2f415c91f9e17.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Структуры данных</a> &#124;
+<a href="#func-members">Функции</a>  </div>
+  <div class="headertitle"><div class="title">Файл raycast.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="world_8h_source.html">world.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Граф включаемых заголовочных файлов для raycast.h:</div>
+<div class="dyncontent">
+<div class="center"><img src="raycast_8h__incl.png" border="0" usemap="#asrc_2include_2raycast_8h" alt=""/></div>
+<map name="asrc_2include_2raycast_8h" id="asrc_2include_2raycast_8h">
+<area shape="rect" title=" " alt="" coords="71,5,227,31"/>
+<area shape="rect" title=" " alt="" coords="5,225,88,251"/>
+<area shape="poly" title=" " alt="" coords="140,32,122,54,104,80,73,151,55,213,50,211,68,149,99,77,117,50,136,29"/>
+<area shape="rect" title=" " alt="" coords="211,225,282,251"/>
+<area shape="poly" title=" " alt="" coords="162,29,180,51,198,77,215,112,228,149,245,211,239,213,223,151,210,115,194,80,176,54,158,33"/>
+<area shape="rect" href="world_8h.html" title=" " alt="" coords="114,79,185,104"/>
+<area shape="poly" title=" " alt="" coords="152,31,152,65,147,65,147,31"/>
+<area shape="poly" title=" " alt="" coords="141,106,103,154,63,215,59,212,99,150,137,103"/>
+<area shape="poly" title=" " alt="" coords="161,103,198,150,236,212,231,215,194,154,157,106"/>
+<area shape="rect" href="arena_8h.html" title=" " alt="" coords="114,152,185,177"/>
+<area shape="poly" title=" " alt="" coords="152,104,152,138,147,138,147,104"/>
+<area shape="poly" title=" " alt="" coords="134,180,76,219,73,215,131,175"/>
+<area shape="poly" title=" " alt="" coords="167,175,221,215,218,219,163,180"/>
+<area shape="rect" title=" " alt="" coords="112,225,187,251"/>
+<area shape="poly" title=" " alt="" coords="152,178,152,212,147,212,147,178"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Граф файлов, в которые включается этот файл:</div>
+<div class="dyncontent">
+<div class="center"><img src="raycast_8h__dep__incl.png" border="0" usemap="#asrc_2include_2raycast_8hdep" alt=""/></div>
+<map name="asrc_2include_2raycast_8hdep" id="asrc_2include_2raycast_8hdep">
+<area shape="rect" title=" " alt="" coords="199,5,355,31"/>
+<area shape="rect" href="render_8h.html" title=" " alt="" coords="127,79,277,104"/>
+<area shape="poly" title=" " alt="" coords="257,42,216,80,212,77,253,38"/>
+<area shape="rect" href="raycast_8c.html" title=" " alt="" coords="301,79,405,104"/>
+<area shape="poly" title=" " alt="" coords="301,38,342,76,338,80,297,42"/>
+<area shape="rect" href="hud_8c.html" title=" " alt="" coords="34,152,114,177"/>
+<area shape="poly" title=" " alt="" coords="171,113,96,154,94,149,168,108"/>
+<area shape="rect" href="interact_8h.html" title=" " alt="" coords="5,225,164,251"/>
+<area shape="poly" title=" " alt="" coords="186,117,96,227,92,223,182,113"/>
+<area shape="rect" href="main_8c.html" title="Точка входа: окно SDL2, кадровый буфер, мир, игрок и главный цикл." alt="" coords="160,299,249,324"/>
+<area shape="poly" title=" " alt="" coords="205,118,207,298,202,298,200,118"/>
+<area shape="rect" href="player_8h.html" title=" " alt="" coords="240,152,388,177"/>
+<area shape="poly" title=" " alt="" coords="233,109,297,150,294,154,230,114"/>
+<area shape="rect" href="render_8c.html" title=" " alt="" coords="412,152,509,177"/>
+<area shape="poly" title=" " alt="" coords="257,105,419,149,418,154,256,110"/>
+<area shape="rect" href="interact_8c.html" title=" " alt="" coords="29,299,135,324"/>
+<area shape="poly" title=" " alt="" coords="86,265,85,299,80,298,81,264"/>
+<area shape="poly" title=" " alt="" coords="117,255,186,296,184,301,115,260"/>
+<area shape="poly" title=" " alt="" coords="265,184,123,228,121,223,263,179"/>
+<area shape="poly" title=" " alt="" coords="299,190,216,300,211,297,295,187"/>
+<area shape="rect" href="player_8c.html" title=" " alt="" coords="290,225,386,251"/>
+<area shape="poly" title=" " alt="" coords="325,189,337,224,332,226,320,191"/>
+</map>
+</div>
+</div>
+<p><a href="raycast_8h_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Структуры данных</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structVec3.html">Vec3</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structHit.html">Hit</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a22f619082f01ec01a2ea548f3e148068" id="r_a22f619082f01ec01a2ea548f3e148068"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast_8h.html#a22f619082f01ec01a2ea548f3e148068">raycast</a> (const <a class="el" href="structWorld.html">World</a> *w, <a class="el" href="structVec3.html">Vec3</a> o, <a class="el" href="structVec3.html">Vec3</a> d, float max_t, <a class="el" href="structHit.html">Hit</a> *hit)</td></tr>
+<tr class="memdesc:a22f619082f01ec01a2ea548f3e148068"><td class="mdescLeft">&#160;</td><td class="mdescRight">Трассирует луч по воксельной сетке (алгоритм 3D DDA).  <br /></td></tr>
+<tr class="separator:a22f619082f01ec01a2ea548f3e148068"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a181458e3e610af203a3cec7ae00850a9" id="r_a181458e3e610af203a3cec7ae00850a9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast_8h.html#a181458e3e610af203a3cec7ae00850a9">raycast_asm</a> (const <a class="el" href="structWorld.html">World</a> *w, <a class="el" href="structVec3.html">Vec3</a> o, <a class="el" href="structVec3.html">Vec3</a> d, float max_t, <a class="el" href="structHit.html">Hit</a> *hit)</td></tr>
+<tr class="memdesc:a181458e3e610af203a3cec7ae00850a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ассемблерная реализация raycast.  <br /></td></tr>
+<tr class="separator:a181458e3e610af203a3cec7ae00850a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Функции</h2>
+<a id="a22f619082f01ec01a2ea548f3e148068" name="a22f619082f01ec01a2ea548f3e148068"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22f619082f01ec01a2ea548f3e148068">&#9670;&#160;</a></span>raycast()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool raycast </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structVec3.html">Vec3</a>&#160;</td>
+          <td class="paramname"><em>o</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structVec3.html">Vec3</a>&#160;</td>
+          <td class="paramname"><em>d</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>max_t</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structHit.html">Hit</a> *&#160;</td>
+          <td class="paramname"><em>hit</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Трассирует луч по воксельной сетке (алгоритм 3D DDA). </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">w</td><td>мир </td></tr>
+    <tr><td class="paramname">o</td><td>источник луча; должен лежать внутри мира, в пустой ячейке </td></tr>
+    <tr><td class="paramname">d</td><td>направление; длина 1, не нулевой вектор </td></tr>
+    <tr><td class="paramname">max_t</td><td>максимальная дальность </td></tr>
+    <tr><td class="paramname">hit</td><td>результат (поле steps заполняется и при промахе) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>true, если луч попал в непустой блок </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="raycast_8c_source.html">raycast.c</a> строка <a class="el" href="raycast_8c_source.html#l00048">48</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="raycast_8h_a22f619082f01ec01a2ea548f3e148068_cgraph.png" border="0" usemap="#araycast_8h_a22f619082f01ec01a2ea548f3e148068_cgraph" alt=""/></div>
+<map name="araycast_8h_a22f619082f01ec01a2ea548f3e148068_cgraph" id="araycast_8h_a22f619082f01ec01a2ea548f3e148068_cgraph">
+<area shape="rect" title="Трассирует луч по воксельной сетке (алгоритм 3D DDA)." alt="" coords="5,104,76,129"/>
+<area shape="rect" href="raycast_8c.html#ac808b611f06f3eeb8034811c3ec89bba" title="Подготовка одной оси: направление шага и обратная величина компоненты направления." alt="" coords="148,5,240,31"/>
+<area shape="poly" title=" " alt="" coords="51,102,81,71,123,40,134,34,137,38,125,44,85,75,55,106"/>
+<area shape="rect" href="raycast_8c.html#a20053672d8e6fd427353e9ba7193dc1d" title="Момент t, когда луч пересечёт ближайшую границу ячейки по одной оси." alt="" coords="134,55,254,80"/>
+<area shape="poly" title=" " alt="" coords="75,103,140,82,142,87,77,108"/>
+<area shape="rect" href="raycast_8c.html#a720d69e8ef4bafa474fb048c0b0f07d9" title="Блок входа в кирпич по одной оси." alt="" coords="151,104,237,129"/>
+<area shape="poly" title=" " alt="" coords="76,114,137,114,137,119,76,119"/>
+<area shape="rect" href="world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="124,205,264,231"/>
+<area shape="poly" title=" " alt="" coords="57,128,87,155,125,184,149,197,147,202,123,188,84,159,53,132"/>
+<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="320,156,459,181"/>
+<area shape="poly" title=" " alt="" coords="77,126,125,138,218,153,306,161,306,166,218,158,123,143,76,131"/>
+<area shape="poly" title=" " alt="" coords="244,203,324,182,326,187,246,208"/>
+<area shape="rect" href="world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="312,205,467,231"/>
+<area shape="poly" title=" " alt="" coords="264,215,298,215,298,221,264,221"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="raycast_8h_a22f619082f01ec01a2ea548f3e148068_icgraph.png" border="0" usemap="#araycast_8h_a22f619082f01ec01a2ea548f3e148068_icgraph" alt=""/></div>
+<map name="araycast_8h_a22f619082f01ec01a2ea548f3e148068_icgraph" id="araycast_8h_a22f619082f01ec01a2ea548f3e148068_icgraph">
+<area shape="rect" title="Трассирует луч по воксельной сетке (алгоритм 3D DDA)." alt="" coords="263,5,333,31"/>
+<area shape="rect" href="interact_8c.html#a6ade0839e76771328efb7015dd7a6200" title="Ищет блок под прицелом: луч из глаз камеры строго по центру экрана." alt="" coords="108,5,215,31"/>
+<area shape="poly" title=" " alt="" coords="249,21,215,21,215,15,249,15"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a181458e3e610af203a3cec7ae00850a9" name="a181458e3e610af203a3cec7ae00850a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a181458e3e610af203a3cec7ae00850a9">&#9670;&#160;</a></span>raycast_asm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool raycast_asm </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structVec3.html">Vec3</a>&#160;</td>
+          <td class="paramname"><em>o</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structVec3.html">Vec3</a>&#160;</td>
+          <td class="paramname"><em>d</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>max_t</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structHit.html">Hit</a> *&#160;</td>
+          <td class="paramname"><em>hit</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ассемблерная реализация raycast. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<map id="interact_break" name="interact_break">
+<area shape="rect" id="Node000001" title="Ломает блок под прицелом. Нижний слой мира (z = 0) не ломается." alt="" coords="5,29,121,55"/>
+<area shape="rect" id="Node000002" href="$world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a" title="Записывает блок (и обновляет маски обоих уровней кирпичей); вне границ мира ничего не делает." alt="" coords="169,29,255,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,39,155,39,155,45,122,45"/>
+<area shape="rect" id="Node000003" href="$world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="303,29,445,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="255,39,289,39,289,45,255,45"/>
+<area shape="rect" id="Node000004" href="$world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="493,55,633,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="446,49,480,54,479,59,445,54"/>
+<area shape="rect" id="Node000005" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="689,5,828,31"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="445,35,675,20,675,26,446,40"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="614,52,694,32,695,37,615,57"/>
+<area shape="rect" id="Node000006" href="$world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="681,55,836,80"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="634,65,667,65,667,70,634,70"/>
+</map>

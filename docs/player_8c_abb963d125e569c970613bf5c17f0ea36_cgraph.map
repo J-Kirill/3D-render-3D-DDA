@@ -1,0 +1,18 @@
+<map id="player_update" name="player_update">
+<area shape="rect" id="Node000001" title="Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения." alt="" coords="5,29,120,55"/>
+<area shape="rect" id="Node000002" href="$player_8c.html#a643eb4bcf5e0e3b1acc08b65e1cd4764" title="true, если коробка тела с ногами в точке feet пересекается с твёрдым блоком. Перебираются все ячейки,..." alt="" coords="168,29,279,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="120,39,154,39,154,45,120,45"/>
+<area shape="rect" id="Node000003" href="$player_8c.html#a31dc91eb8de7629547547323c6b931d7" title="true, если ячейка твёрдая. Боковые границы, пол и потолок мира считаются твёрдыми." alt="" coords="327,29,397,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="279,39,313,39,313,45,279,45"/>
+<area shape="rect" id="Node000004" href="$world_8h.html#aff4670b147e3baf19a45f522119fa4a9" title="Возвращает тип блока; вне границ мира &#45; 0 (воздух)." alt="" coords="445,29,532,55"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="398,39,431,39,431,45,398,45"/>
+<area shape="rect" id="Node000005" href="$world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="580,29,723,55"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="532,39,566,39,566,45,532,45"/>
+<area shape="rect" id="Node000006" href="$world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="771,55,911,80"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="723,49,757,54,757,59,722,54"/>
+<area shape="rect" id="Node000007" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="967,5,1105,31"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="723,35,952,20,953,26,723,40"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="891,52,971,32,972,37,892,57"/>
+<area shape="rect" id="Node000008" href="$world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="959,55,1113,80"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="911,65,945,65,945,70,911,70"/>
+</map>

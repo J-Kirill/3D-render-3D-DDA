@@ -1,0 +1,26 @@
+<map id="rgb" name="rgb">
+<area shape="rect" id="Node000001" title="Упаковывает компоненты в 32&#45;битный цвет формата ARGB8888 (альфа 0xFF, непрозрачный)." alt="" coords="711,107,753,132"/>
+<area shape="rect" id="Node000002" href="$render_8c.html#a746734cb8a9404680b284107024009ee" title="Сплошной цвет блока без текстуры (запасной вариант, если файла текстуры нет)." alt="" coords="580,5,663,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="708,98,661,52,638,33,641,29,664,48,711,95"/>
+<area shape="rect" id="Node000003" href="$render_8c.html#a64119513ca2d73ce1511539dc0c4161b" title="Рисует строки [y_begin, y_end) общего кадрового буфера." alt="" coords="429,107,532,132"/>
+<area shape="poly" id="edge12_Node000001_Node000003" title=" " alt="" coords="697,107,662,97,621,92,580,97,522,109,521,104,580,91,621,87,663,91,699,102"/>
+<area shape="rect" id="Node000008" href="$render_8c.html#a62fd755594f35077f5c44cdb7d43eea2" title="Осветляет цвет: смешивает с белым, доля 77/256 (около 30%)." alt="" coords="582,107,661,132"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="697,122,661,122,661,117,697,117"/>
+<area shape="rect" id="Node000009" href="$hud_8c.html#a1c26623461706e1726f37eb9bafe0834" title="Рисует интерфейс поверх кадра: прицел в центре и панель блоков внизу." alt="" coords="438,207,523,232"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="717,145,694,173,664,196,629,211,592,219,524,224,523,219,591,214,627,205,661,192,691,169,713,142"/>
+<area shape="rect" id="Node000010" href="$render_8c.html#af0af22b7f9441ed86136157b61ad58dc" title="Применяет яркость грани и туман к цвету." alt="" coords="591,156,652,181"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="699,137,652,158,650,153,697,132"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="593,41,501,109,498,104,590,37"/>
+<area shape="rect" id="Node000004" href="$render_8c.html#ab86669abc3d335b3bac6cf9e04122a68" title="Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман." alt="" coords="108,107,219,132"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="416,122,219,122,219,117,416,117"/>
+<area shape="rect" id="Node000006" href="$render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680" title="Рабочий поток: берёт очередные строки, пока не закончится кадр." alt="" coords="267,156,381,181"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="428,139,366,158,365,153,426,134"/>
+<area shape="rect" id="Node000005" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,156,60,181"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="117,139,61,161,59,156,116,134"/>
+<area shape="rect" id="Node000007" href="$render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa" title="Создаёт постоянный пул рабочих потоков (1 — последовательный режим)." alt="" coords="117,156,209,181"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="253,171,210,171,210,166,253,166"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="104,171,60,171,60,166,104,166"/>
+<area shape="poly" id="edge9_Node000008_Node000003" title=" " alt="" coords="568,122,532,122,532,117,568,117"/>
+<area shape="poly" id="edge11_Node000009_Node000005" title=" " alt="" coords="424,223,280,218,194,210,107,197,59,182,61,177,109,191,194,205,280,213,424,217"/>
+<area shape="poly" id="edge14_Node000010_Node000003" title=" " alt="" coords="577,156,517,135,519,130,579,151"/>
+</map>

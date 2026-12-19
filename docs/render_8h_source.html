@@ -1,0 +1,160 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>3D-render-3D-DDA: Исходный файл src/include/render.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">3D-render-3D-DDA
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_b0856f6b0d80ccb263b2f415c91f9e17.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">render.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="render_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef INC_3D_RENDER_3D_DDA_RENDER_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define INC_3D_RENDER_3D_DDA_RENDER_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;math.h&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="world_8h.html">world.h</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="raycast_8h.html">raycast.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="texture_8h.html">texture.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="}">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="render_8h.html#aa843f8d6b1ea004a4c4e9c25ca4d7ea5">   18</a></span><span class="keyword">static</span> <span class="keyword">inline</span> uint32_t <a class="code hl_function" href="render_8h.html#aa843f8d6b1ea004a4c4e9c25ca4d7ea5">rgb</a>(uint8_t r, uint8_t g, uint8_t b) {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordflow">return</span> 0xFF000000u | ((uint32_t)r &lt;&lt; 16) | ((uint32_t)g &lt;&lt; 8) | b;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>}</div>
+</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structCamera.html">   23</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="structCamera.html#aebc8759cc76fc7fd6c094a55ae3b8df1">   24</a></span>    <a class="code hl_struct" href="structVec3.html">Vec3</a> <a class="code hl_variable" href="structCamera.html#aebc8759cc76fc7fd6c094a55ae3b8df1">pos</a>;     </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="structCamera.html#ad76701b22630f2df28a0ae15f0497a3a">   25</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structCamera.html#ad76701b22630f2df28a0ae15f0497a3a">yaw</a>;    </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="structCamera.html#ab56fcb39f580e8d2159cf2c9c6d9a65a">   26</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structCamera.html#ab56fcb39f580e8d2159cf2c9c6d9a65a">pitch</a>;  </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structCamera.html#aff7393c9cfbccd7e369091f00008da93">   27</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structCamera.html#aff7393c9cfbccd7e369091f00008da93">fov</a>;    </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>} <a class="code hl_struct" href="structCamera.html">Camera</a>;</div>
+</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="};">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structBlockTarget.html">   31</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structBlockTarget.html#a9c0bb120efb64908e4461c6b0efcdbef">   32</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structBlockTarget.html#a9c0bb120efb64908e4461c6b0efcdbef">valid</a>;   </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structBlockTarget.html#abecb8ef8cafc73c00527347da8f8d0db">   33</a></span>    <a class="code hl_struct" href="structHit.html">Hit</a> <a class="code hl_variable" href="structBlockTarget.html#abecb8ef8cafc73c00527347da8f8d0db">hit</a>;      </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>} <a class="code hl_struct" href="structBlockTarget.html">BlockTarget</a>;</div>
+</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="foldopen" id="foldopen00037" data-start="{" data-end="}">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="render_8h.html#a3daee930ad21cfeed11c464f5df06ece">   37</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <a class="code hl_struct" href="structVec3.html">Vec3</a> <a class="code hl_function" href="render_8h.html#a3daee930ad21cfeed11c464f5df06ece">camera_forward</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structCamera.html">Camera</a> *c) {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordtype">float</span> cp = cosf(c-&gt;<a class="code hl_variable" href="structCamera.html#ab56fcb39f580e8d2159cf2c9c6d9a65a">pitch</a>);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordflow">return</span> (<a class="code hl_struct" href="structVec3.html">Vec3</a>){cp * cosf(c-&gt;<a class="code hl_variable" href="structCamera.html#ad76701b22630f2df28a0ae15f0497a3a">yaw</a>), cp * sinf(c-&gt;<a class="code hl_variable" href="structCamera.html#ad76701b22630f2df28a0ae15f0497a3a">yaw</a>), sinf(c-&gt;<a class="code hl_variable" href="structCamera.html#ab56fcb39f580e8d2159cf2c9c6d9a65a">pitch</a>)};</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>}</div>
+</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keywordtype">bool</span> <a class="code hl_function" href="render_8h.html#af8493bad2aa681d1bd0ebb900a1de7aa">render_init</a>(<span class="keywordtype">int</span> <a class="code hl_variable" href="render_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="keywordtype">void</span> <a class="code hl_function" href="render_8h.html#a4d440e427c7a0fb11fb397065c979f42">render_destroy</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>uint64_t <a class="code hl_function" href="render_8h.html#ab86669abc3d335b3bac6cf9e04122a68">render_frame</a>(uint32_t *fb, <span class="keywordtype">int</span> <a class="code hl_define" href="main_8c.html#a649b8f01fd6c0f47ff3cbddaeba63bfb">W</a>, <span class="keywordtype">int</span> <a class="code hl_define" href="main_8c.html#abec92cc72a096640b821b8cd56a02495">H</a>, <span class="keyword">const</span> <a class="code hl_struct" href="structWorld.html">World</a> *w, <span class="keyword">const</span> <a class="code hl_struct" href="structCamera.html">Camera</a> *c,</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>                      <span class="keyword">const</span> <a class="code hl_struct" href="structTextureSet.html">TextureSet</a> *textures, <span class="keyword">const</span> <a class="code hl_struct" href="structBlockTarget.html">BlockTarget</a> *target);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="preprocessor">#endif </span><span class="comment">//INC_3D_RENDER_3D_DDA_RENDER_H</span></div>
+<div class="ttc" id="amain_8c_html_a649b8f01fd6c0f47ff3cbddaeba63bfb"><div class="ttname"><a href="main_8c.html#a649b8f01fd6c0f47ff3cbddaeba63bfb">W</a></div><div class="ttdeci">#define W</div><div class="ttdef"><b>Definition</b> <a href="main_8c_source.html#l00019">main.c:19</a></div></div>
+<div class="ttc" id="amain_8c_html_abec92cc72a096640b821b8cd56a02495"><div class="ttname"><a href="main_8c.html#abec92cc72a096640b821b8cd56a02495">H</a></div><div class="ttdeci">#define H</div><div class="ttdef"><b>Definition</b> <a href="main_8c_source.html#l00020">main.c:20</a></div></div>
+<div class="ttc" id="araycast_8h_html"><div class="ttname"><a href="raycast_8h.html">raycast.h</a></div></div>
+<div class="ttc" id="arender_8c_html_ad43c3812e6d13e0518d9f8b8f463ffcf"><div class="ttname"><a href="render_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a></div><div class="ttdeci">int count</div><div class="ttdef"><b>Definition</b> <a href="render_8c_source.html#l00171">render.c:171</a></div></div>
+<div class="ttc" id="arender_8h_html_a3daee930ad21cfeed11c464f5df06ece"><div class="ttname"><a href="render_8h.html#a3daee930ad21cfeed11c464f5df06ece">camera_forward</a></div><div class="ttdeci">static Vec3 camera_forward(const Camera *c)</div><div class="ttdoc">Единичный вектор взгляда камеры (центр экрана).</div><div class="ttdef"><b>Definition</b> <a href="render_8h_source.html#l00037">render.h:37</a></div></div>
+<div class="ttc" id="arender_8h_html_a4d440e427c7a0fb11fb397065c979f42"><div class="ttname"><a href="render_8h.html#a4d440e427c7a0fb11fb397065c979f42">render_destroy</a></div><div class="ttdeci">void render_destroy(void)</div><div class="ttdoc">Останавливает пул и освобождает ресурсы. Вызывать между кадрами.</div><div class="ttdef"><b>Definition</b> <a href="render_8c_source.html#l00242">render.c:242</a></div></div>
+<div class="ttc" id="arender_8h_html_aa843f8d6b1ea004a4c4e9c25ca4d7ea5"><div class="ttname"><a href="render_8h.html#aa843f8d6b1ea004a4c4e9c25ca4d7ea5">rgb</a></div><div class="ttdeci">static uint32_t rgb(uint8_t r, uint8_t g, uint8_t b)</div><div class="ttdoc">Упаковывает компоненты в 32-битный цвет формата ARGB8888 (альфа 0xFF, непрозрачный).</div><div class="ttdef"><b>Definition</b> <a href="render_8h_source.html#l00018">render.h:18</a></div></div>
+<div class="ttc" id="arender_8h_html_ab86669abc3d335b3bac6cf9e04122a68"><div class="ttname"><a href="render_8h.html#ab86669abc3d335b3bac6cf9e04122a68">render_frame</a></div><div class="ttdeci">uint64_t render_frame(uint32_t *fb, int W, int H, const World *w, const Camera *c, const TextureSet *textures, const BlockTarget *target)</div><div class="ttdoc">Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман.</div><div class="ttdef"><b>Definition</b> <a href="render_8c_source.html#l00255">render.c:255</a></div></div>
+<div class="ttc" id="arender_8h_html_af8493bad2aa681d1bd0ebb900a1de7aa"><div class="ttname"><a href="render_8h.html#af8493bad2aa681d1bd0ebb900a1de7aa">render_init</a></div><div class="ttdeci">bool render_init(int count)</div><div class="ttdoc">Создаёт постоянный пул рабочих потоков (1 — последовательный режим).</div><div class="ttdef"><b>Definition</b> <a href="render_8c_source.html#l00211">render.c:211</a></div></div>
+<div class="ttc" id="astructBlockTarget_html"><div class="ttname"><a href="structBlockTarget.html">BlockTarget</a></div><div class="ttdef"><b>Definition</b> <a href="render_8h_source.html#l00031">render.h:31</a></div></div>
+<div class="ttc" id="astructBlockTarget_html_a9c0bb120efb64908e4461c6b0efcdbef"><div class="ttname"><a href="structBlockTarget.html#a9c0bb120efb64908e4461c6b0efcdbef">BlockTarget::valid</a></div><div class="ttdeci">bool valid</div><div class="ttdef"><b>Definition</b> <a href="render_8h_source.html#l00032">render.h:32</a></div></div>
+<div class="ttc" id="astructBlockTarget_html_abecb8ef8cafc73c00527347da8f8d0db"><div class="ttname"><a href="structBlockTarget.html#abecb8ef8cafc73c00527347da8f8d0db">BlockTarget::hit</a></div><div class="ttdeci">Hit hit</div><div class="ttdef"><b>Definition</b> <a href="render_8h_source.html#l00033">render.h:33</a></div></div>
+<div class="ttc" id="astructCamera_html"><div class="ttname"><a href="structCamera.html">Camera</a></div><div class="ttdef"><b>Definition</b> <a href="render_8h_source.html#l00023">render.h:23</a></div></div>
+<div class="ttc" id="astructCamera_html_ab56fcb39f580e8d2159cf2c9c6d9a65a"><div class="ttname"><a href="structCamera.html#ab56fcb39f580e8d2159cf2c9c6d9a65a">Camera::pitch</a></div><div class="ttdeci">float pitch</div><div class="ttdef"><b>Definition</b> <a href="render_8h_source.html#l00026">render.h:26</a></div></div>
+<div class="ttc" id="astructCamera_html_ad76701b22630f2df28a0ae15f0497a3a"><div class="ttname"><a href="structCamera.html#ad76701b22630f2df28a0ae15f0497a3a">Camera::yaw</a></div><div class="ttdeci">float yaw</div><div class="ttdef"><b>Definition</b> <a href="render_8h_source.html#l00025">render.h:25</a></div></div>
+<div class="ttc" id="astructCamera_html_aebc8759cc76fc7fd6c094a55ae3b8df1"><div class="ttname"><a href="structCamera.html#aebc8759cc76fc7fd6c094a55ae3b8df1">Camera::pos</a></div><div class="ttdeci">Vec3 pos</div><div class="ttdef"><b>Definition</b> <a href="render_8h_source.html#l00024">render.h:24</a></div></div>
+<div class="ttc" id="astructCamera_html_aff7393c9cfbccd7e369091f00008da93"><div class="ttname"><a href="structCamera.html#aff7393c9cfbccd7e369091f00008da93">Camera::fov</a></div><div class="ttdeci">float fov</div><div class="ttdef"><b>Definition</b> <a href="render_8h_source.html#l00027">render.h:27</a></div></div>
+<div class="ttc" id="astructHit_html"><div class="ttname"><a href="structHit.html">Hit</a></div><div class="ttdef"><b>Definition</b> <a href="raycast_8h_source.html#l00012">raycast.h:12</a></div></div>
+<div class="ttc" id="astructTextureSet_html"><div class="ttname"><a href="structTextureSet.html">TextureSet</a></div><div class="ttdef"><b>Definition</b> <a href="texture_8h_source.html#l00020">texture.h:20</a></div></div>
+<div class="ttc" id="astructVec3_html"><div class="ttname"><a href="structVec3.html">Vec3</a></div><div class="ttdef"><b>Definition</b> <a href="raycast_8h_source.html#l00009">raycast.h:9</a></div></div>
+<div class="ttc" id="astructWorld_html"><div class="ttname"><a href="structWorld.html">World</a></div><div class="ttdef"><b>Definition</b> <a href="world_8h_source.html#l00017">world.h:17</a></div></div>
+<div class="ttc" id="atexture_8h_html"><div class="ttname"><a href="texture_8h.html">texture.h</a></div></div>
+<div class="ttc" id="aworld_8h_html"><div class="ttname"><a href="world_8h.html">world.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

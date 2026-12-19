@@ -1,0 +1,9 @@
+<map id="fractal_noise" name="fractal_noise">
+<area shape="rect" id="Node000001" title="Несколько слоёв симплекс&#45;шума: крупные холмы плюс мелкие неровности. Результат около &#45;1...." alt="" coords="5,5,112,31"/>
+<area shape="rect" id="Node000002" href="$worldgen_8c.html#a915757566509b6c7ec86186ba02cb4eb" title="Двумерный симплекс&#45;шум. Плоскость делится на равносторонние треугольники, в каждой вершине свой случа..." alt="" coords="160,5,276,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,15,146,15,146,21,112,21"/>
+<area shape="rect" id="Node000003" href="$worldgen_8c.html#a79f92df4bb7ba0636117e53bad8c17a8" title="Вклад одной вершины треугольника в значение шума." alt="" coords="324,5,472,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="276,15,310,15,310,21,276,21"/>
+<area shape="rect" id="Node000004" href="$worldgen_8c.html#ae17b7fa71d0a8cfdc518d65c40455425" title="Перемешивает координаты узла и зерно в псевдослучайное 32&#45;битное число." alt="" coords="520,5,612,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="472,15,506,15,506,21,472,21"/>
+</map>

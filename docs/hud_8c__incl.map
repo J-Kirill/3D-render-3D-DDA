@@ -1,0 +1,35 @@
+<map id="src/hud.c" name="src/hud.c">
+<area shape="rect" id="Node000001" title=" " alt="" coords="265,5,345,31"/>
+<area shape="rect" id="Node000002" href="$hud_8h.html" title=" " alt="" coords="428,152,537,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="322,29,460,141,456,145,318,33"/>
+<area shape="rect" id="Node000008" href="$render_8h.html" title=" " alt="" coords="191,79,318,104"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="299,33,273,69,269,66,295,29"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="285,372,355,397"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="483,178,464,245,445,287,419,326,392,350,362,368,359,364,389,346,415,322,441,284,459,243,478,177"/>
+<area shape="rect" id="Node000004" href="$texture_8h.html" title=" " alt="" coords="279,225,361,251"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="458,180,360,222,358,217,455,175"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="323,251,323,358,317,358,317,251"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,372,88,397"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="280,248,205,266,164,281,125,301,91,330,64,362,60,359,87,326,123,296,162,276,203,261,278,243"/>
+<area shape="rect" id="Node000006" href="$arena_8h.html" title=" " alt="" coords="135,299,206,324"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="297,253,209,295,206,290,295,248"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="196,322,284,364,282,368,194,326"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="152,326,80,367,77,363,149,322"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="133,372,208,397"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="173,324,173,358,168,358,168,324"/>
+<area shape="poly" id="edge13_Node000008_Node000003" title=" " alt="" coords="273,102,299,122,329,150,357,184,376,225,379,263,371,301,356,335,339,362,335,359,351,332,366,299,374,263,371,226,352,187,325,153,296,126,270,106"/>
+<area shape="poly" id="edge22_Node000008_Node000004" title=" " alt="" coords="268,103,287,124,304,151,314,182,320,211,315,212,309,183,299,153,282,127,264,106"/>
+<area shape="poly" id="edge12_Node000008_Node000005" title=" " alt="" coords="192,105,108,125,74,139,53,154,39,178,30,204,25,233,25,261,31,315,41,358,36,359,26,316,19,261,20,232,24,203,34,176,49,150,71,134,107,120,190,100"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="221,152,289,177"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="257,104,257,138,252,138,252,104"/>
+<area shape="rect" id="Node000010" href="$world_8h.html" title=" " alt="" coords="133,225,203,251"/>
+<area shape="poly" id="edge14_Node000008_Node000010" title=" " alt="" coords="247,106,212,153,181,214,176,211,207,151,242,103"/>
+<area shape="rect" id="Node000011" href="$raycast_8h.html" title=" " alt="" coords="63,152,145,177"/>
+<area shape="poly" id="edge18_Node000008_Node000011" title=" " alt="" coords="232,106,142,148,140,144,229,102"/>
+<area shape="poly" id="edge15_Node000010_Node000003" title=" " alt="" coords="182,249,300,361,296,364,179,253"/>
+<area shape="poly" id="edge16_Node000010_Node000005" title=" " alt="" coords="144,253,111,273,81,300,64,329,54,359,49,358,59,327,77,297,108,268,141,249"/>
+<area shape="poly" id="edge17_Node000010_Node000006" title=" " alt="" coords="171,251,172,285,167,285,166,251"/>
+<area shape="poly" id="edge20_Node000011_Node000003" title=" " alt="" coords="136,175,177,195,218,223,249,257,275,293,311,358,307,361,270,296,244,260,214,227,174,199,134,180"/>
+<area shape="poly" id="edge19_Node000011_Node000005" title=" " alt="" coords="102,178,82,230,61,299,52,358,46,358,56,298,77,229,97,177"/>
+<area shape="poly" id="edge21_Node000011_Node000010" title=" " alt="" coords="117,176,151,213,147,217,113,179"/>
+</map>

@@ -46,11 +46,33 @@ add_custom_command(TARGET 3D_render_3D_DDA POST_BUILD
         ${CMAKE_SOURCE_DIR}/assets $<TARGET_FILE_DIR:3D_render_3D_DDA>/assets)
 
 find_package(Doxygen)
+
 if(DOXYGEN_FOUND)
+    set(DOXYGEN_PROJECT_NAME "3D-render-3D-DDA")
+    set(DOXYGEN_OUTPUT_LANGUAGE Russian)
+
     set(DOXYGEN_OPTIMIZE_OUTPUT_FOR_C YES)
     set(DOXYGEN_EXTRACT_ALL YES)
+    set(DOXYGEN_EXTRACT_STATIC YES)
+
+    set(DOXYGEN_GENERATE_HTML YES)
     set(DOXYGEN_GENERATE_LATEX NO)
-    doxygen_add_docs(docs src COMMENT "Генерация документации")
+
+    set(DOXYGEN_SOURCE_BROWSER YES)
+    set(DOXYGEN_CALL_GRAPH YES)
+    set(DOXYGEN_CALLER_GRAPH YES)
+
+    set(DOXYGEN_USE_MDFILE_AS_MAINPAGE README.md)
+
+    set(DOXYGEN_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/docs")
+    set(DOXYGEN_HTML_OUTPUT ".")
+
+    doxygen_add_docs(
+            docs
+            src
+            README.md
+            COMMENT "Генерация документации"
+    )
 endif()
 
 add_executable(raycast_bench

@@ -1,0 +1,5 @@
+<map id="flat_color" name="flat_color">
+<area shape="rect" id="Node000001" title="Сплошной цвет блока без текстуры (запасной вариант, если файла текстуры нет)." alt="" coords="5,5,88,31"/>
+<area shape="rect" id="Node000002" href="$render_8h.html#aa843f8d6b1ea004a4c4e9c25ca4d7ea5" title="Упаковывает компоненты в 32&#45;битный цвет формата ARGB8888 (альфа 0xFF, непрозрачный)." alt="" coords="136,5,179,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,15,122,15,122,21,88,21"/>
+</map>

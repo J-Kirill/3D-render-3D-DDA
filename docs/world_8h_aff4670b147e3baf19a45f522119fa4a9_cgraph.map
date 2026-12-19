@@ -1,0 +1,12 @@
+<map id="world_get" name="world_get">
+<area shape="rect" id="Node000001" title="Возвращает тип блока; вне границ мира &#45; 0 (воздух)." alt="" coords="5,29,92,55"/>
+<area shape="rect" id="Node000002" href="$world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="140,29,283,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,39,126,39,126,45,92,45"/>
+<area shape="rect" id="Node000003" href="$world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="331,55,471,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="283,49,317,54,317,59,282,54"/>
+<area shape="rect" id="Node000004" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в ячейке 4³; Z изменяется быстрее всего." alt="" coords="527,5,665,31"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="283,35,512,20,513,26,283,40"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="451,52,531,32,532,37,452,57"/>
+<area shape="rect" id="Node000005" href="$world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="519,55,673,80"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="471,65,505,65,505,70,471,70"/>
+</map>
