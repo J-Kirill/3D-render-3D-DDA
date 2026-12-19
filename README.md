@@ -237,4 +237,8 @@ https://j-kirill.github.io/3D-render-3D-DDA/
 
 ## Демонстрация
 
-Тут скоро будет ссылка на google disk
+```text
+https://drive.google.com/file/d/1PcdDSS9OPkbo8-CYvy8igHnirWxjhyRQ/view?usp=sharing
+```
+
+Снято на телефон так как OBS использовал слишком много ресурсов из-за чего FPS падал со 100 до 5, я не знаю причину и с проектом никак не связано, поэтому решил снять на телефон.
