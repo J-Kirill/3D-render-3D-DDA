@@ -1,5 +1,5 @@
 /** @file raycast.c
-*  @brief Отрисовка луча. */
+*  @brief Реализация алгоритма трассировки лучей на C. */
 #include <math.h>
 #include <stddef.h>
 #include "include/raycast.h"

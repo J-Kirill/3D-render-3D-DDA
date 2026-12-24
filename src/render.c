@@ -1,5 +1,5 @@
 /** @file render.c
-*  @brief Отрисовка кадра. */
+*  @brief Формирование лучей, расчёт цветов пикселей и управление пулом потоков. */
 #include <math.h>
 #include <pthread.h>
 #include <stdatomic.h>

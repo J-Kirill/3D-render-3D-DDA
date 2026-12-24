@@ -1,5 +1,5 @@
 /** @file player.c
-*  @brief Игрок и связанная с ним физика. */
+*  @brief Перемещение игрока, физика, столкновения и управление камерой. */
 #include <math.h>
 #include <SDL2/SDL.h>
 #include "include/player.h"

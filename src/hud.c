@@ -1,5 +1,5 @@
 /** @file hud.c
-*  @brief Отрисовка интерфейса. */
+*  @brief Отрисовка прицела и панели выбора блоков. */
 #include "include/hud.h"
 #include "include/render.h"   /* rgb() */
 

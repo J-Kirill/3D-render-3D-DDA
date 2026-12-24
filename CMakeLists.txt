@@ -35,7 +35,7 @@ target_compile_options(3D_render_3D_DDA PRIVATE
         $<$<COMPILE_LANGUAGE:C>:-Wall;-Wextra;-ffp-contract=off>)
 
 if(USE_ASM_RAYCAST)
-    target_sources(3D_render_3D_DDA PRIVATE asm/raycast.asm)
+    target_sources(3D_render_3D_DDA PRIVATE src/asm/raycast.asm)
     target_compile_definitions(3D_render_3D_DDA PRIVATE
             $<$<COMPILE_LANGUAGE:C>:USE_ASM_RAYCAST=1>)
 endif()
@@ -70,7 +70,9 @@ if(DOXYGEN_FOUND)
     doxygen_add_docs(
             docs
             src
+            bench/raycast_bench.c
             README.md
+            docs/documentation.md
             COMMENT "Генерация документации"
     )
 endif()
@@ -81,7 +83,7 @@ add_executable(raycast_bench
         src/world.c
         src/worldgen.c
         src/raycast.c
-        asm/raycast.asm)
+        src/asm/raycast.asm)
 target_include_directories(raycast_bench PRIVATE src/include)
 target_compile_options(raycast_bench PRIVATE
         $<$<COMPILE_LANGUAGE:C>:-O3;-Wall;-Wextra;-ffp-contract=off>)

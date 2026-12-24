@@ -1,5 +1,5 @@
 /** @file worldgen.c
-*  @brief Генерация мира. */
+*  @brief Процедурная генерация рельефа и растительности. */
 #include <math.h>
 #include "include/worldgen.h"
 #include "include/blocks.h"

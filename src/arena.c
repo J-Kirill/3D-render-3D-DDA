@@ -1,5 +1,5 @@
 /** @file arena.c
-*  @brief Выделение памяти. */
+*  @brief Выделение выровненных участков памяти из арены. */
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdlib.h>

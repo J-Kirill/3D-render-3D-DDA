@@ -1,5 +1,5 @@
 /** @file texture.c
-*  @brief Отображение текстур из файлов. */
+*  @brief Загрузка текстур, выбор текстуры грани и получение цвета пикселя. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

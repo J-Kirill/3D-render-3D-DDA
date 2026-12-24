@@ -1,5 +1,5 @@
 /** @file interact.c
-*  @brief Взаимодействие игрока с миром. */
+*  @brief Определение блока под прицелом, установка и удаление блоков. */
 #include "include/interact.h"
 
 BlockTarget interact_pick(const World *w, const Camera *cam) {
