@@ -1,7 +1,9 @@
 <map id="src/include/worldgen.h" name="src/include/worldgen.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="29,5,197,31"/>
-<area shape="rect" id="Node000002" href="$main_8c.html" title="Точка входа: окно SDL2, кадровый буфер, мир, игрок и главный цикл." alt="" coords="5,79,95,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,43,62,80,58,77,91,39"/>
-<area shape="rect" id="Node000003" href="$worldgen_8c.html" title="Генерация мира." alt="" coords="119,79,235,104"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="134,39,168,77,164,80,130,43"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="161,5,329,31"/>
+<area shape="rect" id="Node000002" href="$raycast__bench_8c.html" title="Независимая проверка и измерение производительности алгоритма трассировки." alt="" coords="5,79,176,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,39,117,81,115,76,207,34"/>
+<area shape="rect" id="Node000003" href="$main_8c.html" title="Инициализация приложения, главный цикл, обработка событий SDL2 и вывод кадров." alt="" coords="201,79,290,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="248,44,248,79,243,79,243,44"/>
+<area shape="rect" id="Node000004" href="$worldgen_8c.html" title="Процедурная генерация рельефа и растительности." alt="" coords="314,79,430,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="279,35,353,76,350,81,276,40"/>
 </map>

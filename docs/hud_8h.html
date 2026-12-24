@@ -107,9 +107,9 @@ $(function() {
 <div class="center"><img src="hud_8h__dep__incl.png" border="0" usemap="#asrc_2include_2hud_8hdep" alt=""/></div>
 <map name="asrc_2include_2hud_8hdep" id="asrc_2include_2hud_8hdep">
 <area shape="rect" title=" " alt="" coords="34,5,166,31"/>
-<area shape="rect" href="hud_8c.html" title="Отрисовка интерфейса." alt="" coords="5,79,85,104"/>
+<area shape="rect" href="hud_8c.html" title="Отрисовка прицела и панели выбора блоков." alt="" coords="5,79,85,104"/>
 <area shape="poly" title=" " alt="" coords="85,43,56,80,52,77,81,40"/>
-<area shape="rect" href="main_8c.html" title="Точка входа: окно SDL2, кадровый буфер, мир, игрок и главный цикл." alt="" coords="110,79,199,104"/>
+<area shape="rect" href="main_8c.html" title="Инициализация приложения, главный цикл, обработка событий SDL2 и вывод кадров." alt="" coords="110,79,199,104"/>
 <area shape="poly" title=" " alt="" coords="119,40,148,77,144,80,115,43"/>
 </map>
 </div>
@@ -118,7 +118,7 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Функции</h2></td></tr>
-<tr class="memitem:a1c26623461706e1726f37eb9bafe0834" id="r_a1c26623461706e1726f37eb9bafe0834"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hud_8h.html#a1c26623461706e1726f37eb9bafe0834">hud_draw</a> (uint32_t *fb, int <a class="el" href="main_8c.html#a649b8f01fd6c0f47ff3cbddaeba63bfb">W</a>, int <a class="el" href="main_8c.html#abec92cc72a096640b821b8cd56a02495">H</a>, const <a class="el" href="structTextureSet.html">TextureSet</a> *textures, const uint8_t *hotbar, int slot_count, int selected)</td></tr>
+<tr class="memitem:a1c26623461706e1726f37eb9bafe0834" id="r_a1c26623461706e1726f37eb9bafe0834"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="hud_8h.html#a1c26623461706e1726f37eb9bafe0834">hud_draw</a> (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a> *fb, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> <a class="el" href="main_8c.html#a649b8f01fd6c0f47ff3cbddaeba63bfb">W</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> <a class="el" href="main_8c.html#abec92cc72a096640b821b8cd56a02495">H</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structTextureSet.html">TextureSet</a> *textures, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint8_t</a> *<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">hotbar</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">slot_count</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">selected</a>)</td></tr>
 <tr class="memdesc:a1c26623461706e1726f37eb9bafe0834"><td class="mdescLeft">&#160;</td><td class="mdescRight">Рисует интерфейс поверх кадра: прицел в центре и панель блоков внизу.  <br /></td></tr>
 <tr class="separator:a1c26623461706e1726f37eb9bafe0834"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -130,45 +130,45 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void hud_draw </td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a> hud_draw </td>
           <td>(</td>
-          <td class="paramtype">uint32_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a> *&#160;</td>
           <td class="paramname"><em>fb</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>W</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>H</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structTextureSet.html">TextureSet</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structTextureSet.html">TextureSet</a> *&#160;</td>
           <td class="paramname"><em>textures</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const uint8_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint8_t</a> *&#160;</td>
           <td class="paramname"><em>hotbar</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>slot_count</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>selected</em>&#160;</td>
         </tr>
         <tr>

@@ -1,37 +1,40 @@
 <map id="src/include/world.h" name="src/include/world.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="247,5,391,31"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="321,5,465,31"/>
 <area shape="rect" id="Node000002" href="$interact_8h.html" title=" " alt="" coords="5,299,164,324"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="244,37,196,54,153,81,131,105,114,133,102,164,94,196,87,256,87,299,81,299,81,256,88,195,97,163,109,131,126,101,150,77,194,49,242,32"/>
-<area shape="rect" id="Node000004" href="$main_8c.html" title="Точка входа: окно SDL2, кадровый буфер, мир, игрок и главный цикл." alt="" coords="489,372,579,397"/>
-<area shape="poly" id="edge20_Node000001_Node000004" title=" " alt="" coords="405,26,520,45,570,59,604,77,622,96,633,115,637,136,638,163,638,239,635,262,628,283,605,321,577,352,552,374,548,370,573,348,601,318,624,281,630,260,633,239,633,163,632,137,628,117,618,99,600,81,568,64,519,50,405,31"/>
-<area shape="rect" id="Node000005" href="$player_8h.html" title=" " alt="" coords="123,225,271,251"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="270,38,229,55,187,80,148,113,132,132,119,153,116,164,117,174,129,193,150,210,172,223,170,227,147,214,125,196,112,175,111,163,114,151,128,129,144,109,184,76,227,51,268,33"/>
-<area shape="rect" id="Node000007" href="$raycast_8h.html" title=" " alt="" coords="241,79,397,104"/>
-<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="322,44,322,79,317,79,317,44"/>
-<area shape="rect" id="Node000008" href="$render_8h.html" title=" " alt="" coords="129,152,278,177"/>
-<area shape="poly" id="edge16_Node000001_Node000008" title=" " alt="" coords="282,39,254,57,231,80,221,98,214,118,207,152,202,151,208,116,216,96,227,77,251,53,279,35"/>
-<area shape="rect" id="Node000012" href="$worldgen_8h.html" title=" " alt="" coords="422,79,590,104"/>
-<area shape="poly" id="edge17_Node000001_Node000012" title=" " alt="" coords="363,33,476,76,475,81,361,38"/>
-<area shape="rect" id="Node000014" href="$world_8c.html" title="Хранение и изменение мира." alt="" coords="673,79,765,104"/>
-<area shape="poly" id="edge21_Node000001_Node000014" title=" " alt="" coords="397,30,674,79,673,84,396,36"/>
-<area shape="rect" id="Node000003" href="$interact_8c.html" title="Взаимодействие игрока с миром." alt="" coords="31,372,138,397"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="308,34,250,52,221,64,196,81,170,105,148,133,130,164,116,197,97,257,89,299,84,298,92,255,111,195,125,162,143,130,166,101,192,77,219,60,248,47,306,29"/>
+<area shape="rect" id="Node000004" href="$main_8c.html" title="Инициализация приложения, главный цикл, обработка событий SDL2 и вывод кадров." alt="" coords="328,372,417,397"/>
+<area shape="poly" id="edge22_Node000001_Node000004" title=" " alt="" coords="479,25,598,41,726,68,782,87,828,108,860,133,868,148,871,163,871,240,867,257,856,274,839,288,817,302,759,325,689,343,540,369,418,383,417,377,539,364,688,338,757,320,814,297,836,284,852,270,862,255,866,239,866,164,863,150,856,137,826,113,780,92,724,74,597,47,478,30"/>
+<area shape="rect" id="Node000005" href="$player_8h.html" title=" " alt="" coords="168,225,316,251"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="331,37,285,54,236,78,192,111,173,131,158,153,154,164,155,174,168,193,190,210,215,223,213,228,187,214,164,197,150,175,149,163,153,151,169,127,188,107,234,73,283,49,329,32"/>
+<area shape="rect" id="Node000007" href="$raycast_8h.html" title=" " alt="" coords="315,79,471,104"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="395,44,395,79,390,79,390,44"/>
+<area shape="rect" id="Node000009" href="$render_8h.html" title=" " alt="" coords="167,152,317,177"/>
+<area shape="poly" id="edge17_Node000001_Node000009" title=" " alt="" coords="360,40,331,58,304,81,272,119,250,153,246,150,268,116,300,77,328,54,357,35"/>
+<area shape="rect" id="Node000013" href="$worldgen_8h.html" title=" " alt="" coords="566,79,734,104"/>
+<area shape="poly" id="edge18_Node000001_Node000013" title=" " alt="" coords="448,32,609,76,608,81,446,37"/>
+<area shape="rect" id="Node000015" href="$world_8c.html" title="Представление мира, адресация блоков и обновление масок заполненности." alt="" coords="907,79,999,104"/>
+<area shape="poly" id="edge23_Node000001_Node000015" title=" " alt="" coords="479,26,667,47,888,76,907,79,906,84,887,81,666,52,478,31"/>
+<area shape="rect" id="Node000003" href="$interact_8c.html" title="Определение блока под прицелом, установка и удаление блоков." alt="" coords="31,372,138,397"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="87,338,87,372,82,372,82,338"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="171,324,490,374,489,379,170,329"/>
-<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="168,260,104,301,102,296,165,256"/>
-<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="202,264,211,295,218,310,229,322,248,333,275,343,345,359,422,371,489,377,489,383,421,376,344,365,273,348,245,338,226,326,214,313,206,297,197,266"/>
-<area shape="rect" id="Node000006" href="$player_8c.html" title="Игрок и связанная с ним физика." alt="" coords="239,299,335,324"/>
-<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="224,257,274,296,271,301,221,261"/>
-<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="291,113,224,154,221,149,288,109"/>
-<area shape="rect" id="Node000011" href="$raycast_8c.html" title="Отрисовка луча." alt="" coords="302,152,406,177"/>
-<area shape="poly" id="edge15_Node000007_Node000011" title=" " alt="" coords="333,115,351,151,346,153,329,118"/>
-<area shape="poly" id="edge11_Node000008_Node000002" title=" " alt="" coords="164,186,136,204,112,227,102,245,95,264,88,299,83,298,90,263,97,243,108,224,133,199,161,181"/>
-<area shape="poly" id="edge13_Node000008_Node000004" title=" " alt="" coords="292,175,427,198,481,211,510,223,524,241,533,261,542,303,542,343,539,372,533,372,537,342,536,303,528,262,519,244,507,227,479,216,426,203,291,181"/>
-<area shape="poly" id="edge12_Node000008_Node000005" title=" " alt="" coords="204,191,200,225,195,225,198,191"/>
-<area shape="rect" id="Node000009" href="$hud_8c.html" title="Отрисовка интерфейса." alt="" coords="417,225,497,251"/>
-<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="258,178,417,223,416,228,256,184"/>
-<area shape="rect" id="Node000010" href="$render_8c.html" title="Отрисовка кадра." alt="" coords="295,225,392,251"/>
-<area shape="poly" id="edge14_Node000008_Node000010" title=" " alt="" coords="239,181,322,223,319,227,237,186"/>
-<area shape="poly" id="edge18_Node000012_Node000004" title=" " alt="" coords="534,112,550,130,561,150,564,154,568,152,575,151,581,157,580,201,559,325,542,373,537,371,554,323,575,200,576,159,574,156,570,158,563,159,557,154,545,133,530,115"/>
-<area shape="rect" id="Node000013" href="$worldgen_8c.html" title="Генерация мира." alt="" coords="431,152,547,177"/>
-<area shape="poly" id="edge19_Node000012_Node000013" title=" " alt="" coords="503,118,494,153,489,151,497,117"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="145,325,329,370,327,375,143,330"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="205,259,111,301,109,296,203,254"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="264,259,299,297,364,370,360,374,295,300,260,262"/>
+<area shape="rect" id="Node000006" href="$player_8c.html" title="Перемещение игрока, физика, столкновения и управление камерой." alt="" coords="189,299,285,324"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="243,265,240,299,235,298,237,264"/>
+<area shape="rect" id="Node000008" href="$raycast__bench_8c.html" title="Независимая проверка и измерение производительности алгоритма трассировки." alt="" coords="469,152,639,177"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="432,107,529,149,527,154,430,112"/>
+<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="357,112,268,154,266,149,355,107"/>
+<area shape="rect" id="Node000012" href="$raycast_8c.html" title="Реализация алгоритма трассировки лучей на C." alt="" coords="341,152,445,177"/>
+<area shape="poly" id="edge16_Node000007_Node000012" title=" " alt="" coords="395,118,395,152,390,152,390,118"/>
+<area shape="poly" id="edge12_Node000009_Node000002" title=" " alt="" coords="212,187,157,227,121,266,95,300,91,297,117,262,154,223,209,183"/>
+<area shape="poly" id="edge14_Node000009_Node000004" title=" " alt="" coords="280,182,306,200,329,224,351,263,364,305,375,371,369,372,359,307,346,265,325,227,303,204,277,186"/>
+<area shape="poly" id="edge13_Node000009_Node000005" title=" " alt="" coords="245,191,245,225,239,225,239,191"/>
+<area shape="rect" id="Node000010" href="$hud_8c.html" title="Отрисовка прицела и панели выбора блоков." alt="" coords="410,225,490,251"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="289,179,417,223,415,228,288,184"/>
+<area shape="rect" id="Node000011" href="$render_8c.html" title="Формирование лучей, расчёт цветов пикселей и управление пулом потоков." alt="" coords="515,225,612,251"/>
+<area shape="poly" id="edge15_Node000009_Node000011" title=" " alt="" coords="308,178,515,223,514,229,306,183"/>
+<area shape="poly" id="edge20_Node000013_Node000004" title=" " alt="" coords="724,105,757,117,785,132,800,153,800,165,795,179,758,226,713,265,662,298,608,324,554,345,503,361,418,379,417,374,502,356,553,340,606,319,659,293,710,261,754,222,790,176,795,165,795,155,781,136,755,122,723,110"/>
+<area shape="poly" id="edge19_Node000013_Node000008" title=" " alt="" coords="625,114,571,154,568,150,622,110"/>
+<area shape="rect" id="Node000014" href="$worldgen_8c.html" title="Процедурная генерация рельефа и растительности." alt="" coords="664,152,780,177"/>
+<area shape="poly" id="edge21_Node000013_Node000014" title=" " alt="" coords="674,112,712,150,708,154,670,116"/>
 </map>

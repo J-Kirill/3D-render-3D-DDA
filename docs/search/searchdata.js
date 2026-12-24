@@ -1,14 +1,15 @@
 var indexSectionsWithContent =
 {
-  0: "3abcdefghijmnoprstuvwxyzавдзилмопрсту",
+  0: "123456789_abcdefghijmnoprstuvwxyzабвгдзиклмнопрстуфця",
   1: "abchprtvw",
-  2: "abhimprtw",
-  3: "abcdefhimprstw",
+  2: "abdhimprtw",
+  3: "abcdefhimnoprstw",
   4: "abcdfghjmnoprstuvwxyz",
-  5: "f",
-  6: "bft",
-  7: "bdefghjmnoprstw",
-  8: "3dr"
+  5: "c",
+  6: "f",
+  7: "bft",
+  8: "_bdefghjmnoprstw",
+  9: "36cdxабвдиклнопрстуя"
 };
 
 var indexSectionNames =
@@ -18,10 +19,11 @@ var indexSectionNames =
   2: "files",
   3: "functions",
   4: "variables",
-  5: "enums",
-  6: "enumvalues",
-  7: "defines",
-  8: "pages"
+  5: "typedefs",
+  6: "enums",
+  7: "enumvalues",
+  8: "defines",
+  9: "pages"
 };
 
 var indexSectionLabels =
@@ -31,9 +33,10 @@ var indexSectionLabels =
   2: "Файлы",
   3: "Функции",
   4: "Переменные",
-  5: "Перечисления",
-  6: "Элементы перечислений",
-  7: "Макросы",
-  8: "Страницы"
+  5: "Определения типов",
+  6: "Перечисления",
+  7: "Элементы перечислений",
+  8: "Макросы",
+  9: "Страницы"
 };
 

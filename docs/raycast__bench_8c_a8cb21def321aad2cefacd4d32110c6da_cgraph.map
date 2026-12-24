@@ -1,0 +1,5 @@
+<map id="run" name="run">
+<area shape="rect" id="Node000001" title="Измеряет время обработки одного набора лучей выбранной реализацией." alt="" coords="5,5,48,31"/>
+<area shape="rect" id="Node000002" href="$raycast__bench_8c.html#af130c05fb2215ded59052d140f202e33" title="Возвращает монотонное время в секундах для измерения длительности." alt="" coords="96,5,145,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="48,15,82,15,82,21,48,21"/>
+</map>

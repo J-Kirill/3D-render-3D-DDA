@@ -1,26 +1,6 @@
 var searchData=
 [
-  ['sbx_0',['sbx',['../structWorld.html#a9bff3bc56865d89f7498687338e552db',1,'World']]],
-  ['sby_1',['sby',['../structWorld.html#a14835c3a35a9c9097e8f2fe9d65c141d',1,'World']]],
-  ['sbz_2',['sbz',['../structWorld.html#a2a57425f0e15cdee91ccd5af6b73e9f3',1,'World']]],
-  ['set_5fblock_5ffaces_3',['set_block_faces',['../texture_8c.html#a98e20e5cada892b2723dcabe920b81ad',1,'texture.c']]],
-  ['shade_4',['shade',['../render_8c.html#af0af22b7f9441ed86136157b61ad58dc',1,'render.c']]],
-  ['sign_5',['sign',['../structHit.html#a25d012e24e4d704f4ebfe80979fd1bd6',1,'Hit']]],
-  ['simplex_5fnoise_6',['simplex_noise',['../worldgen_8c.html#a915757566509b6c7ec86186ba02cb4eb',1,'worldgen.c']]],
-  ['size_7',['size',['../structArena.html#a7f2f93695dffa1c94824442635429705',1,'Arena']]],
-  ['skin_8',['SKIN',['../player_8c.html#a1860570f568c1893b584246796096c59',1,'player.c']]],
-  ['sky_5fb_9',['SKY_B',['../render_8c.html#a645efa81f6d792d8dd7f4b39d4127972',1,'render.c']]],
-  ['sky_5fg_10',['SKY_G',['../render_8c.html#a112b14be65a48d6419d81bf725f7fa1d',1,'render.c']]],
-  ['sky_5fr_11',['SKY_R',['../render_8c.html#afcac42921ac80a44153cf3c987f961ef',1,'render.c']]],
-  ['smooth_5fstep_12',['smooth_step',['../worldgen_8c.html#abd74f237e561cbc33c8cb059b20eb019',1,'worldgen.c']]],
-  ['sprint_5fspeed_13',['SPRINT_SPEED',['../player_8c.html#ae68941f931e666b0822f2613e215baa4',1,'player.c']]],
-  ['start_14',['start',['../render_8c.html#ab74f19dc6c3ddacab0836347f57082ca',1,'render.c']]],
-  ['steps_15',['steps',['../structHit.html#a60a3bb66252c9467be909f22347628fb',1,'Hit']]],
-  ['stop_16',['stop',['../render_8c.html#a53a2d16dac430353052f49aaa0cce34a',1,'render.c']]],
-  ['superbrick_5fshift_17',['SUPERBRICK_SHIFT',['../world_8h.html#a8d175a351758c26da1a9980ce365e6e5',1,'world.h']]],
-  ['superbrick_5fsize_18',['SUPERBRICK_SIZE',['../world_8h.html#a5a1f537b11f1a81af85e550352e5e476',1,'world.h']]],
-  ['superbricks_19',['superbricks',['../structWorld.html#ac0f488e1ae0b23e61508eb5427fc8827',1,'World']]],
-  ['sx_20',['sx',['../structWorld.html#affae3972d72dac3887187f81e039ad6e',1,'World']]],
-  ['sy_21',['sy',['../structWorld.html#ac6ce9b21151a683f405b63a1f81453f6',1,'World']]],
-  ['sz_22',['sz',['../structWorld.html#a3e370a39782d45436b5b3cc9576bd0bb',1,'World']]]
+  ['generation_0',['generation',['../render_8c.html#ae45b583f8dd7afc184e1fc3bca91bc04',1,'render.c']]],
+  ['gradient_1',['GRADIENT',['../worldgen_8c.html#aa245b05492ee452e123c923601276cd0',1,'worldgen.c']]],
+  ['gravity_2',['GRAVITY',['../player_8c.html#a6801baa546c6112d19eb095111d24720',1,'player.c']]]
 ];

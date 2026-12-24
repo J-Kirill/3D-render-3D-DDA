@@ -1,5 +1,5 @@
 <map id="src/player.c" name="src/player.c">
-<area shape="rect" id="Node000001" title="Игрок и связанная с ним физика." alt="" coords="374,5,470,31"/>
+<area shape="rect" id="Node000001" title="Перемещение игрока, физика, столкновения и управление камерой." alt="" coords="374,5,470,31"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,225,73,251"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="403,33,73,221,70,216,401,28"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="509,79,605,104"/>

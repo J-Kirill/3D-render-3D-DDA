@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['зависимости_0',['Зависимости',['../index.html#autotoc_md3',1,'']]],
-  ['запуск_1',['Сборка и запуск',['../index.html#autotoc_md2',1,'']]]
+  ['used_0',['used',['../structArena.html#aa6de750273b7c24d2d23a73cf8c702fd',1,'Arena']]]
 ];

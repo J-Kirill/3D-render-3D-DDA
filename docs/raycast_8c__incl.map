@@ -1,5 +1,5 @@
 <map id="src/raycast.c" name="src/raycast.c">
-<area shape="rect" id="Node000001" title="Отрисовка луча." alt="" coords="59,5,163,31"/>
+<area shape="rect" id="Node000001" title="Реализация алгоритма трассировки лучей на C." alt="" coords="59,5,163,31"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,79,73,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,33,63,71,59,67,98,29"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="87,299,162,324"/>

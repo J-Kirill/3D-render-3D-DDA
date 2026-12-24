@@ -1,7 +1,9 @@
 <map id="raycast" name="raycast">
-<area shape="rect" id="Node000001" title="Трассирует луч по трёхуровневой воксельной сетке (3D DDA)." alt="" coords="263,5,333,31"/>
+<area shape="rect" id="Node000001" title="Трассирует луч по трёхуровневой воксельной сетке (3D DDA)." alt="" coords="263,31,333,56"/>
 <area shape="rect" id="Node000002" href="$interact_8c.html#a6ade0839e76771328efb7015dd7a6200" title="Ищет блок под прицелом: луч из глаз камеры строго по центру экрана." alt="" coords="108,5,215,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="249,21,215,21,215,15,249,15"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="249,37,215,31,216,25,250,32"/>
+<area shape="rect" id="Node000004" href="$raycast__bench_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость." alt="" coords="134,55,189,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="249,54,189,65,188,60,249,49"/>
 <area shape="rect" id="Node000003" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>

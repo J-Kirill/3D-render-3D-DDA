@@ -9,6 +9,6 @@
 <area shape="rect" id="Node000005" href="$worldgen_8c.html#a9f18c8b16820f1ce607153f09d3ca978" title="Генерирует мир: плавные холмы (симплекс&#45;шум), коренная порода внизу, камень, земля,..." alt="" coords="108,31,240,56"/>
 <area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="429,46,240,46,240,41,429,41"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="275,31,241,36,240,31,274,25"/>
-<area shape="rect" id="Node000006" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,31,60,56"/>
+<area shape="rect" id="Node000006" href="$raycast__bench_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость." alt="" coords="5,31,60,56"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="94,46,60,46,60,41,94,41"/>
 </map>

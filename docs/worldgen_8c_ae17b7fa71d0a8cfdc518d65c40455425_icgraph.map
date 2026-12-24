@@ -13,6 +13,6 @@
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="444,38,382,58,380,53,443,33"/>
 <area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="430,27,288,46,227,59,226,53,288,41,429,22"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="274,71,240,71,240,66,274,66"/>
-<area shape="rect" id="Node000007" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,56,60,81"/>
+<area shape="rect" id="Node000007" href="$raycast__bench_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость." alt="" coords="5,56,60,81"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="94,71,60,71,60,66,94,66"/>
 </map>

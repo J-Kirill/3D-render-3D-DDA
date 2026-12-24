@@ -1,0 +1,9 @@
+<map id="now" name="now">
+<area shape="rect" id="Node000001" title="Возвращает монотонное время в секундах для измерения длительности." alt="" coords="211,31,260,56"/>
+<area shape="rect" id="Node000002" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="108,5,163,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,36,162,27,163,22,198,31"/>
+<area shape="rect" id="Node000003" href="$raycast__bench_8c.html#a8cb21def321aad2cefacd4d32110c6da" title="Измеряет время обработки одного набора лучей выбранной реализацией." alt="" coords="114,55,157,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="198,55,157,65,156,60,197,50"/>
+<area shape="rect" id="Node000004" href="$raycast__bench_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость." alt="" coords="5,55,60,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="100,70,60,70,60,65,100,65"/>
+</map>

@@ -79,7 +79,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Хранение и изменение мира.  
+<p>Представление мира, адресация блоков и обновление масок заполненности.  
 <a href="#details">Подробнее...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="world_8h_source.html">include/world.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
@@ -87,7 +87,7 @@ $(function() {
 <div class="dyncontent">
 <div class="center"><img src="world_8c__incl.png" border="0" usemap="#asrc_2world_8c" alt=""/></div>
 <map name="asrc_2world_8c" id="asrc_2world_8c">
-<area shape="rect" title="Хранение и изменение мира." alt="" coords="92,5,184,31"/>
+<area shape="rect" title="Представление мира, адресация блоков и обновление масок заполненности." alt="" coords="92,5,184,31"/>
 <area shape="rect" href="world_8h.html" title=" " alt="" coords="77,79,199,104"/>
 <area shape="poly" title=" " alt="" coords="141,31,141,65,135,65,135,31"/>
 <area shape="rect" title=" " alt="" coords="5,225,76,251"/>
@@ -107,15 +107,15 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Функции</h2></td></tr>
-<tr class="memitem:aa8a0b753cec98ab9e83b248322bbc69e" id="r_aa8a0b753cec98ab9e83b248322bbc69e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="world_8c.html#aa8a0b753cec98ab9e83b248322bbc69e">world_init</a> (<a class="el" href="structWorld.html">World</a> *w, <a class="el" href="structArena.html">Arena</a> *a, uint16_t sx, uint16_t sy, uint16_t sz)</td></tr>
+<tr class="memitem:aa8a0b753cec98ab9e83b248322bbc69e" id="r_aa8a0b753cec98ab9e83b248322bbc69e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="world_8c.html#aa8a0b753cec98ab9e83b248322bbc69e">world_init</a> (<a class="el" href="structWorld.html">World</a> *w, <a class="el" href="structArena.html">Arena</a> *<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">a</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint16_t</a> sx, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint16_t</a> sy, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint16_t</a> sz)</td></tr>
 <tr class="memdesc:aa8a0b753cec98ab9e83b248322bbc69e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выделяет память под мир и маски заполненности в арене, инициализирует их нулями.  <br /></td></tr>
 <tr class="separator:aa8a0b753cec98ab9e83b248322bbc69e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab225d2cefffbb5105cb799aa7eefa75a" id="r_ab225d2cefffbb5105cb799aa7eefa75a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a">world_set</a> (<a class="el" href="structWorld.html">World</a> *w, int x, int y, int z, uint8_t block)</td></tr>
+<tr class="memitem:ab225d2cefffbb5105cb799aa7eefa75a" id="r_ab225d2cefffbb5105cb799aa7eefa75a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a">world_set</a> (<a class="el" href="structWorld.html">World</a> *w, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> x, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> y, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> z, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint8_t</a> block)</td></tr>
 <tr class="memdesc:ab225d2cefffbb5105cb799aa7eefa75a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Записывает блок и поддерживает согласованность масок заполненности.  <br /></td></tr>
 <tr class="separator:ab225d2cefffbb5105cb799aa7eefa75a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Подробное описание</h2>
-<div class="textblock"><p>Хранение и изменение мира. </p>
+<div class="textblock"><p>Представление мира, адресация блоков и обновление масок заполненности. </p>
 
 <p class="definition">См. определение в файле <a class="el" href="world_8c_source.html">world.c</a></p>
 </div><h2 class="groupheader">Функции</h2>
@@ -126,7 +126,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool world_init </td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">bool</a> world_init </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structWorld.html">World</a> *&#160;</td>
           <td class="paramname"><em>w</em>, </td>
@@ -140,19 +140,19 @@ $(function() {
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint16_t</a>&#160;</td>
           <td class="paramname"><em>sx</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint16_t</a>&#160;</td>
           <td class="paramname"><em>sy</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint16_t</a>&#160;</td>
           <td class="paramname"><em>sz</em>&#160;</td>
         </tr>
         <tr>
@@ -192,7 +192,7 @@ $(function() {
 <div class="center"><img src="world_8c_aa8a0b753cec98ab9e83b248322bbc69e_icgraph.png" border="0" usemap="#aworld_8c_aa8a0b753cec98ab9e83b248322bbc69e_icgraph" alt=""/></div>
 <map name="aworld_8c_aa8a0b753cec98ab9e83b248322bbc69e_icgraph" id="aworld_8c_aa8a0b753cec98ab9e83b248322bbc69e_icgraph">
 <area shape="rect" title="Выделяет память под мир и маски заполненности в арене, инициализирует их нулями." alt="" coords="108,5,195,31"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
+<area shape="rect" href="raycast__bench_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>
@@ -206,7 +206,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void world_set </td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a> world_set </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structWorld.html">World</a> *&#160;</td>
           <td class="paramname"><em>w</em>, </td>
@@ -214,25 +214,25 @@ $(function() {
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>x</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>y</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>z</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint8_t</a>&#160;</td>
           <td class="paramname"><em>block</em>&#160;</td>
         </tr>
         <tr>
@@ -277,25 +277,26 @@ $(function() {
 <div class="dyncontent">
 <div class="center"><img src="world_8c_ab225d2cefffbb5105cb799aa7eefa75a_icgraph.png" border="0" usemap="#aworld_8c_ab225d2cefffbb5105cb799aa7eefa75a_icgraph" alt=""/></div>
 <map name="aworld_8c_ab225d2cefffbb5105cb799aa7eefa75a_icgraph" id="aworld_8c_ab225d2cefffbb5105cb799aa7eefa75a_icgraph">
-<area shape="rect" title="Записывает блок и поддерживает согласованность масок заполненности." alt="" coords="745,107,831,132"/>
-<area shape="rect" href="interact_8c.html#abeeac7caa6cfb7cc43e000df77cc5b9e" title="Ломает блок под прицелом. Нижний слой мира (z = 0) не ломается." alt="" coords="451,5,567,31"/>
-<area shape="poly" title=" " alt="" coords="762,99,732,74,696,52,630,32,567,23,567,18,632,27,698,48,735,69,766,95"/>
-<area shape="rect" href="interact_8c.html#aefbe95d91448c7c60f51eb0828318200" title="Ставит блок на ту грань целевого блока, в которую смотрит игрок." alt="" coords="288,56,403,81"/>
-<area shape="poly" title=" " alt="" coords="732,116,403,78,403,73,732,110"/>
-<area shape="rect" href="worldgen_8c.html#ab529f41d2774e865177d542dee1cc11c" title="Сажает дерево: ствол из блоков бревна и шапка из листвы." alt="" coords="465,132,553,157"/>
-<area shape="poly" title=" " alt="" coords="732,127,553,143,553,138,732,122"/>
-<area shape="rect" href="worldgen_8c.html#a9f18c8b16820f1ce607153f09d3ca978" title="Генерирует мир: плавные холмы (симплекс&#45;шум), коренная порода внизу, камень, земля,..." alt="" coords="108,132,240,157"/>
-<area shape="poly" title=" " alt="" coords="770,144,739,174,719,188,698,198,630,216,559,224,487,222,418,215,353,203,294,188,207,160,209,155,296,183,354,197,419,209,488,217,558,218,629,211,696,193,717,183,735,170,766,141"/>
-<area shape="rect" href="worldgen_8c.html#abd8ce0dd52fc009cdecde108847f4e5d" title="Ставит блок, только если ячейка пуста (листва не должна затирать стволы и землю)." alt="" coords="615,157,697,183"/>
-<area shape="poly" title=" " alt="" coords="742,140,691,160,689,155,741,135"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,56,60,81"/>
-<area shape="poly" title=" " alt="" coords="437,23,285,32,197,40,108,53,61,64,60,58,108,47,196,35,285,27,437,17"/>
-<area shape="poly" title=" " alt="" coords="274,71,60,71,60,66,274,66"/>
-<area shape="rect" href="worldgen_8c.html#a10e0d96d1a8e5a14b70ff4187b2c3657" title="Расставляет деревья: по одному на клетку TREE_CELL x TREE_CELL с вероятностью, зависящей от &quot;лесистос..." alt="" coords="292,132,399,157"/>
-<area shape="poly" title=" " alt="" coords="451,147,399,147,399,142,451,142"/>
-<area shape="poly" title=" " alt="" coords="278,147,240,147,240,142,278,142"/>
-<area shape="poly" title=" " alt="" coords="136,128,56,84,58,79,138,123"/>
-<area shape="poly" title=" " alt="" coords="600,163,553,155,554,150,601,158"/>
+<area shape="rect" title="Записывает блок и поддерживает согласованность масок заполненности." alt="" coords="743,105,828,131"/>
+<area shape="rect" href="interact_8c.html#abeeac7caa6cfb7cc43e000df77cc5b9e" title="Ломает блок под прицелом. Нижний слой мира (z = 0) не ломается." alt="" coords="579,5,695,31"/>
+<area shape="poly" title=" " alt="" coords="760,98,730,71,693,44,672,33,674,28,696,40,733,67,764,94"/>
+<area shape="rect" href="interact_8c.html#aefbe95d91448c7c60f51eb0828318200" title="Ставит блок на ту грань целевого блока, в которую смотрит игрок." alt="" coords="579,55,694,80"/>
+<area shape="poly" title=" " alt="" coords="733,103,674,83,676,78,735,98"/>
+<area shape="rect" href="worldgen_8c.html#ab529f41d2774e865177d542dee1cc11c" title="Сажает дерево: ствол из блоков бревна и шапка из листвы." alt="" coords="443,156,531,181"/>
+<area shape="poly" title=" " alt="" coords="729,125,658,133,579,146,529,158,528,153,578,141,657,128,729,120"/>
+<area shape="rect" href="worldgen_8c.html#a9f18c8b16820f1ce607153f09d3ca978" title="Генерирует мир: плавные холмы (симплекс&#45;шум), коренная порода внизу, камень, земля,..." alt="" coords="108,181,240,207"/>
+<area shape="poly" title=" " alt="" coords="766,143,735,172,696,195,634,213,571,224,507,230,443,231,327,223,235,209,236,204,327,218,443,225,506,224,570,219,633,208,694,190,732,168,763,139"/>
+<area shape="rect" href="worldgen_8c.html#abd8ce0dd52fc009cdecde108847f4e5d" title="Ставит блок, только если ячейка пуста (листва не должна затирать стволы и землю)." alt="" coords="595,156,678,181"/>
+<area shape="poly" title=" " alt="" coords="735,138,676,158,674,153,733,133"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="459,31,514,56"/>
+<area shape="poly" title=" " alt="" coords="566,33,514,41,514,36,565,27"/>
+<area shape="poly" title=" " alt="" coords="566,59,514,50,515,45,566,53"/>
+<area shape="rect" href="worldgen_8c.html#a10e0d96d1a8e5a14b70ff4187b2c3657" title="Расставляет деревья: по одному на клетку TREE_CELL x TREE_CELL с вероятностью, зависящей от &quot;лесистос..." alt="" coords="288,156,395,181"/>
+<area shape="poly" title=" " alt="" coords="429,171,395,171,395,166,429,166"/>
+<area shape="poly" title=" " alt="" coords="275,181,241,187,240,181,274,176"/>
+<area shape="rect" href="raycast__bench_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость." alt="" coords="5,181,60,207"/>
+<area shape="poly" title=" " alt="" coords="94,197,60,197,60,191,94,191"/>
+<area shape="poly" title=" " alt="" coords="581,171,531,171,531,166,581,166"/>
 </map>
 </div>
 

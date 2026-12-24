@@ -82,7 +82,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Отрисовка кадра.  
+<p>Формирование лучей, расчёт цветов пикселей и управление пулом потоков.  
 <a href="#details">Подробнее...</a></p>
 <div class="textblock"><code>#include &lt;math.h&gt;</code><br />
 <code>#include &lt;pthread.h&gt;</code><br />
@@ -94,7 +94,7 @@ $(function() {
 <div class="dyncontent">
 <div class="center"><img src="render_8c__incl.png" border="0" usemap="#asrc_2render_8c" alt=""/></div>
 <map name="asrc_2render_8c" id="asrc_2render_8c">
-<area shape="rect" title="Отрисовка кадра." alt="" coords="292,5,389,31"/>
+<area shape="rect" title="Формирование лучей, расчёт цветов пикселей и управление пулом потоков." alt="" coords="292,5,389,31"/>
 <area shape="rect" title=" " alt="" coords="5,152,73,177"/>
 <area shape="poly" title=" " alt="" coords="293,30,217,48,176,63,137,81,94,111,61,143,57,140,91,107,134,76,174,58,215,43,291,25"/>
 <area shape="rect" title=" " alt="" coords="299,79,383,104"/>
@@ -143,50 +143,50 @@ $(function() {
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Макросы</h2></td></tr>
-<tr class="memitem:ad5a69c724f1ab6c7df1a3d13b70e6073" id="r_ad5a69c724f1ab6c7df1a3d13b70e6073"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#ad5a69c724f1ab6c7df1a3d13b70e6073">RENDER_RAYCAST</a>&#160;&#160;&#160;<a class="el" href="raycast_8h.html#a22f619082f01ec01a2ea548f3e148068">raycast</a></td></tr>
+<tr class="memitem:ad5a69c724f1ab6c7df1a3d13b70e6073" id="r_ad5a69c724f1ab6c7df1a3d13b70e6073"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#ad5a69c724f1ab6c7df1a3d13b70e6073">RENDER_RAYCAST</a>&#160;&#160;&#160;<a class="el" href="raycast_8h.html#a22f619082f01ec01a2ea548f3e148068">raycast</a></td></tr>
 <tr class="separator:ad5a69c724f1ab6c7df1a3d13b70e6073"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae4f6058c45a018de2c45bc43f0c405ae" id="r_ae4f6058c45a018de2c45bc43f0c405ae"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#ae4f6058c45a018de2c45bc43f0c405ae">MAX_DIST</a>&#160;&#160;&#160;192.0f      /* дальность луча, блоков */</td></tr>
+<tr class="memitem:ae4f6058c45a018de2c45bc43f0c405ae" id="r_ae4f6058c45a018de2c45bc43f0c405ae"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#ae4f6058c45a018de2c45bc43f0c405ae">MAX_DIST</a>&#160;&#160;&#160;192.0f      /* <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">дальность</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">луча</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">блоков</a> */</td></tr>
 <tr class="separator:ae4f6058c45a018de2c45bc43f0c405ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7b8c2f8bc93ca2985646172310404bc9" id="r_a7b8c2f8bc93ca2985646172310404bc9"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a7b8c2f8bc93ca2985646172310404bc9">FOG_START</a>&#160;&#160;&#160;160.0f      /* с этого расстояния начинается туман; к <a class="el" href="render_8c.html#ae4f6058c45a018de2c45bc43f0c405ae">MAX_DIST</a> блок полностью тонет в нём */</td></tr>
+<tr class="memitem:a7b8c2f8bc93ca2985646172310404bc9" id="r_a7b8c2f8bc93ca2985646172310404bc9"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a7b8c2f8bc93ca2985646172310404bc9">FOG_START</a>&#160;&#160;&#160;160.0f      /* <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">с</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">этого</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">расстояния</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">начинается</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">туман</a>; <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">к</a> <a class="el" href="render_8c.html#ae4f6058c45a018de2c45bc43f0c405ae">MAX_DIST</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">блок</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">полностью</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">тонет</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">в</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">нём</a> */</td></tr>
 <tr class="separator:a7b8c2f8bc93ca2985646172310404bc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afcac42921ac80a44153cf3c987f961ef" id="r_afcac42921ac80a44153cf3c987f961ef"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#afcac42921ac80a44153cf3c987f961ef">SKY_R</a>&#160;&#160;&#160;135</td></tr>
+<tr class="memitem:afcac42921ac80a44153cf3c987f961ef" id="r_afcac42921ac80a44153cf3c987f961ef"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#afcac42921ac80a44153cf3c987f961ef">SKY_R</a>&#160;&#160;&#160;135</td></tr>
 <tr class="separator:afcac42921ac80a44153cf3c987f961ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a112b14be65a48d6419d81bf725f7fa1d" id="r_a112b14be65a48d6419d81bf725f7fa1d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a112b14be65a48d6419d81bf725f7fa1d">SKY_G</a>&#160;&#160;&#160;206</td></tr>
+<tr class="memitem:a112b14be65a48d6419d81bf725f7fa1d" id="r_a112b14be65a48d6419d81bf725f7fa1d"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a112b14be65a48d6419d81bf725f7fa1d">SKY_G</a>&#160;&#160;&#160;206</td></tr>
 <tr class="separator:a112b14be65a48d6419d81bf725f7fa1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a645efa81f6d792d8dd7f4b39d4127972" id="r_a645efa81f6d792d8dd7f4b39d4127972"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a645efa81f6d792d8dd7f4b39d4127972">SKY_B</a>&#160;&#160;&#160;235</td></tr>
+<tr class="memitem:a645efa81f6d792d8dd7f4b39d4127972" id="r_a645efa81f6d792d8dd7f4b39d4127972"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a645efa81f6d792d8dd7f4b39d4127972">SKY_B</a>&#160;&#160;&#160;235</td></tr>
 <tr class="separator:a645efa81f6d792d8dd7f4b39d4127972"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa2d1dd204329d8eab64c0cd778ed2f95" id="r_aa2d1dd204329d8eab64c0cd778ed2f95"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#aa2d1dd204329d8eab64c0cd778ed2f95">RENDER_THREADS</a>&#160;&#160;&#160;32</td></tr>
+<tr class="memitem:aa2d1dd204329d8eab64c0cd778ed2f95" id="r_aa2d1dd204329d8eab64c0cd778ed2f95"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#aa2d1dd204329d8eab64c0cd778ed2f95">RENDER_THREADS</a>&#160;&#160;&#160;32</td></tr>
 <tr class="separator:aa2d1dd204329d8eab64c0cd778ed2f95"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a57a35abdaab4ce1835710dac3a771b22" id="r_a57a35abdaab4ce1835710dac3a771b22"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a57a35abdaab4ce1835710dac3a771b22">RENDER_CHUNK_ROWS</a>&#160;&#160;&#160;4</td></tr>
+<tr class="memitem:a57a35abdaab4ce1835710dac3a771b22" id="r_a57a35abdaab4ce1835710dac3a771b22"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a57a35abdaab4ce1835710dac3a771b22">RENDER_CHUNK_ROWS</a>&#160;&#160;&#160;4</td></tr>
 <tr class="separator:a57a35abdaab4ce1835710dac3a771b22"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Функции</h2></td></tr>
-<tr class="memitem:a8fb34e992d04de23c34503de00852a80" id="r_a8fb34e992d04de23c34503de00852a80"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a8fb34e992d04de23c34503de00852a80">face_light</a> (int axis, int sign)</td></tr>
+<tr class="memitem:a8fb34e992d04de23c34503de00852a80" id="r_a8fb34e992d04de23c34503de00852a80"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a8fb34e992d04de23c34503de00852a80">face_light</a> (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> axis, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> sign)</td></tr>
 <tr class="memdesc:a8fb34e992d04de23c34503de00852a80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Яркость грани в долях 1/256: верх светлее всего, низ темнее, боковые по-разному.  <br /></td></tr>
 <tr class="separator:a8fb34e992d04de23c34503de00852a80"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af0af22b7f9441ed86136157b61ad58dc" id="r_af0af22b7f9441ed86136157b61ad58dc"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#af0af22b7f9441ed86136157b61ad58dc">shade</a> (uint32_t color, int light256, int fog256)</td></tr>
+<tr class="memitem:af0af22b7f9441ed86136157b61ad58dc" id="r_af0af22b7f9441ed86136157b61ad58dc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#af0af22b7f9441ed86136157b61ad58dc">shade</a> (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">color</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">light256</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">fog256</a>)</td></tr>
 <tr class="memdesc:af0af22b7f9441ed86136157b61ad58dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Применяет яркость грани и туман к цвету.  <br /></td></tr>
 <tr class="separator:af0af22b7f9441ed86136157b61ad58dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a746734cb8a9404680b284107024009ee" id="r_a746734cb8a9404680b284107024009ee"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a746734cb8a9404680b284107024009ee">flat_color</a> (uint8_t id)</td></tr>
+<tr class="memitem:a746734cb8a9404680b284107024009ee" id="r_a746734cb8a9404680b284107024009ee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a746734cb8a9404680b284107024009ee">flat_color</a> (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint8_t</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">id</a>)</td></tr>
 <tr class="memdesc:a746734cb8a9404680b284107024009ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сплошной цвет блока без текстуры (запасной вариант, если файла текстуры нет).  <br /></td></tr>
 <tr class="separator:a746734cb8a9404680b284107024009ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a62fd755594f35077f5c44cdb7d43eea2" id="r_a62fd755594f35077f5c44cdb7d43eea2"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a62fd755594f35077f5c44cdb7d43eea2">highlight</a> (uint32_t color)</td></tr>
+<tr class="memitem:a62fd755594f35077f5c44cdb7d43eea2" id="r_a62fd755594f35077f5c44cdb7d43eea2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a62fd755594f35077f5c44cdb7d43eea2">highlight</a> (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">color</a>)</td></tr>
 <tr class="memdesc:a62fd755594f35077f5c44cdb7d43eea2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Осветляет цвет: смешивает с белым, доля 77/256 (около 30%).  <br /></td></tr>
 <tr class="separator:a62fd755594f35077f5c44cdb7d43eea2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a64119513ca2d73ce1511539dc0c4161b" id="r_a64119513ca2d73ce1511539dc0c4161b"><td class="memItemLeft" align="right" valign="top">static uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a64119513ca2d73ce1511539dc0c4161b">render_rows</a> (uint32_t *fb, int <a class="el" href="main_8c.html#a649b8f01fd6c0f47ff3cbddaeba63bfb">W</a>, int <a class="el" href="main_8c.html#abec92cc72a096640b821b8cd56a02495">H</a>, const <a class="el" href="structWorld.html">World</a> *w, const <a class="el" href="structCamera.html">Camera</a> *c, const <a class="el" href="structTextureSet.html">TextureSet</a> *textures, const <a class="el" href="structBlockTarget.html">BlockTarget</a> *target, int y_begin, int y_end)</td></tr>
+<tr class="memitem:a64119513ca2d73ce1511539dc0c4161b" id="r_a64119513ca2d73ce1511539dc0c4161b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint64_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a64119513ca2d73ce1511539dc0c4161b">render_rows</a> (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a> *fb, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> <a class="el" href="main_8c.html#a649b8f01fd6c0f47ff3cbddaeba63bfb">W</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> <a class="el" href="main_8c.html#abec92cc72a096640b821b8cd56a02495">H</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structWorld.html">World</a> *w, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structCamera.html">Camera</a> *c, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structTextureSet.html">TextureSet</a> *textures, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structBlockTarget.html">BlockTarget</a> *target, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">y_begin</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">y_end</a>)</td></tr>
 <tr class="memdesc:a64119513ca2d73ce1511539dc0c4161b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Рисует строки [y_begin, y_end) общего кадрового буфера.  <br /></td></tr>
 <tr class="separator:a64119513ca2d73ce1511539dc0c4161b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad1274a8e76923d63b1cc3f4d9e435680" id="r_ad1274a8e76923d63b1cc3f4d9e435680"><td class="memItemLeft" align="right" valign="top">static void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680">render_worker</a> (void *arg)</td></tr>
+<tr class="memitem:ad1274a8e76923d63b1cc3f4d9e435680" id="r_ad1274a8e76923d63b1cc3f4d9e435680"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#ad1274a8e76923d63b1cc3f4d9e435680">render_worker</a> (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a> *<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">arg</a>)</td></tr>
 <tr class="memdesc:ad1274a8e76923d63b1cc3f4d9e435680"><td class="mdescLeft">&#160;</td><td class="mdescRight">Рабочая функция постоянного пула потоков рендерера.  <br /></td></tr>
 <tr class="separator:ad1274a8e76923d63b1cc3f4d9e435680"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af8493bad2aa681d1bd0ebb900a1de7aa" id="r_af8493bad2aa681d1bd0ebb900a1de7aa"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa">render_init</a> (int <a class="el" href="render_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>)</td></tr>
+<tr class="memitem:af8493bad2aa681d1bd0ebb900a1de7aa" id="r_af8493bad2aa681d1bd0ebb900a1de7aa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#af8493bad2aa681d1bd0ebb900a1de7aa">render_init</a> (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> <a class="el" href="render_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>)</td></tr>
 <tr class="memdesc:af8493bad2aa681d1bd0ebb900a1de7aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт постоянный пул рабочих потоков (1 — последовательный режим).  <br /></td></tr>
 <tr class="separator:af8493bad2aa681d1bd0ebb900a1de7aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4d440e427c7a0fb11fb397065c979f42" id="r_a4d440e427c7a0fb11fb397065c979f42"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a4d440e427c7a0fb11fb397065c979f42">render_destroy</a> (void)</td></tr>
+<tr class="memitem:a4d440e427c7a0fb11fb397065c979f42" id="r_a4d440e427c7a0fb11fb397065c979f42"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a4d440e427c7a0fb11fb397065c979f42">render_destroy</a> (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a>)</td></tr>
 <tr class="memdesc:a4d440e427c7a0fb11fb397065c979f42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Останавливает пул и освобождает ресурсы.  <br /></td></tr>
 <tr class="separator:a4d440e427c7a0fb11fb397065c979f42"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab86669abc3d335b3bac6cf9e04122a68" id="r_ab86669abc3d335b3bac6cf9e04122a68"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#ab86669abc3d335b3bac6cf9e04122a68">render_frame</a> (uint32_t *fb, int <a class="el" href="main_8c.html#a649b8f01fd6c0f47ff3cbddaeba63bfb">W</a>, int <a class="el" href="main_8c.html#abec92cc72a096640b821b8cd56a02495">H</a>, const <a class="el" href="structWorld.html">World</a> *w, const <a class="el" href="structCamera.html">Camera</a> *c, const <a class="el" href="structTextureSet.html">TextureSet</a> *textures, const <a class="el" href="structBlockTarget.html">BlockTarget</a> *target)</td></tr>
+<tr class="memitem:ab86669abc3d335b3bac6cf9e04122a68" id="r_ab86669abc3d335b3bac6cf9e04122a68"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint64_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#ab86669abc3d335b3bac6cf9e04122a68">render_frame</a> (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a> *fb, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> <a class="el" href="main_8c.html#a649b8f01fd6c0f47ff3cbddaeba63bfb">W</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> <a class="el" href="main_8c.html#abec92cc72a096640b821b8cd56a02495">H</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structWorld.html">World</a> *w, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structCamera.html">Camera</a> *c, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structTextureSet.html">TextureSet</a> *textures, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structBlockTarget.html">BlockTarget</a> *target)</td></tr>
 <tr class="memdesc:ab86669abc3d335b3bac6cf9e04122a68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Рисует кадр: пускает по лучу на каждый пиксель, накладывает текстуры, затенение граней и туман.  <br /></td></tr>
 <tr class="separator:ab86669abc3d335b3bac6cf9e04122a68"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -194,34 +194,34 @@ $(function() {
 Переменные</h2></td></tr>
 <tr class="memitem:a6cd2f67b409a96566678f09b54bfcce6" id="r_a6cd2f67b409a96566678f09b54bfcce6"><td class="memItemLeft" >struct {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a665b3a0200586dba32bc3c95ec572345" id="r_a665b3a0200586dba32bc3c95ec572345"><td class="memItemLeft" >&#160;&#160;&#160;pthread_t&#160;&#160;&#160;<a class="el" href="render_8c.html#a444a9e7829f0f25ff3d45efd0ead9e52">threads</a> [<a class="el" href="render_8c.html#aa2d1dd204329d8eab64c0cd778ed2f95">RENDER_THREADS</a>]&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a665b3a0200586dba32bc3c95ec572345" id="r_a665b3a0200586dba32bc3c95ec572345"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">pthread_t</a>&#160;&#160;&#160;<a class="el" href="render_8c.html#a444a9e7829f0f25ff3d45efd0ead9e52">threads</a> [<a class="el" href="render_8c.html#aa2d1dd204329d8eab64c0cd778ed2f95">RENDER_THREADS</a>]&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:a665b3a0200586dba32bc3c95ec572345"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6c3f837f7f46405cba22feebf315f1dc" id="r_a6c3f837f7f46405cba22feebf315f1dc"><td class="memItemLeft" >&#160;&#160;&#160;pthread_mutex_t&#160;&#160;&#160;<a class="el" href="render_8c.html#a4acff8232e4aec9cd5c6dc200ac55ef3">mutex</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a6c3f837f7f46405cba22feebf315f1dc" id="r_a6c3f837f7f46405cba22feebf315f1dc"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">pthread_mutex_t</a>&#160;&#160;&#160;<a class="el" href="render_8c.html#a4acff8232e4aec9cd5c6dc200ac55ef3">mutex</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:a6c3f837f7f46405cba22feebf315f1dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afcd6f32b3bf35d0dc5a1aaea7930f7e2" id="r_afcd6f32b3bf35d0dc5a1aaea7930f7e2"><td class="memItemLeft" >&#160;&#160;&#160;pthread_cond_t&#160;&#160;&#160;<a class="el" href="render_8c.html#ab74f19dc6c3ddacab0836347f57082ca">start</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:afcd6f32b3bf35d0dc5a1aaea7930f7e2" id="r_afcd6f32b3bf35d0dc5a1aaea7930f7e2"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">pthread_cond_t</a>&#160;&#160;&#160;<a class="el" href="render_8c.html#ab74f19dc6c3ddacab0836347f57082ca">start</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:afcd6f32b3bf35d0dc5a1aaea7930f7e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aab84c83e65b2fc3d2cf5af3e3ae25acd" id="r_aab84c83e65b2fc3d2cf5af3e3ae25acd"><td class="memItemLeft" >&#160;&#160;&#160;pthread_cond_t&#160;&#160;&#160;<a class="el" href="render_8c.html#aba47632bdb6d911ae56229c7ef017723">done</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:aab84c83e65b2fc3d2cf5af3e3ae25acd" id="r_aab84c83e65b2fc3d2cf5af3e3ae25acd"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">pthread_cond_t</a>&#160;&#160;&#160;<a class="el" href="render_8c.html#aba47632bdb6d911ae56229c7ef017723">done</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:aab84c83e65b2fc3d2cf5af3e3ae25acd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aced881ca29ad7f85b432db3be6fbbe3d" id="r_aced881ca29ad7f85b432db3be6fbbe3d"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="structRenderJob.html">RenderJob</a>&#160;&#160;&#160;<a class="el" href="render_8c.html#a7a8a979f7291fa24cd81525f58fae569">job</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:aced881ca29ad7f85b432db3be6fbbe3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9bb0e75339bb3e4fa703b9ffdf4b7eb4" id="r_a9bb0e75339bb3e4fa703b9ffdf4b7eb4"><td class="memItemLeft" >&#160;&#160;&#160;atomic_int&#160;&#160;&#160;<a class="el" href="render_8c.html#a0523b829416fa1d102c65acbaf3706d2">next_row</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a9bb0e75339bb3e4fa703b9ffdf4b7eb4" id="r_a9bb0e75339bb3e4fa703b9ffdf4b7eb4"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">atomic_int</a>&#160;&#160;&#160;<a class="el" href="render_8c.html#a0523b829416fa1d102c65acbaf3706d2">next_row</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:a9bb0e75339bb3e4fa703b9ffdf4b7eb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a95c3f289799c1c5da2c451f0e3fe9e4f" id="r_a95c3f289799c1c5da2c451f0e3fe9e4f"><td class="memItemLeft" >&#160;&#160;&#160;uint64_t&#160;&#160;&#160;<a class="el" href="render_8c.html#ae45b583f8dd7afc184e1fc3bca91bc04">generation</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a95c3f289799c1c5da2c451f0e3fe9e4f" id="r_a95c3f289799c1c5da2c451f0e3fe9e4f"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint64_t</a>&#160;&#160;&#160;<a class="el" href="render_8c.html#ae45b583f8dd7afc184e1fc3bca91bc04">generation</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:a95c3f289799c1c5da2c451f0e3fe9e4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a522d4600a632edb558e2d4a919bb4925" id="r_a522d4600a632edb558e2d4a919bb4925"><td class="memItemLeft" >&#160;&#160;&#160;uint64_t&#160;&#160;&#160;<a class="el" href="render_8c.html#addb470e25f9728317223799ea18c6d10">total_steps</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a522d4600a632edb558e2d4a919bb4925" id="r_a522d4600a632edb558e2d4a919bb4925"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint64_t</a>&#160;&#160;&#160;<a class="el" href="render_8c.html#addb470e25f9728317223799ea18c6d10">total_steps</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:a522d4600a632edb558e2d4a919bb4925"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a08aecb00c6cd63be2e2a9cfa2089712a" id="r_a08aecb00c6cd63be2e2a9cfa2089712a"><td class="memItemLeft" >&#160;&#160;&#160;int&#160;&#160;&#160;<a class="el" href="render_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a08aecb00c6cd63be2e2a9cfa2089712a" id="r_a08aecb00c6cd63be2e2a9cfa2089712a"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;&#160;&#160;<a class="el" href="render_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:a08aecb00c6cd63be2e2a9cfa2089712a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adbc87de443e4a67f9e9e6dfcf4d77c01" id="r_adbc87de443e4a67f9e9e6dfcf4d77c01"><td class="memItemLeft" >&#160;&#160;&#160;int&#160;&#160;&#160;<a class="el" href="render_8c.html#a8f742a514df155060c3a2cc0457680a9">remaining</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:adbc87de443e4a67f9e9e6dfcf4d77c01" id="r_adbc87de443e4a67f9e9e6dfcf4d77c01"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;&#160;&#160;<a class="el" href="render_8c.html#a8f742a514df155060c3a2cc0457680a9">remaining</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:adbc87de443e4a67f9e9e6dfcf4d77c01"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a64a273e9b78aff26ab09a573379c7ef1" id="r_a64a273e9b78aff26ab09a573379c7ef1"><td class="memItemLeft" >&#160;&#160;&#160;bool&#160;&#160;&#160;<a class="el" href="render_8c.html#a53a2d16dac430353052f49aaa0cce34a">stop</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a64a273e9b78aff26ab09a573379c7ef1" id="r_a64a273e9b78aff26ab09a573379c7ef1"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">bool</a>&#160;&#160;&#160;<a class="el" href="render_8c.html#a53a2d16dac430353052f49aaa0cce34a">stop</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:a64a273e9b78aff26ab09a573379c7ef1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6cd2f67b409a96566678f09b54bfcce6" id="r_a6cd2f67b409a96566678f09b54bfcce6"><td class="memItemLeft" valign="top">}&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html#a6cd2f67b409a96566678f09b54bfcce6">pool</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="memdesc:a6cd2f67b409a96566678f09b54bfcce6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Постоянный пул; mutex защищает состояние кадра, next_row — атомарный счётчик свободных строк.  <br /></td></tr>
 <tr class="separator:a6cd2f67b409a96566678f09b54bfcce6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Подробное описание</h2>
-<div class="textblock"><p>Отрисовка кадра. </p>
+<div class="textblock"><p>Формирование лучей, расчёт цветов пикселей и управление пулом потоков. </p>
 
 <p class="definition">См. определение в файле <a class="el" href="render_8c_source.html">render.c</a></p>
 </div><h2 class="groupheader">Макросы</h2>
@@ -232,7 +232,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define FOG_START&#160;&#160;&#160;160.0f      /* с этого расстояния начинается туман; к <a class="el" href="render_8c.html#ae4f6058c45a018de2c45bc43f0c405ae">MAX_DIST</a> блок полностью тонет в нём */</td>
+          <td class="memname">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a> FOG_START&#160;&#160;&#160;160.0f      /* <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">с</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">этого</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">расстояния</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">начинается</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">туман</a>; <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">к</a> <a class="el" href="render_8c.html#ae4f6058c45a018de2c45bc43f0c405ae">MAX_DIST</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">блок</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">полностью</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">тонет</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">в</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">нём</a> */</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -248,7 +248,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define MAX_DIST&#160;&#160;&#160;192.0f      /* дальность луча, блоков */</td>
+          <td class="memname">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a> MAX_DIST&#160;&#160;&#160;192.0f      /* <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">дальность</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">луча</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">блоков</a> */</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -264,7 +264,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define RENDER_CHUNK_ROWS&#160;&#160;&#160;4</td>
+          <td class="memname">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a> RENDER_CHUNK_ROWS&#160;&#160;&#160;4</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -280,7 +280,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define RENDER_RAYCAST&#160;&#160;&#160;<a class="el" href="raycast_8h.html#a22f619082f01ec01a2ea548f3e148068">raycast</a></td>
+          <td class="memname">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a> RENDER_RAYCAST&#160;&#160;&#160;<a class="el" href="raycast_8h.html#a22f619082f01ec01a2ea548f3e148068">raycast</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -296,7 +296,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define RENDER_THREADS&#160;&#160;&#160;32</td>
+          <td class="memname">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a> RENDER_THREADS&#160;&#160;&#160;32</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -312,7 +312,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SKY_B&#160;&#160;&#160;235</td>
+          <td class="memname">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a> SKY_B&#160;&#160;&#160;235</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -328,7 +328,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SKY_G&#160;&#160;&#160;206</td>
+          <td class="memname">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a> SKY_G&#160;&#160;&#160;206</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -344,7 +344,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SKY_R&#160;&#160;&#160;135</td>
+          <td class="memname">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a> SKY_R&#160;&#160;&#160;135</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -364,15 +364,15 @@ $(function() {
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static int face_light </td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> face_light </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>axis</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>sign</em>&#160;</td>
         </tr>
         <tr>
@@ -430,9 +430,9 @@ $(function() {
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static uint32_t flat_color </td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a> flat_color </td>
           <td>(</td>
-          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint8_t</a>&#160;</td>
           <td class="paramname"><em>id</em></td><td>)</td>
           <td></td>
         </tr>
@@ -489,9 +489,9 @@ $(function() {
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static uint32_t highlight </td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a> highlight </td>
           <td>(</td>
-          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a>&#160;</td>
           <td class="paramname"><em>color</em></td><td>)</td>
           <td></td>
         </tr>
@@ -545,9 +545,9 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void render_destroy </td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a> render_destroy </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -581,45 +581,45 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint64_t render_frame </td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint64_t</a> render_frame </td>
           <td>(</td>
-          <td class="paramtype">uint32_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a> *&#160;</td>
           <td class="paramname"><em>fb</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>W</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>H</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structWorld.html">World</a> *&#160;</td>
           <td class="paramname"><em>w</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structCamera.html">Camera</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structCamera.html">Camera</a> *&#160;</td>
           <td class="paramname"><em>c</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structTextureSet.html">TextureSet</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structTextureSet.html">TextureSet</a> *&#160;</td>
           <td class="paramname"><em>textures</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structBlockTarget.html">BlockTarget</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structBlockTarget.html">BlockTarget</a> *&#160;</td>
           <td class="paramname"><em>target</em>&#160;</td>
         </tr>
         <tr>
@@ -693,9 +693,9 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool render_init </td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">bool</a> render_init </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>count</em></td><td>)</td>
           <td></td>
         </tr>
@@ -767,57 +767,57 @@ $(function() {
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static uint64_t render_rows </td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint64_t</a> render_rows </td>
           <td>(</td>
-          <td class="paramtype">uint32_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a> *&#160;</td>
           <td class="paramname"><em>fb</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>W</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>H</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structWorld.html">World</a> *&#160;</td>
           <td class="paramname"><em>w</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structCamera.html">Camera</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structCamera.html">Camera</a> *&#160;</td>
           <td class="paramname"><em>c</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structTextureSet.html">TextureSet</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structTextureSet.html">TextureSet</a> *&#160;</td>
           <td class="paramname"><em>textures</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structBlockTarget.html">BlockTarget</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structBlockTarget.html">BlockTarget</a> *&#160;</td>
           <td class="paramname"><em>target</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>y_begin</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>y_end</em>&#160;</td>
         </tr>
         <tr>
@@ -892,9 +892,9 @@ $(function() {
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void * render_worker </td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a> * render_worker </td>
           <td>(</td>
-          <td class="paramtype">void *&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a> *&#160;</td>
           <td class="paramname"><em>arg</em></td><td>)</td>
           <td></td>
         </tr>
@@ -968,21 +968,21 @@ $(function() {
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static uint32_t shade </td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a> shade </td>
           <td>(</td>
-          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a>&#160;</td>
           <td class="paramname"><em>color</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>light256</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>fog256</em>&#160;</td>
         </tr>
         <tr>
@@ -1049,7 +1049,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int count</td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> count</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1065,7 +1065,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">pthread_cond_t done</td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">pthread_cond_t</a> done</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1081,7 +1081,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint64_t generation</td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint64_t</a> generation</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1113,7 +1113,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">pthread_mutex_t mutex</td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">pthread_mutex_t</a> mutex</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1129,7 +1129,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">atomic_int next_row</td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">atomic_int</a> next_row</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1161,7 +1161,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int remaining</td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> remaining</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1177,7 +1177,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">pthread_cond_t start</td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">pthread_cond_t</a> start</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1193,7 +1193,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool stop</td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">bool</a> stop</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1209,7 +1209,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">pthread_t threads[<a class="el" href="render_8c.html#aa2d1dd204329d8eab64c0cd778ed2f95">RENDER_THREADS</a>]</td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">pthread_t</a> threads[<a class="el" href="render_8c.html#aa2d1dd204329d8eab64c0cd778ed2f95">RENDER_THREADS</a>]</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1225,7 +1225,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint64_t total_steps</td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint64_t</a> total_steps</td>
         </tr>
       </table>
 </div><div class="memdoc">

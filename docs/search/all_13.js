@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['valid_0',['valid',['../structBlockTarget.html#a9c0bb120efb64908e4461c6b0efcdbef',1,'BlockTarget']]],
-  ['vec3_1',['Vec3',['../structVec3.html',1,'']]],
-  ['vel_2',['vel',['../structPlayer.html#a4ac44400d53d463b6062437f9ee66702',1,'Player']]]
+  ['job_0',['job',['../render_8c.html#a7a8a979f7291fa24cd81525f58fae569',1,'render.c']]],
+  ['jump_5fspeed_1',['JUMP_SPEED',['../player_8c.html#abc7556ca8fd1db5c1b2e2c0b0cdb533b',1,'player.c']]]
 ];

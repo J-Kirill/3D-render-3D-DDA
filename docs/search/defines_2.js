@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['eye_5fheight_0',['EYE_HEIGHT',['../player_8c.html#ae65355c15f90f3cbe7570610a1f73b6f',1,'player.c']]]
+  ['desert_5flevel_0',['DESERT_LEVEL',['../worldgen_8c.html#a92fb5f85d385f33eb01e3c7dd82ba407',1,'worldgen.c']]],
+  ['desert_5fscale_1',['DESERT_SCALE',['../worldgen_8c.html#a9cc27fc15719ca01458e935703f02176',1,'worldgen.c']]]
 ];

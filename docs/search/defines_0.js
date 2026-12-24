@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['brick_5fshift_0',['BRICK_SHIFT',['../world_8h.html#a2e5cb935f0af95b785dae2e3e63b96ae',1,'world.h']]],
-  ['brick_5fsize_1',['BRICK_SIZE',['../world_8h.html#a2b14d25860b0d1e261112065268b47c5',1,'world.h']]]
+  ['_5fposix_5fc_5fsource_0',['_POSIX_C_SOURCE',['../raycast__bench_8c.html#a3024ccd4a9af5109d24e6c57565d74a1',1,'raycast_bench.c']]]
 ];

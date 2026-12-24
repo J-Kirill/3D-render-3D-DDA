@@ -1,0 +1,285 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>3D-render-3D-DDA: Документация проекта</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">3D-render-3D-DDA
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">Документация проекта</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md11"></a> </p>
+<h1><a class="anchor" id="autotoc_md12"></a>
+1. Цель</h1>
+<p>Цель проекта — ускорить отрисовку воксельного мира на CPU и сравнить две реализации алгоритма 3D DDA на C и ассемблере.</p>
+<p>При разрешении 1280 × 800 на один кадр приходится больше миллиона лучей. Если проверять каждый блок на пути луча, много времени уходит на перебор воздуха. Например, луч, направленный в небо, может пройти через десятки пустых блоков и так ни во что не попасть.</p>
+<p>Чтобы сократить время отрисовки, нужно решить три задачи.</p>
+<ul>
+<li>Пропускать пустые участки мира целиком.</li>
+<li>Расположить соседние блоки в памяти так, чтобы при обходе луча чаще использовать данные, уже попавшие в кеш процессора.</li>
+<li>Распределять работу между потоками с учётом того, что на одни участки кадра уходит больше времени, чем на другие.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md13"></a>
+2. Результат</h1>
+<p>Получилось приложение с видом от первого лица. При запуске программа генерирует рельеф и расставляет деревья. По миру можно ходить и летать, устанавливать и удалять блоки. В режиме ходьбы действуют гравитация и столкновения с блоками.</p>
+<p>Изображение строится на CPU. Когда луч попадает в блок, программа выбирает текстуру и учитывает яркость грани и туман. SDL2 обрабатывает события клавиатуры и мыши и выводит готовый кадр.</p>
+<h2><a class="anchor" id="autotoc_md14"></a>
+Параметры по умолчанию</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Параметр   </th><th class="markdownTableHeadNone">Значение    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Размер мира   </td><td class="markdownTableBodyNone">1024 × 1024 × 192 блока    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Размер кадрового буфера   </td><td class="markdownTableBodyNone">1280 × 800 пикселей    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Число первичных лучей на кадр   </td><td class="markdownTableBodyNone">1 024 000    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Максимальная дальность трассировки при рендеринге   </td><td class="markdownTableBodyNone">192 блока    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Число рабочих потоков по умолчанию   </td><td class="markdownTableBodyNone">8    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Зерно генератора мира   </td><td class="markdownTableBodyNone">12345   </td></tr>
+</table>
+<h2><a class="anchor" id="autotoc_md15"></a>
+Сравнение C и NASM</h2>
+<p>Бенчмарк <code>raycast_bench</code> проверяет обе реализации на одних и тех же 200 000 лучей. Для каждого луча сравниваются факт попадания и число шагов DDA. При попадании дополнительно проверяются тип и координаты блока, грань и расстояние до неё.</p>
+<p>В замере от 18.12.2026 все результаты совпали. Затем каждая реализация обработала тот же набор лучей 1000 раз. Порядок запуска C и NASM чередовался. В таблице приведены медианные значения.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Реализация   </th><th class="markdownTableHeadRight">Время обработки луча, нс   </th><th class="markdownTableHeadRight">Лучей в секунду    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">C (GCC, -O3)   </td><td class="markdownTableBodyRight">104,24   </td><td class="markdownTableBodyRight">9 592 894    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">NASM   </td><td class="markdownTableBodyRight">92,95   </td><td class="markdownTableBodyRight">10 758 804   </td></tr>
+</table>
+<p>В этом тесте ассемблерная версия обрабатывала в 1,122 раза больше лучей в секунду. Бенчмарк измеряет только трассировку готовых лучей. По нему нельзя напрямую оценить прирост FPS, поскольку на построение и вывод кадра тоже уходит время.</p>
+<h1><a class="anchor" id="autotoc_md16"></a>
+3. Архитектура</h1>
+<h2><a class="anchor" id="autotoc_md17"></a>
+3.1. Компоненты системы</h2>
+<p>Заголовочные файлы в <code>src/include/</code> описывают общие структуры данных и функции, которыми модули пользуются для работы друг с другом.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Модуль   </th><th class="markdownTableHeadNone">Назначение    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code><a class="el" href="main_8c.html" title="Инициализация приложения, главный цикл, обработка событий SDL2 и вывод кадров.">main.c</a></code>   </td><td class="markdownTableBodyNone">Инициализация приложения, главный цикл, обработка событий SDL2 и вывод кадров.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code><a class="el" href="arena_8c.html" title="Выделение выровненных участков памяти из арены.">arena.c</a></code>   </td><td class="markdownTableBodyNone">Выделение выровненных участков памяти из арены.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code><a class="el" href="world_8c.html" title="Представление мира, адресация блоков и обновление масок заполненности.">world.c</a></code>   </td><td class="markdownTableBodyNone">Представление мира, адресация блоков и обновление масок заполненности.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code><a class="el" href="worldgen_8c.html" title="Процедурная генерация рельефа и растительности.">worldgen.c</a></code>   </td><td class="markdownTableBodyNone">Процедурная генерация рельефа и растительности.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code><a class="el" href="raycast_8c.html" title="Реализация алгоритма трассировки лучей на C.">raycast.c</a></code>   </td><td class="markdownTableBodyNone">Реализация алгоритма трассировки лучей на C.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>raycast.asm</code>   </td><td class="markdownTableBodyNone">Оптимизированная реализация трассировки на NASM.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code><a class="el" href="render_8c.html" title="Формирование лучей, расчёт цветов пикселей и управление пулом потоков.">render.c</a></code>   </td><td class="markdownTableBodyNone">Формирование лучей, расчёт цветов пикселей и управление пулом потоков.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code><a class="el" href="player_8c.html" title="Перемещение игрока, физика, столкновения и управление камерой.">player.c</a></code>   </td><td class="markdownTableBodyNone">Перемещение игрока, физика, столкновения и управление камерой.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code><a class="el" href="interact_8c.html" title="Определение блока под прицелом, установка и удаление блоков.">interact.c</a></code>   </td><td class="markdownTableBodyNone">Определение блока под прицелом, установка и удаление блоков.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code><a class="el" href="texture_8c.html" title="Загрузка текстур, выбор текстуры грани и получение цвета пикселя.">texture.c</a></code>   </td><td class="markdownTableBodyNone">Загрузка текстур, выбор текстуры грани и получение цвета пикселя.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code><a class="el" href="hud_8c.html" title="Отрисовка прицела и панели выбора блоков.">hud.c</a></code>   </td><td class="markdownTableBodyNone">Отрисовка прицела и панели выбора блоков.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code><a class="el" href="raycast__bench_8c.html" title="Независимая проверка и измерение производительности алгоритма трассировки.">bench/raycast_bench.c</a></code>   </td><td class="markdownTableBodyNone">Независимая проверка и измерение производительности алгоритма трассировки.   </td></tr>
+</table>
+<h2><a class="anchor" id="autotoc_md18"></a>
+3.2. Главный цикл</h2>
+<p>При запуске программа создаёт окно SDL2, выделяет память, генерирует мир и загружает текстуры из каталога <code>assets/</code> рядом с исполняемым файлом. Игрок появляется на поверхности в центре мира. После этого программа создаёт пул рабочих потоков.</p>
+<p>На каждом кадре главный поток выполняет шесть действий.</p>
+<ol type="1">
+<li>Получает события клавиатуры и мыши через SDL2.</li>
+<li>Обновляет положение игрока и камеры.</li>
+<li>Находит блок под прицелом и обрабатывает нажатия кнопок мыши.</li>
+<li>Передаёт задание рабочим потокам и ждёт, пока они закончат отрисовку.</li>
+<li>Добавляет прицел и панель выбора блоков.</li>
+<li>Копирует кадр в текстуру SDL2 и выводит его на экран.</li>
+</ol>
+<p>Пока рабочие потоки рисуют кадр, положение камеры, мир и текстуры не меняются. Поэтому все части изображения соответствуют одному состоянию мира.</p>
+<h2><a class="anchor" id="autotoc_md19"></a>
+3.3. Представление мира</h2>
+<p>Мир представляет собой трёхмерную сетку. Оси X и Y задают горизонтальные координаты, ось Z направлена вверх. На каждый блок отводится один байт. Значение 0 означает воздух, остальные значения задают материал блока.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Уровень   </th><th class="markdownTableHeadNone">Размер в блоках   </th><th class="markdownTableHeadNone">Данные о заполненности    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Секция (superbrick)   </td><td class="markdownTableBodyNone">16 × 16 × 16   </td><td class="markdownTableBodyNone">64-битная маска непустых кирпичей    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Кирпич (brick)   </td><td class="markdownTableBodyNone">4 × 4 × 4   </td><td class="markdownTableBodyNone">64-битная маска непустых блоков    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Блок   </td><td class="markdownTableBodyNone">1 × 1 × 1   </td><td class="markdownTableBodyNone">Идентификатор материала   </td></tr>
+</table>
+<p>Структура <code><a class="el" href="structWorld.html">World</a></code> хранит размеры мира, верхнюю границу его заполненной части (<code>top</code>) и указатели на три массива.</p>
+<ul>
+<li><code>blocks</code> — идентификаторы всех блоков.</li>
+<li><code>bricks</code> — маски заполненности блоков внутри каждого кирпича.</li>
+<li><code>superbricks</code> — маски заполненности кирпичей внутри каждой секции.</li>
+</ul>
+<p>В каждой секции 64 кирпича, а в каждом кирпиче 64 блока. На всех трёх уровнях быстрее всего меняется координата Z, затем Y и X. Для блока с координатами (x, y, z) локальный индекс внутри кирпича вычисляется по следующей формуле.</p>
+<div class="fragment"><div class="line">i = (x mod 4) * 16 + (y mod 4) * 4 + (z mod 4)</div>
+</div><!-- fragment --><p>В коде остаток от деления на 4 вычисляется через <code>&amp; 3</code>. На локальный индекс хватает 6 бит. Чтобы получить индекс блока в массиве <code>blocks</code>, достаточно сдвинуть индекс кирпича на 6 бит влево и добавить локальный индекс блока.</p>
+<p>Внутри одного кирпича при шаге вдоль Z индекс меняется на 1, вдоль Y — на 4, вдоль X — на 16.</p>
+<p>При установке или удалении блока <code>world_set</code> меняет его идентификатор и соответствующий бит в маске кирпича. Маску секции нужно обновить только в двух случаях — когда в пустом кирпиче появился первый блок или из него удалили последний.</p>
+<h2><a class="anchor" id="autotoc_md20"></a>
+3.4. Управление памятью</h2>
+<p>При запуске <code>arena_init</code> выделяет общий участок памяти — арену. Структура <code><a class="el" href="structArena.html">Arena</a></code> хранит адрес начала этого участка, его размер и число занятых байтов. При каждом вызове <code>arena_alloc</code> выделяет следующий свободный участок с нужным выравниванием.</p>
+<p>В арене хранятся массивы мира, кадровый буфер и пиксели текстур. При стандартных размерах мира на три его массива уходит чуть больше 216 МиБ.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Массив   </th><th class="markdownTableHeadRight">Количество элементов   </th><th class="markdownTableHeadRight">Объём, МиБ    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>blocks</code>   </td><td class="markdownTableBodyRight">201 326 592 байта   </td><td class="markdownTableBodyRight">192    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>bricks</code>   </td><td class="markdownTableBodyRight">3 145 728 масок по 8 байт   </td><td class="markdownTableBodyRight">24    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>superbricks</code>   </td><td class="markdownTableBodyRight">49 152 маски по 8 байт   </td><td class="markdownTableBodyRight">0,375    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Всего</b>   </td><td class="markdownTableBodyRight"></td><td class="markdownTableBodyRight"><b>216,375</b>   </td></tr>
+</table>
+<p>Все эти данные нужны до конца работы программы. Поэтому при выходе <code>arena_destroy</code> освобождает всю арену за один вызов.</p>
+<h2><a class="anchor" id="autotoc_md21"></a>
+3.5. Алгоритм трассировки лучей</h2>
+<p>Для каждого пикселя строится луч из положения камеры через центр пикселя на плоскости проекции. Его направление зависит от поворота камеры, угла обзора и соотношения сторон кадра. Точка на луче задаётся формулой <code><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">P(t)</a> = O + t · D</code>, где <code>O</code> — положение камеры, а <code>D</code> — единичный вектор направления. Поэтому <code>t</code> соответствует расстоянию от камеры в блоках.</p>
+<p>Алгоритм 3D DDA вычисляет расстояния до ближайших границ ячейки по осям X, Y и Z. Затем выбирает наименьшее расстояние и переходит через соответствующую границу. Если вдоль какой-то оси луч не движется, эту ось при выборе шага можно пропустить.</p>
+<p>Размер ячейки зависит от того, что находится на пути луча.</p>
+<ol type="1">
+<li>Если маска секции равна нулю, вся секция пуста. Луч сразу переходит к границе, через которую он выйдет из секции.</li>
+<li>В непустой секции проверяется бит текущего кирпича. Если он равен нулю, луч пропускает кирпич целиком. Загружать маску этого кирпича не нужно.</li>
+<li>В непустом кирпиче программа загружает его 64-битную маску и проверяет биты блоков по ходу луча. Только при попадании в занятый блок она читает его материал из массива <code>blocks</code>.</li>
+</ol>
+<p>Например, при переходе из пустой секции в непустую алгоритм по точке пересечения границы определяет, в какой кирпич вошёл луч. Так же при входе в непустой кирпич он находит первый блок, который нужно проверить.</p>
+<p>Обход заканчивается при попадании, выходе из мира или превышении дальности луча. Для лучей, направленных вверх, есть ещё одно ограничение. На высоте <code>top</code> и выше блоков нет, поэтому дальше искать бессмысленно.</p>
+<p>При попадании функция записывает в структуру <code><a class="el" href="structHit.html">Hit</a></code> тип и координаты блока, расстояние до него, ось и направление последнего шага. По ним можно определить грань, через которую луч вошёл в блок. Число шагов DDA записывается и при промахе.</p>
+<h2><a class="anchor" id="autotoc_md22"></a>
+3.6. Формирование изображения</h2>
+<p>По расстоянию <code>t</code> рендерер находит точку попадания на грани блока. Её положение внутри грани определяет, какой пиксель текстуры нужно взять. Например, на боковой грани высота точки задаёт вертикальную координату текстуры.</p>
+<p>Верхние грани светлее боковых и нижних. С расстояния 160 блоков цвет грани постепенно смешивается с цветом неба. На расстоянии 192 блоков она полностью скрывается в тумане. Если луч ни во что не попал, пиксель получает цвет неба. Блок под прицелом подсвечивается.</p>
+<p>Результат записывается в кадровый буфер в формате ARGB8888. Каждый пиксель занимает 4 байта.</p>
+<h2><a class="anchor" id="autotoc_md23"></a>
+3.7. Многопоточность и синхронизация</h2>
+<p>В проекте используется постоянный пул потоков POSIX Threads. Функция <code>render_init</code> создаёт потоки один раз при запуске, а <code>render_destroy</code> завершает их при выходе.</p>
+<p>Если заранее разделить кадр на равные полосы, один поток может закончить отрисовку неба и простаивать, пока другой рисует рельеф. Поэтому потоки получают строки небольшими порциями по мере освобождения.</p>
+<p>В начале кадра главный поток под защитой мьютекса записывает в <code><a class="el" href="structRenderJob.html" title="Общие параметры кадра, неизменные до завершения всех потоков.">RenderJob</a></code> размеры кадра и указатели на общие данные. Затем он обнуляет счётчик строк <code>next_row</code>, увеличивает номер кадра <code>generation</code> и будит потоки через условную переменную <code>start</code>. По номеру кадра каждый поток отличает новое задание от уже выполненного.</p>
+<p>Каждый рабочий поток выполняет следующие шаги.</p>
+<ol type="1">
+<li>Резервирует очередные четыре строки с помощью <code>atomic_fetch_add_explicit</code>.</li>
+<li>Обрабатывает полученный диапазон строк и записывает пиксели в соответствующий участок кадрового буфера.</li>
+<li>Запрашивает следующий диапазон до исчерпания строк.</li>
+<li>Под защитой мьютекса добавляет своё число шагов DDA к общей статистике и уменьшает счётчик <code>remaining</code>.</li>
+</ol>
+<p>Атомарная операция увеличивает <code>next_row</code> на 4 и возвращает предыдущее значение. Например, первый поток получает строки 0–3, второй — 4–7. Строки 8–11 заберёт тот, кто следующим обратится к счётчику. Диапазоны не пересекаются, поэтому при записи пикселей мьютекс не нужен.</p>
+<p>Когда <code>remaining</code> становится равным нулю, последний поток сообщает главному через условную переменную <code>done</code>, что кадр готов.</p>
+<h2><a class="anchor" id="autotoc_md24"></a>
+3.8. Ассемблерная реализация</h2>
+<p>Трассировка реализована в двух функциях — <code>raycast</code> на C и <code>raycast_asm</code> на NASM.</p>
+<p>Обе функции принимают указатель на мир, начало и направление луча, максимальную дальность и указатель на результат. Ассемблерная функция следует соглашению о вызовах System V AMD64, поэтому её можно вызвать из C с теми же аргументами.</p>
+<p>Один вызов <code>raycast_asm</code> обрабатывает один луч. Регистры XMM и инструкции SSE4.1 позволяют выполнять часть вычислений сразу для нескольких координат этого луча. Для расчёта индексов используются целочисленные операции, а для проверки заполненности — битовые.</p>
+<p>Параметр CMake <code>USE_ASM_RAYCAST</code> выбирает реализацию для отрисовки кадра. При <code>ON</code> используется NASM, при <code>OFF</code> — C. Для выбора блока под прицелом всегда вызывается версия на C. В бенчмарк входят обе реализации.</p>
+<h2><a class="anchor" id="autotoc_md25"></a>
+3.9. Генерация мира и взаимодействие</h2>
+<p>Генератор складывает несколько слоёв симплексного шума с разной частотой и амплитудой. Крупные детали задают форму холмов, мелкие добавляют неровности. Затем генератор выбирает материал поверхности, заполняет нижние слои и размещает деревья.</p>
+<p>Для проверки столкновений тело игрока представлено прямоугольным параллелепипедом. При перемещении программа проверяет, не пересекается ли он с блоками мира.</p>
+<p>Чтобы выбрать блок под прицелом, программа направляет отдельный луч из положения камеры через центр экрана. Дальность этого луча — 6 блоков. При установке нового блока программа отступает от найденного блока на один шаг против направления входа луча. Например, если луч попал в верхнюю грань, новый блок появится сверху. Ячейка должна быть свободна, находиться внутри мира и не пересекаться с игроком. Удалять блоки нижнего слоя нельзя.</p>
+<h1><a class="anchor" id="autotoc_md26"></a>
+4. Как пользоваться</h1>
+<p>Список зависимостей и настройки профилей CMake есть в <a class="el" href="index.html#md_README">README.md</a>.</p>
+<p>После установки зависимостей выполните эти команды из корня проекта.</p>
+<div class="fragment"><div class="line">cmake -S . -B cmake-build-release -G Ninja -DCMAKE_BUILD_TYPE=Release</div>
+<div class="line">cmake --build cmake-build-release --target 3D_render_3D_DDA --parallel</div>
+<div class="line">./cmake-build-release/3D_render_3D_DDA</div>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md27"></a>
+Управление</h2>
+<ul>
+<li>W, A, S, D — перемещение, мышь — поворот камеры. В режиме ходьбы пробел отвечает за прыжок, левый Ctrl — за бег.</li>
+<li>F переключает режим полёта. В полёте пробел поднимает игрока, левый Shift опускает.</li>
+<li>Клавишами 1–9 или колёсиком мыши можно выбрать материал. Левая кнопка мыши удаляет блок под прицелом, правая ставит новый на выбранную грань.</li>
+<li>F11 переключает полноэкранный режим, Tab освобождает или захватывает курсор, Esc закрывает программу.</li>
+</ul>
+<p>Размер мира, зерно генератора, разрешение кадра и число потоков задаются в <code><a class="el" href="main_8c.html" title="Инициализация приложения, главный цикл, обработка событий SDL2 и вывод кадров.">src/main.c</a></code>. Чтобы изменить эти параметры, нужно пересобрать программу. При <code>RENDER_WORKERS = 1</code> весь кадр рисует главный поток.</p>
+<p>В консоли выводятся FPS, среднее число шагов DDA на луч и два значения времени в миллисекундах. <code>render</code> показывает среднее время отрисовки кадра с интерфейсом, а <code>full</code> — время всей итерации главного цикла, включая вывод на экран.</p>
+<h1><a class="anchor" id="autotoc_md28"></a>
+5. Ограничения</h1>
+<ul>
+<li>Размеры мира фиксированы и должны быть кратны 16. Память выделяется под все блоки, включая воздух. При увеличении мира может потребоваться увеличить размер арены.</li>
+<li>При запуске мир генерируется заново. Изменения, сделанные во время работы, не сохраняются.</li>
+<li>Чем выше разрешение кадрового буфера, тем больше лучей нужно обработать за кадр. Скорость отрисовки также зависит от направления взгляда и сложности рельефа.</li>
+<li>Дальность отрисовки ограничена 192 блоками. Все блоки непрозрачны. Динамических теней и отражений нет.</li>
+<li>Трассировка рассчитана на луч, который начинается в пустой ячейке внутри мира. Вектор направления должен иметь единичную длину.</li>
+<li>Ассемблерная версия рассчитана на Linux x86-64 с поддержкой SSE4.1. Она использует фиксированные смещения полей структур, поэтому при изменении <code><a class="el" href="structWorld.html">World</a></code>, <code><a class="el" href="structVec3.html">Vec3</a></code> или <code><a class="el" href="structHit.html">Hit</a></code> нужно проверить и ассемблерный код. </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

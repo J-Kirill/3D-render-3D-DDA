@@ -1,9 +1,7 @@
 var searchData=
 [
-  ['reach_5fdistance_0',['REACH_DISTANCE',['../interact_8h.html#ac50ce096ba214237314c2ae0737dc287',1,'interact.h']]],
-  ['render_5fchunk_5frows_1',['RENDER_CHUNK_ROWS',['../render_8c.html#a57a35abdaab4ce1835710dac3a771b22',1,'render.c']]],
-  ['render_5fraycast_2',['RENDER_RAYCAST',['../render_8c.html#ad5a69c724f1ab6c7df1a3d13b70e6073',1,'render.c']]],
-  ['render_5fthreads_3',['RENDER_THREADS',['../render_8c.html#aa2d1dd204329d8eab64c0cd778ed2f95',1,'render.c']]],
-  ['render_5fworkers_4',['RENDER_WORKERS',['../main_8c.html#ae6bcdf2cdbe52b84997b5855c16d6999',1,'main.c']]],
-  ['rock_5ft_5',['ROCK_T',['../worldgen_8c.html#affbf242fc52a099ec96b582eda7d9d20',1,'worldgen.c']]]
+  ['persistence_0',['PERSISTENCE',['../worldgen_8c.html#a6d1ac74e17a4f8ae30057bca23a5d21c',1,'worldgen.c']]],
+  ['pitch_5flimit_1',['PITCH_LIMIT',['../player_8c.html#a94ea3ef35552c29289cb07ab21348795',1,'player.c']]],
+  ['player_5fheight_2',['PLAYER_HEIGHT',['../player_8c.html#a2712b06fd52f25adca031d05c3e0c09b',1,'player.c']]],
+  ['player_5fradius_3',['PLAYER_RADIUS',['../player_8c.html#aece71a7083e83bb6c4f063e157569a29',1,'player.c']]]
 ];

@@ -1,24 +1,26 @@
 <map id="src/include/raycast.h" name="src/include/raycast.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="199,5,355,31"/>
-<area shape="rect" id="Node000002" href="$render_8h.html" title=" " alt="" coords="127,79,277,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="257,42,216,80,212,77,253,38"/>
-<area shape="rect" id="Node000010" href="$raycast_8c.html" title="Отрисовка луча." alt="" coords="301,79,405,104"/>
-<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="301,38,342,76,338,80,297,42"/>
-<area shape="rect" id="Node000003" href="$hud_8c.html" title="Отрисовка интерфейса." alt="" coords="34,152,114,177"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="171,113,96,154,94,149,168,108"/>
-<area shape="rect" id="Node000004" href="$interact_8h.html" title=" " alt="" coords="5,225,164,251"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="186,117,96,227,92,223,182,113"/>
-<area shape="rect" id="Node000006" href="$main_8c.html" title="Точка входа: окно SDL2, кадровый буфер, мир, игрок и главный цикл." alt="" coords="160,299,249,324"/>
-<area shape="poly" id="edge10_Node000002_Node000006" title=" " alt="" coords="205,118,207,298,202,298,200,118"/>
-<area shape="rect" id="Node000007" href="$player_8h.html" title=" " alt="" coords="240,152,388,177"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="233,109,297,150,294,154,230,114"/>
-<area shape="rect" id="Node000009" href="$render_8c.html" title="Отрисовка кадра." alt="" coords="412,152,509,177"/>
-<area shape="poly" id="edge11_Node000002_Node000009" title=" " alt="" coords="257,105,419,149,418,154,256,110"/>
-<area shape="rect" id="Node000005" href="$interact_8c.html" title="Взаимодействие игрока с миром." alt="" coords="29,299,135,324"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="86,265,85,299,80,298,81,264"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="117,255,186,296,184,301,115,260"/>
-<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="265,184,123,228,121,223,263,179"/>
-<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="299,190,216,300,211,297,295,187"/>
-<area shape="rect" id="Node000008" href="$player_8c.html" title="Игрок и связанная с ним физика." alt="" coords="290,225,386,251"/>
-<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="325,189,337,224,332,226,320,191"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="197,5,353,31"/>
+<area shape="rect" id="Node000002" href="$raycast__bench_8c.html" title="Независимая проверка и измерение производительности алгоритма трассировки." alt="" coords="5,79,176,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="233,38,122,81,120,76,231,33"/>
+<area shape="rect" id="Node000003" href="$render_8h.html" title=" " alt="" coords="200,79,349,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="277,44,277,79,272,79,272,44"/>
+<area shape="rect" id="Node000011" href="$raycast_8c.html" title="Реализация алгоритма трассировки лучей на C." alt="" coords="373,79,477,104"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="312,34,402,76,400,81,310,39"/>
+<area shape="rect" id="Node000004" href="$hud_8c.html" title="Отрисовка прицела и панели выбора блоков." alt="" coords="107,152,187,177"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="243,113,169,154,166,149,241,108"/>
+<area shape="rect" id="Node000005" href="$interact_8h.html" title=" " alt="" coords="78,225,237,251"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="258,117,169,227,165,223,254,113"/>
+<area shape="rect" id="Node000007" href="$main_8c.html" title="Инициализация приложения, главный цикл, обработка событий SDL2 и вывод кадров." alt="" coords="233,299,322,324"/>
+<area shape="poly" id="edge11_Node000003_Node000007" title=" " alt="" coords="278,118,280,298,275,298,272,118"/>
+<area shape="rect" id="Node000008" href="$player_8h.html" title=" " alt="" coords="313,152,461,177"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="306,109,370,150,367,154,303,114"/>
+<area shape="rect" id="Node000010" href="$render_8c.html" title="Формирование лучей, расчёт цветов пикселей и управление пулом потоков." alt="" coords="485,152,582,177"/>
+<area shape="poly" id="edge12_Node000003_Node000010" title=" " alt="" coords="330,105,492,149,491,154,329,110"/>
+<area shape="rect" id="Node000006" href="$interact_8c.html" title="Определение блока под прицелом, установка и удаление блоков." alt="" coords="101,299,208,324"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="159,265,158,299,152,298,154,264"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="190,255,259,296,256,301,187,260"/>
+<area shape="poly" id="edge8_Node000008_Node000005" title=" " alt="" coords="337,184,195,228,194,223,336,179"/>
+<area shape="poly" id="edge9_Node000008_Node000007" title=" " alt="" coords="372,190,288,300,284,297,368,187"/>
+<area shape="rect" id="Node000009" href="$player_8c.html" title="Перемещение игрока, физика, столкновения и управление камерой." alt="" coords="363,225,459,251"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="397,189,409,224,404,226,392,191"/>
 </map>

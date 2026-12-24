@@ -1,0 +1,75 @@
+<map id="main" name="main">
+<area shape="rect" id="Node000001" title="Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость." alt="" coords="5,229,60,255"/>
+<area shape="rect" id="Node000002" href="$arena_8c.html#a4080ee61ac1a0f9e510cb22e1caefbca" title="Освобождает блок памяти арены (все выданные из неё указатели становятся недействительными)." alt="" coords="117,5,231,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="32,229,38,192,50,142,72,88,87,63,106,40,111,36,114,40,110,44,92,66,77,91,55,144,43,194,38,230"/>
+<area shape="rect" id="Node000003" href="$arena_8c.html#a052f39ab134c6c0cf3a171a119c1fb96" title="Создаёт арену: выделяет один обнулённый блок памяти." alt="" coords="131,55,217,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="34,228,56,163,77,124,106,89,117,82,120,86,110,93,82,127,61,165,39,230"/>
+<area shape="rect" id="Node000004" href="$raycast__bench_8c.html#a7d7ac58cf9ddeec7a4a3c73fabd297e6" title="Сравнивает два значения double для сортировки замеров посредством qsort." alt="" coords="109,104,239,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="38,228,64,185,83,160,106,139,114,133,117,138,110,143,87,164,68,188,42,231"/>
+<area shape="rect" id="Node000005" href="$raycast__bench_8c.html#a5ed00c37e67364408f3237e756e6081b" title="Генерирует псевдослучайное число из диапазона [0, 1)." alt="" coords="130,153,218,179"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="53,227,107,196,132,182,135,187,109,200,56,232"/>
+<area shape="rect" id="Node000006" href="$raycast_8c.html#a22f619082f01ec01a2ea548f3e148068" title="Трассирует луч по трёхуровневой воксельной сетке (3D DDA)." alt="" coords="1028,181,1099,207"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="60,233,294,177,420,150,494,138,674,138,770,142,864,153,1015,181,1014,186,863,159,769,148,674,143,495,143,421,155,296,182,61,238"/>
+<area shape="rect" id="Node000013" href="$raycast_8h.html#a181458e3e610af203a3cec7ae00850a9" title="Трассирует луч по трёхуровневой воксельной сетке (3D DDA)." alt="" coords="121,581,227,607"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="36,255,36,309,44,390,53,434,66,479,85,522,110,560,123,572,120,576,106,564,80,524,61,481,48,435,39,390,31,310,31,255"/>
+<area shape="rect" id="Node000014" href="$raycast__bench_8c.html#a8cb21def321aad2cefacd4d32110c6da" title="Измеряет время обработки одного набора лучей выбранной реализацией." alt="" coords="153,631,195,656"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="38,254,44,328,58,436,80,545,94,587,110,616,124,627,140,635,138,640,121,632,106,620,89,589,74,546,52,437,39,329,32,255"/>
+<area shape="rect" id="Node000016" href="$world_8h.html#aff4670b147e3baf19a45f522119fa4a9" title="Возвращает тип блока; вне границ мира &#45; 0 (воздух)." alt="" coords="827,481,913,507"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="45,253,96,320,185,419,241,472,304,522,372,566,443,599,498,607,589,610,683,607,721,603,747,597,778,581,806,560,849,516,853,519,809,564,781,585,749,602,722,608,683,613,589,616,497,613,442,605,369,570,301,526,238,476,181,423,92,323,41,256"/>
+<area shape="rect" id="Node000018" href="$world_8c.html#aa8a0b753cec98ab9e83b248322bbc69e" title="Выделяет память под мир и маски заполненности в арене, инициализирует их нулями." alt="" coords="131,680,217,705"/>
+<area shape="poly" id="edge20_Node000001_Node000018" title=" " alt="" coords="37,255,42,337,55,461,77,585,92,634,110,667,120,676,116,680,106,670,87,636,71,586,49,462,37,338,32,255"/>
+<area shape="rect" id="Node000020" href="$worldgen_8c.html#a9f18c8b16820f1ce607153f09d3ca978" title="Генерирует мир: плавные холмы (симплекс&#45;шум), коренная порода внизу, камень, земля,..." alt="" coords="108,255,240,280"/>
+<area shape="poly" id="edge22_Node000001_Node000020" title=" " alt="" coords="61,244,95,250,94,256,60,249"/>
+<area shape="rect" id="Node000007" href="$raycast_8c.html#ac808b611f06f3eeb8034811c3ec89bba" title="Подготовка одной оси: направление шага и обратная величина компоненты направления." alt="" coords="1207,232,1299,257"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1100,201,1194,226,1193,232,1098,206"/>
+<area shape="rect" id="Node000008" href="$raycast_8c.html#a20053672d8e6fd427353e9ba7193dc1d" title="Момент t, когда луч пересечёт ближайшую границу ячейки по одной оси." alt="" coords="1193,281,1313,307"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="1100,200,1136,216,1151,229,1161,242,1170,254,1184,266,1196,273,1194,278,1181,271,1166,258,1157,245,1148,232,1133,220,1098,205"/>
+<area shape="rect" id="Node000009" href="$raycast_8c.html#a720d69e8ef4bafa474fb048c0b0f07d9" title="Блок входа в кирпич по одной оси." alt="" coords="1209,131,1296,156"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="1098,182,1195,156,1197,161,1100,187"/>
+<area shape="rect" id="Node000010" href="$world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="1183,331,1323,356"/>
+<area shape="poly" id="edge9_Node000006_Node000010" title=" " alt="" coords="1100,197,1119,205,1137,216,1155,242,1161,267,1167,292,1185,316,1192,322,1188,326,1181,320,1163,294,1156,268,1150,244,1133,220,1116,209,1098,202"/>
+<area shape="rect" id="Node000011" href="$world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в группе 4³ элементов; Z изменяется быстрее всего." alt="" coords="1379,307,1517,332"/>
+<area shape="poly" id="edge12_Node000006_Node000011" title=" " alt="" coords="1099,189,1145,188,1202,190,1264,199,1324,217,1355,233,1383,253,1428,295,1425,298,1380,257,1352,238,1322,222,1262,204,1201,195,1145,193,1099,194"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="1323,332,1364,327,1365,332,1323,337"/>
+<area shape="rect" id="Node000012" href="$world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="1371,356,1525,381"/>
+<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="1323,350,1357,354,1357,360,1323,355"/>
+<area shape="rect" id="Node000015" href="$raycast__bench_8c.html#af130c05fb2215ded59052d140f202e33" title="Возвращает монотонное время в секундах для измерения длительности." alt="" coords="317,631,366,656"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="196,641,303,641,303,646,196,646"/>
+<area shape="rect" id="Node000017" href="$world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="992,381,1135,407"/>
+<area shape="poly" id="edge17_Node000016_Node000017" title=" " alt="" coords="895,479,1024,411,1027,416,897,483"/>
+<area shape="poly" id="edge18_Node000017_Node000010" title=" " alt="" coords="1111,379,1190,357,1192,362,1112,384"/>
+<area shape="poly" id="edge19_Node000017_Node000011" title=" " alt="" coords="1135,391,1225,384,1274,376,1322,365,1346,354,1370,341,1388,334,1390,339,1372,346,1348,359,1324,370,1275,381,1226,389,1135,396"/>
+<area shape="rect" id="Node000019" href="$arena_8c.html#a94ab311abb21741fd345802118a2771b" title="Выделяет n байт из арены с заданным выравниванием." alt="" coords="293,680,390,705"/>
+<area shape="poly" id="edge21_Node000018_Node000019" title=" " alt="" coords="218,690,279,690,279,695,218,695"/>
+<area shape="rect" id="Node000021" href="$worldgen_8c.html#a107c743cd0e88c926b3a37694ea5ce6c" title="Несколько слоёв симплекс&#45;шума: крупные холмы плюс мелкие неровности. Результат около &#45;1...." alt="" coords="443,229,549,255"/>
+<area shape="poly" id="edge23_Node000020_Node000021" title=" " alt="" coords="240,260,429,245,429,250,241,265"/>
+<area shape="rect" id="Node000024" href="$worldgen_8c.html#ae17b7fa71d0a8cfdc518d65c40455425" title="Перемешивает координаты узла и зерно в псевдослучайное 32&#45;битное число." alt="" coords="1017,231,1109,256"/>
+<area shape="poly" id="edge27_Node000020_Node000024" title=" " alt="" coords="206,252,260,233,331,212,412,196,495,189,674,189,810,194,944,214,1004,226,1003,231,944,219,809,200,674,194,495,194,412,201,332,217,261,238,208,257"/>
+<area shape="rect" id="Node000025" href="$worldgen_8c.html#a10e0d96d1a8e5a14b70ff4187b2c3657" title="Расставляет деревья: по одному на клетку TREE_CELL x TREE_CELL с вероятностью, зависящей от &quot;лесистос..." alt="" coords="288,405,395,431"/>
+<area shape="poly" id="edge28_Node000020_Node000025" title=" " alt="" coords="191,278,318,394,314,398,188,282"/>
+<area shape="rect" id="Node000029" href="$world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a" title="Записывает блок и поддерживает согласованность масок заполненности." alt="" coords="827,381,913,407"/>
+<area shape="poly" id="edge42_Node000020_Node000029" title=" " alt="" coords="241,277,814,381,813,387,240,282"/>
+<area shape="rect" id="Node000022" href="$worldgen_8c.html#a915757566509b6c7ec86186ba02cb4eb" title="Двумерный симплекс&#45;шум. Плоскость делится на равносторонние треугольники, в каждой вершине свой случа..." alt="" coords="615,229,731,255"/>
+<area shape="poly" id="edge24_Node000021_Node000022" title=" " alt="" coords="550,239,601,239,601,245,550,245"/>
+<area shape="rect" id="Node000023" href="$worldgen_8c.html#a79f92df4bb7ba0636117e53bad8c17a8" title="Вклад одной вершины треугольника в значение шума." alt="" coords="796,229,944,255"/>
+<area shape="poly" id="edge25_Node000022_Node000023" title=" " alt="" coords="731,239,782,239,782,245,731,245"/>
+<area shape="poly" id="edge26_Node000023_Node000024" title=" " alt="" coords="945,240,1003,240,1003,246,944,245"/>
+<area shape="poly" id="edge39_Node000025_Node000016" title=" " alt="" coords="349,430,360,460,380,499,407,537,424,553,444,566,495,586,549,593,605,590,660,580,712,565,760,547,834,511,837,516,762,552,714,570,661,586,606,596,549,598,494,591,441,571,421,557,403,540,375,501,355,462,344,432"/>
+<area shape="poly" id="edge30_Node000025_Node000021" title=" " alt="" coords="352,403,473,264,477,267,356,407"/>
+<area shape="poly" id="edge31_Node000025_Node000024" title=" " alt="" coords="363,403,399,384,442,366,677,317,1004,252,1005,257,678,322,443,371,401,389,365,408"/>
+<area shape="rect" id="Node000026" href="$worldgen_8c.html#ab00225c776aaffa6658c5b4d4325afcc" title="Ограничивает значение диапазоном [0, 1]." alt="" coords="457,532,535,557"/>
+<area shape="poly" id="edge29_Node000025_Node000026" title=" " alt="" coords="357,429,395,467,444,511,461,522,458,527,441,515,391,471,353,433"/>
+<area shape="rect" id="Node000027" href="$worldgen_8c.html#ab529f41d2774e865177d542dee1cc11c" title="Сажает дерево: ствол из блоков бревна и шапка из листвы." alt="" coords="452,431,540,456"/>
+<area shape="poly" id="edge32_Node000025_Node000027" title=" " alt="" coords="395,424,439,431,438,437,395,429"/>
+<area shape="rect" id="Node000030" href="$worldgen_8c.html#abd74f237e561cbc33c8cb059b20eb019" title="Плавное преобразование t из [0, 1] с нулевой производной на концах." alt="" coords="443,381,549,407"/>
+<area shape="poly" id="edge38_Node000025_Node000030" title=" " alt="" coords="395,407,429,402,430,407,395,412"/>
+<area shape="rect" id="Node000031" href="$worldgen_8c.html#ab7e15225788c8305215a74c4628feaae" title="Высота поверхности в колонке (x, y)." alt="" coords="597,481,748,507"/>
+<area shape="poly" id="edge40_Node000025_Node000031" title=" " alt="" coords="365,428,401,448,443,465,514,480,584,488,583,493,513,485,442,470,398,453,362,433"/>
+<area shape="rect" id="Node000028" href="$worldgen_8c.html#abd8ce0dd52fc009cdecde108847f4e5d" title="Ставит блок, только если ячейка пуста (листва не должна затирать стволы и землю)." alt="" coords="631,432,714,457"/>
+<area shape="poly" id="edge33_Node000027_Node000028" title=" " alt="" coords="540,441,618,442,618,447,540,446"/>
+<area shape="poly" id="edge37_Node000027_Node000029" title=" " alt="" coords="540,429,597,417,712,402,813,394,814,400,713,407,598,422,541,434"/>
+<area shape="poly" id="edge34_Node000028_Node000016" title=" " alt="" coords="715,452,814,477,813,483,714,457"/>
+<area shape="poly" id="edge35_Node000028_Node000029" title=" " alt="" coords="714,432,813,406,815,411,715,437"/>
+<area shape="poly" id="edge36_Node000029_Node000017" title=" " alt="" coords="913,391,978,391,978,397,913,397"/>
+<area shape="poly" id="edge41_Node000031_Node000016" title=" " alt="" coords="748,491,813,491,813,497,748,497"/>
+</map>

@@ -1,5 +1,5 @@
 <map id="src/worldgen.c" name="src/worldgen.c">
-<area shape="rect" id="Node000001" title="Генерация мира." alt="" coords="153,5,269,31"/>
+<area shape="rect" id="Node000001" title="Процедурная генерация рельефа и растительности." alt="" coords="153,5,269,31"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="46,79,114,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,33,114,74,112,70,188,28"/>
 <area shape="rect" id="Node000003" href="$worldgen_8h.html" title=" " alt="" coords="138,79,283,104"/>

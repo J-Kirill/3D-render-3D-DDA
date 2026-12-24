@@ -2,11 +2,11 @@
 <area shape="rect" id="Node000001" title=" " alt="" coords="128,5,276,31"/>
 <area shape="rect" id="Node000002" href="$interact_8h.html" title=" " alt="" coords="5,79,164,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,40,105,81,102,76,170,35"/>
-<area shape="rect" id="Node000004" href="$main_8c.html" title="Точка входа: окно SDL2, кадровый буфер, мир, игрок и главный цикл." alt="" coords="157,152,247,177"/>
+<area shape="rect" id="Node000004" href="$main_8c.html" title="Инициализация приложения, главный цикл, обработка событий SDL2 и вывод кадров." alt="" coords="157,152,247,177"/>
 <area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="205,45,205,152,199,152,199,45"/>
-<area shape="rect" id="Node000005" href="$player_8c.html" title="Игрок и связанная с ним физика." alt="" coords="239,79,335,104"/>
+<area shape="rect" id="Node000005" href="$player_8c.html" title="Перемещение игрока, физика, столкновения и управление камерой." alt="" coords="239,79,335,104"/>
 <area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="228,37,275,76,272,80,224,41"/>
-<area shape="rect" id="Node000003" href="$interact_8c.html" title="Взаимодействие игрока с миром." alt="" coords="26,152,133,177"/>
+<area shape="rect" id="Node000003" href="$interact_8c.html" title="Определение блока под прицелом, установка и удаление блоков." alt="" coords="26,152,133,177"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,118,83,152,78,152,80,118"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="117,109,184,149,181,154,114,113"/>
 </map>

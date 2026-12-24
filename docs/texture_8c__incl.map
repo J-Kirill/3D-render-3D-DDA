@@ -1,5 +1,5 @@
 <map id="src/texture.c" name="src/texture.c">
-<area shape="rect" id="Node000001" title="Отображение текстур из файлов." alt="" coords="175,5,278,31"/>
+<area shape="rect" id="Node000001" title="Загрузка текстур, выбор текстуры грани и получение цвета пикселя." alt="" coords="175,5,278,31"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,79,72,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,33,83,76,81,71,196,28"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="97,79,167,104"/>

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>3D-render-3D-DDA: 3D-render-3D-DDA</title>
+<title>3D-render-3D-DDA: Разработка программного 3D-рендерера на языке C для воксельных сцен: трассировка лучей по трёхмерной сетке (алгоритм 3D DDA) в собственный кадровый буфер с ручным управлением памятью и оптимизацией критического участка на ассемблере x86-64.</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -69,91 +69,32 @@ $(function() {
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">3D-render-3D-DDA </div></div>
+  <div class="headertitle"><div class="title">Разработка программного 3D-рендерера на языке C для воксельных сцен: трассировка лучей по трёхмерной сетке (алгоритм 3D DDA) в собственный кадровый буфер с ручным управлением памятью и оптимизацией критического участка на ассемблере x86-64. </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="md_README"></a> Учебный проект по созданию трёхмерного программного рендерера воксельного мира на языке C с использованием алгоритма 3D DDA (Digital Differential Analyzer).</p>
-<p>Основная задача проекта — реализовать трассировку лучей в трёхмерной сетке и исследовать способы её ускорения за счёт организации памяти, многопоточности и ассемблерных инструкций. Вычисление изображения выполняется на CPU; SDL2 используется для работы с окном, обработки ввода и вывода готового кадра.</p>
+<div class="textblock"><p><a class="anchor" id="md_README"></a> После запуска программа генерирует воксельный мир и показывает его от первого лица. По миру можно ходить и летать, выбирать материалы, ставить и удалять блоки.</p>
+<p>Для каждого пикселя процессор строит луч и с помощью 3D DDA ищет первый блок на его пути. Несколько потоков параллельно рисуют строки кадра. SDL2 выводит готовое изображение на экран и обрабатывает ввод с клавиатуры и мыши.</p>
 <h1><a class="anchor" id="autotoc_md1"></a>
-Возможности</h1>
+Требования</h1>
 <ul>
-<li>Процедурная генерация воксельного мира.</li>
-<li>Перемещение игрока, столкновения с блоками, гравитация и режим полёта.</li>
-<li>Установка и удаление блоков, выбор материала.</li>
-<li>Текстурирование граней, освещение в зависимости от направления грани и туман.</li>
-<li>Трёхуровневая трассировка лучей с пропуском пустых областей.</li>
-<li>Два варианта реализации трассировки: C и NASM (x86-64).</li>
-<li>Многопоточная прорисовка с динамическим распределением нагрузки.</li>
+<li><b>ОС</b> — Linux на x86-64. Для ассемблерной версии нужен процессор с поддержкой SSE4.1.</li>
+<li><b>Компилятор</b> — GCC с поддержкой C17.</li>
+<li><b>Инструменты сборки</b> — CMake 3.16 или новее, Ninja, NASM и pkg-config.</li>
+<li><b>Библиотеки</b> — SDL2 и POSIX Threads (pthread).</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md2"></a>
-Сборка и запуск</h1>
-<h2><a class="anchor" id="autotoc_md3"></a>
-Зависимости</h2>
-<ul>
-<li>Linux, архитектура x86-64 с поддержкой SSE4.1.</li>
-<li>Компилятор C с поддержкой C17 (GCC).</li>
-<li>NASM, CMake 3.16 или новее, Ninja, pkg-config.</li>
-<li>SDL2 и POSIX Threads (pthread).</li>
-<li>Для документации: Doxygen и, опционально, Graphviz.</li>
-</ul>
-<p>Установка зависимостей в Debian / Ubuntu:</p>
+<p>В Debian и Ubuntu необходимые пакеты можно установить одной командой.</p>
 <div class="fragment"><div class="line">sudo apt install build-essential cmake ninja-build nasm pkg-config libsdl2-dev</div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md4"></a>
-Профили CMake в CLion</h2>
-<p>Для разработки используются следующие профили:</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Профиль   </th><th class="markdownTableHeadNone">Тип сборки CMake   </th><th class="markdownTableHeadNone">Каталог сборки   </th><th class="markdownTableHeadNone">Рендерер    </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Debug   </td><td class="markdownTableBodyNone">Debug   </td><td class="markdownTableBodyNone"><code>cmake-build-debug/</code>   </td><td class="markdownTableBodyNone">NASM по умолчанию    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Release   </td><td class="markdownTableBodyNone">Release   </td><td class="markdownTableBodyNone"><code>cmake-build-release/</code>   </td><td class="markdownTableBodyNone">NASM по умолчанию    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Profiling-C   </td><td class="markdownTableBodyNone">RelWithDebInfo   </td><td class="markdownTableBodyNone"><code>cmake-build-profiling-c/</code>   </td><td class="markdownTableBodyNone">C    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Profiling-ASM   </td><td class="markdownTableBodyNone">RelWithDebInfo   </td><td class="markdownTableBodyNone"><code>cmake-build-profiling-asm/</code>   </td><td class="markdownTableBodyNone">NASM   </td></tr>
-</table>
-<p>Для обоих профилей Profiling используются одинаковые параметры компиляции C: <code>-O3 -g -DNDEBUG -fno-omit-frame-pointer</code>. Реализация трассировки в основном приложении выбирается параметром CMake <code>USE_ASM_RAYCAST</code>: <code>OFF</code> для C, <code>ON</code> для NASM.</p>
-<h2><a class="anchor" id="autotoc_md5"></a>
-Сборка из терминала</h2>
-<p>Все команды выполняются из корня репозитория. При отсутствии настроенного каталога сборки можно создать его:</p>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md2"></a>
+Сборка</h1>
+<p>Исходный код находится в каталоге <code>src/</code>. Все команды ниже выполняются из корня репозитория.</p>
 <div class="fragment"><div class="line">cmake -S . -B cmake-build-release -G Ninja -DCMAKE_BUILD_TYPE=Release</div>
 <div class="line">cmake --build cmake-build-release --target 3D_render_3D_DDA --parallel</div>
-<div class="line">./cmake-build-release/3D_render_3D_DDA</div>
-</div><!-- fragment --><p>Каталог <code>assets</code> с текстурами автоматически копируется в каталог исполняемого файла при сборке основного приложения.</p>
-<p>Для сборки двух вариантов приложения с одинаковыми параметрами профилирования:</p>
-<div class="fragment"><div class="line">cmake -S . -B cmake-build-profiling-c -G Ninja \</div>
-<div class="line">  -DCMAKE_BUILD_TYPE=RelWithDebInfo \</div>
-<div class="line">  &quot;-DCMAKE_C_FLAGS_RELWITHDEBINFO=-O3 -g -DNDEBUG -fno-omit-frame-pointer&quot; \</div>
-<div class="line">  -DUSE_ASM_RAYCAST=OFF</div>
-<div class="line"> </div>
-<div class="line">cmake -S . -B cmake-build-profiling-asm -G Ninja \</div>
-<div class="line">  -DCMAKE_BUILD_TYPE=RelWithDebInfo \</div>
-<div class="line">  &quot;-DCMAKE_C_FLAGS_RELWITHDEBINFO=-O3 -g -DNDEBUG -fno-omit-frame-pointer&quot; \</div>
-<div class="line">  -DUSE_ASM_RAYCAST=ON</div>
-<div class="line"> </div>
-<div class="line">cmake --build cmake-build-profiling-c --target 3D_render_3D_DDA --parallel</div>
-<div class="line">cmake --build cmake-build-profiling-asm --target 3D_render_3D_DDA --parallel</div>
-</div><!-- fragment --><p>Запуск:</p>
-<div class="fragment"><div class="line">./cmake-build-profiling-c/3D_render_3D_DDA</div>
-<div class="line">./cmake-build-profiling-asm/3D_render_3D_DDA</div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md6"></a>
-Параметры рендеринга</h2>
-<p>Текущие параметры в <code><a class="el" href="main_8c.html" title="Точка входа: окно SDL2, кадровый буфер, мир, игрок и главный цикл.">src/main.c</a></code>:</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Параметр   </th><th class="markdownTableHeadNone">Значение    </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Разрешение кадрового буфера (<code>W</code>, <code>H</code>)   </td><td class="markdownTableBodyNone">1280 × 800    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Размер воксельного мира (<code>WORLD_SIZE_XY</code>, <code>WORLD_SIZE_Z</code>)   </td><td class="markdownTableBodyNone">1024 × 1024 × 192 блока    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Количество рабочих потоков (<code>RENDER_WORKERS</code>)   </td><td class="markdownTableBodyNone">8    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Зерно генератора (<code>WORLD_SEED</code>)   </td><td class="markdownTableBodyNone">12345   </td></tr>
-</table>
-<p>Разрешение кадрового буфера отличается от физического разрешения экрана: SDL2 масштабирует готовое изображение при выводе. Значение <code>RENDER_WORKERS = 1</code> включает последовательную прорисовку.</p>
-<h1><a class="anchor" id="autotoc_md7"></a>
+</div><!-- fragment --><p>По умолчанию для отрисовки используется трассировка на NASM. Чтобы выбрать реализацию на C, добавьте <code>-DUSE_ASM_RAYCAST=OFF</code> к первой команде. При сборке CMake копирует каталог <code>assets/</code> с текстурами в папку с программой.</p>
+<h1><a class="anchor" id="autotoc_md3"></a>
+Запуск</h1>
+<div class="fragment"><div class="line">./cmake-build-release/3D_render_3D_DDA</div>
+</div><!-- fragment --><p>Игрок появляется на поверхности в центре мира. В консоли видны FPS, время отрисовки кадра и среднее число шагов DDA на луч.</p>
+<h1><a class="anchor" id="autotoc_md4"></a>
 Управление</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -183,109 +124,43 @@ $(function() {
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Esc   </td><td class="markdownTableBodyNone">Выход   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md8"></a>
-Принцип работы</h1>
-<h2><a class="anchor" id="autotoc_md9"></a>
-Трассировка лучей</h2>
-<p>Для каждого пикселя кадрового буфера формируется луч, исходящий из положения камеры. Луч описывается уравнением:</p>
-<div class="fragment"><div class="line">P(t) = O + t · D</div>
-</div><!-- fragment --><p>где O — начало луча, D — нормализованный вектор направления, t — расстояние вдоль луча.</p>
-<p>Алгоритм 3D DDA вычисляет расстояния до ближайших границ ячейки по каждой из трёх координатных осей и выбирает границу с минимальным расстоянием. Затем выполняется переход в соседнюю ячейку. Обход продолжается до попадания в непустой блок, выхода за пределы мира либо превышения максимальной дальности.</p>
-<p>При попадании определяется тип блока, координаты, расстояние и грань. На основании этих данных выбираются текстура и цвет пикселя с учётом освещения и тумана. Если попадания нет, используется цвет неба.</p>
-<h2><a class="anchor" id="autotoc_md10"></a>
-Организация мира и памяти</h2>
-<p>Мир состоит из блоков, сгруппированных в кирпичи и секции:</p>
+<h1><a class="anchor" id="autotoc_md5"></a>
+Документы</h1>
 <ul>
-<li><b>Блок</b> — идентификатор типа вокселя, 1 байт.</li>
-<li><b>Кирпич</b> (4 × 4 × 4) — 64 блока и 64-битная маска их заполненности.</li>
-<li><b>Секция</b> (16 × 16 × 16) — 64 кирпича и 64-битная маска их заполненности.</li>
+<li><a class="el" href="md_docs_2documentation.html">docs/documentation.md</a> — устройство рендерера, результаты тестов и ограничения проекта.</li>
+<li>VIDEO.md — ссылка на видеодемонстрацию.</li>
+<li><a href="https://j-kirill.github.io/3D-render-3D-DDA/">Doxygen</a> — справочник по функциям и структурам данных.</li>
 </ul>
-<p>Секции хранятся непрерывно в памяти; внутри секций аналогично упорядочены кирпичи, внутри кирпичей — блоки. На каждом уровне координата Z меняется быстрее всего, затем Y и X.</p>
-<p>Трёхуровневый DDA использует маски заполненности, чтобы пропускать пустые секции и кирпичи. В непустом кирпиче обход выполняется по отдельным битам маски. Идентификатор блока читается из массива блоков при обнаружении попадания.</p>
-<p>При установке или удалении блока обновляются маски обоих уровней.</p>
-<p>Для хранения мира, кадрового буфера и загруженных пикселей текстур используется арена памяти (<a class="el" href="structArena.html">Arena</a>). Она позволяет выделять выровненные участки из общего заранее выделенного блока памяти и освобождать весь блок при завершении работы.</p>
-<h2><a class="anchor" id="autotoc_md11"></a>
-Многопоточность</h2>
-<p>Для рендеринга используется постоянный пул потоков на основе POSIX Threads. Главный поток передаёт параметры кадра, после чего рабочие потоки получают небольшие порции строк (по 4 строки по умолчанию) из общей очереди, представленной атомарным счётчиком.</p>
-<p>Каждый поток записывает пиксели в собственный диапазон кадрового буфера. Освободившийся поток забирает следующий диапазон, что уменьшает простой при различной сложности частей изображения.</p>
-<p>Мьютекс и условные переменные используются для передачи задания и ожидания завершения кадра. Атомарный счётчик из <code>stdatomic.h</code> обеспечивает выдачу непересекающихся диапазонов.</p>
-<h2><a class="anchor" id="autotoc_md12"></a>
-Ассемблерная реализация</h2>
-<p>Функция <code>raycast_asm</code> реализована на NASM для x86-64 и совместима с соглашением о вызовах System V AMD64. В ней используются регистры XMM и инструкции SSE, в том числе SSE4.1, для обработки координат и вычисления пересечений границ, а также целочисленные и битовые операции для работы с индексами и масками.</p>
-<p>Реализация на C служит альтернативным вариантом рендеринга и эталоном сравнения при тестировании NASM.</p>
-<h1><a class="anchor" id="autotoc_md13"></a>
-Структура проекта</h1>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Файл / каталог   </th><th class="markdownTableHeadNone">Назначение    </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code><a class="el" href="main_8c.html" title="Точка входа: окно SDL2, кадровый буфер, мир, игрок и главный цикл.">src/main.c</a></code>   </td><td class="markdownTableBodyNone">Инициализация, игровой цикл, вывод кадров    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code><a class="el" href="raycast_8c.html" title="Отрисовка луча.">src/raycast.c</a></code>   </td><td class="markdownTableBodyNone">Алгоритм 3D DDA на C    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>asm/raycast.asm</code>   </td><td class="markdownTableBodyNone">Ассемблерная реализация 3D DDA    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code><a class="el" href="render_8c.html" title="Отрисовка кадра.">src/render.c</a></code>   </td><td class="markdownTableBodyNone">Прорисовка кадра, освещение, туман, пул потоков    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code><a class="el" href="world_8c.html" title="Хранение и изменение мира.">src/world.c</a></code>, <code><a class="el" href="worldgen_8c.html" title="Генерация мира.">src/worldgen.c</a></code>   </td><td class="markdownTableBodyNone">Хранение мира и генерация рельефа    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code><a class="el" href="arena_8c.html" title="Выделение памяти.">src/arena.c</a></code>   </td><td class="markdownTableBodyNone">Арена памяти    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code><a class="el" href="player_8c.html" title="Игрок и связанная с ним физика.">src/player.c</a></code>, <code><a class="el" href="interact_8c.html" title="Взаимодействие игрока с миром.">src/interact.c</a></code>   </td><td class="markdownTableBodyNone">Физика игрока и взаимодействие с блоками    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code><a class="el" href="texture_8c.html" title="Отображение текстур из файлов.">src/texture.c</a></code>, <code><a class="el" href="hud_8c.html" title="Отрисовка интерфейса.">src/hud.c</a></code>   </td><td class="markdownTableBodyNone">Текстуры и интерфейс поверх изображения    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>src/include/</code>   </td><td class="markdownTableBodyNone">Заголовочные файлы    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>bench/raycast_bench.c</code>   </td><td class="markdownTableBodyNone">Сравнение корректности и скорости C и ASM    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>scripts/profile.sh</code>   </td><td class="markdownTableBodyNone">Сбор профиля производительности    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>assets/</code>   </td><td class="markdownTableBodyNone">Текстуры блоков   </td></tr>
-</table>
-<h1><a class="anchor" id="autotoc_md14"></a>
-Производительность</h1>
-<p>Для оценки скорости используется отдельный бенчмарк. После настройки профиля Profiling-ASM выполняются команды:</p>
-<div class="fragment"><div class="line">cmake --build cmake-build-profiling-asm --target raycast_bench --parallel</div>
+<h1><a class="anchor" id="autotoc_md6"></a>
+Дополнительно</h1>
+<h2><a class="anchor" id="autotoc_md7"></a>
+Сравнение C и NASM</h2>
+<p>Бенчмарк <code>raycast_bench</code> включает обе реализации. Он сравнивает результаты для 200 000 лучей, затем 1000 раз измеряет время обработки одного и того же набора.</p>
+<div class="fragment"><div class="line">cmake -S . -B cmake-build-profiling-asm -G Ninja \</div>
+<div class="line">  -DCMAKE_BUILD_TYPE=RelWithDebInfo \</div>
+<div class="line">  &quot;-DCMAKE_C_FLAGS_RELWITHDEBINFO=-O3 -g -DNDEBUG -fno-omit-frame-pointer&quot; \</div>
+<div class="line">  -DUSE_ASM_RAYCAST=ON</div>
+<div class="line">cmake --build cmake-build-profiling-asm --target raycast_bench --parallel</div>
 <div class="line">taskset -c 0 ./cmake-build-profiling-asm/raycast_bench</div>
-</div><!-- fragment --><p>Цель <code>raycast_bench</code> содержит обе реализации независимо от значения <code>USE_ASM_RAYCAST</code>, поэтому её можно собирать и в профиле Profiling-C. Для измерения производительности рекомендуется один из профилей Profiling.</p>
-<p>Бенчмарк формирует 200 000 лучей, сравнивает результаты трассировки на C и NASM, затем измеряет время обработки одного и того же набора лучей в 1000 повторениях.</p>
-<p>Результаты последнего измерения на моём компьютере:</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Реализация   </th><th class="markdownTableHeadRight">Время на луч (нс)   </th><th class="markdownTableHeadRight">Лучей в секунду    </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">C (GCC, -O3)   </td><td class="markdownTableBodyRight">104,24   </td><td class="markdownTableBodyRight">9 592 894    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">NASM   </td><td class="markdownTableBodyRight">92,95   </td><td class="markdownTableBodyRight">10 758 804   </td></tr>
-</table>
-<p>Отношение производительности NASM к C: <b>1,122×</b>. Оно может слегка варьироваться от запуска к запуску, а также от процессора на котором запускается.</p>
-<h2><a class="anchor" id="autotoc_md15"></a>
+</div><!-- fragment --><p>Если результаты совпали, в начале вывода появится строка <code>Correctness: 0 / 200000 mismatches</code>. В конце программа покажет медианное время на луч и число лучей в секунду для каждой реализации.</p>
+<h2><a class="anchor" id="autotoc_md8"></a>
 Профилирование</h2>
-<p>Для анализа затрат процессорного времени по функциям и инструкциям можно воспользоваться Linux perf. Скрипту необходимо явно передать каталог актуального профиля:</p>
+<p>После настройки каталога сборки из предыдущего раздела можно посмотреть, на какие функции и инструкции уходит больше всего времени.</p>
 <div class="fragment"><div class="line">bash scripts/profile.sh cmake-build-profiling-asm</div>
-</div><!-- fragment --><p>Скрипт собирает <code>raycast_bench</code>, запускает профилирование на одном логическом ядре и сохраняет результаты в <code>cmake-build-profiling-asm/reports/</code>:</p>
-<ul>
-<li><code>perf.data</code> — записанные события;</li>
-<li><code>bench_profile.txt</code> — общий отчёт;</li>
-<li><code>bench_c.txt</code> — отчёт по инструкциям функции <code>raycast</code>;</li>
-<li><code>bench_asm.txt</code> — отчёт по инструкциям функции <code>raycast_asm</code>.</li>
-</ul>
-<p>Для запуска нужны perf, objcopy и taskset, а также разрешение ОС на запись соответствующих событий. Если логическое ядро 0 недоступно, необходимо выбрать доступное ядро в скрипте и команде бенчмарка.</p>
-<h1><a class="anchor" id="autotoc_md16"></a>
-Документация</h1>
-<p>Документация исходного кода генерируется с помощью Doxygen на основе комментариев в <code>src/</code> и этого README, который используется в качестве главной страницы. CMake создаёт цель <code>docs</code>, если Doxygen установлен; Graphviz используется для диаграмм зависимостей.</p>
+</div><!-- fragment --><p>Скрипт сохраняет отчёты в <code>cmake-build-profiling-asm/reports/</code>. Для запуска нужны <code>perf</code>, <code>objcopy</code>, <code>taskset</code> и разрешение на запись событий <code>perf</code>. Если логическое ядро 0 недоступно, замените его номер в команде бенчмарка и в скрипте.</p>
+<h2><a class="anchor" id="autotoc_md9"></a>
+Генерация документации Doxygen</h2>
+<p>Чтобы собрать справочник локально, установите Doxygen и заново запустите настройку CMake. Graphviz нужен для диаграмм.</p>
 <div class="fragment"><div class="line">sudo apt install doxygen graphviz</div>
 <div class="line">cmake -S . -B cmake-build-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug</div>
 <div class="line">cmake --build cmake-build-debug --target docs</div>
-</div><!-- fragment --><p>Открыть:</p>
-<div class="fragment"><div class="line">docs/index.html</div>
-</div><!-- fragment --><p> или чтобы посмотреть уже сгенерированную:</p>
-<div class="fragment"><div class="line">https://j-kirill.github.io/3D-render-3D-DDA/</div>
-</div><!-- fragment --><p>Для обновления документации после изменения исходников или README необходимо повторно собрать цель <code>docs</code>.</p>
-<h1><a class="anchor" id="autotoc_md17"></a>
-Демонстрация</h1>
-<p>Тут скоро будет ссылка на google disk </p>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md10"></a>
+Документы</h1>
+<p>Продублирую это ещё и в конце</p><ul>
+<li><a class="el" href="md_docs_2documentation.html">docs/documentation.md</a> — устройство рендерера, результаты тестов и ограничения проекта.</li>
+<li>VIDEO.md — ссылка на видеодемонстрацию.</li>
+<li><a href="https://j-kirill.github.io/3D-render-3D-DDA/">Doxygen</a> — справочник по функциям и структурам данных. </li>
+</ul>
 </div></div><!-- PageDoc -->
 </div><!-- contents -->
 <!-- start footer part -->

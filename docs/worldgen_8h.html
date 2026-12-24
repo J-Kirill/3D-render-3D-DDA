@@ -106,11 +106,13 @@ $(function() {
 <div class="dyncontent">
 <div class="center"><img src="worldgen_8h__dep__incl.png" border="0" usemap="#asrc_2include_2worldgen_8hdep" alt=""/></div>
 <map name="asrc_2include_2worldgen_8hdep" id="asrc_2include_2worldgen_8hdep">
-<area shape="rect" title=" " alt="" coords="29,5,197,31"/>
-<area shape="rect" href="main_8c.html" title="Точка входа: окно SDL2, кадровый буфер, мир, игрок и главный цикл." alt="" coords="5,79,95,104"/>
-<area shape="poly" title=" " alt="" coords="95,43,62,80,58,77,91,39"/>
-<area shape="rect" href="worldgen_8c.html" title="Генерация мира." alt="" coords="119,79,235,104"/>
-<area shape="poly" title=" " alt="" coords="134,39,168,77,164,80,130,43"/>
+<area shape="rect" title=" " alt="" coords="161,5,329,31"/>
+<area shape="rect" href="raycast__bench_8c.html" title="Независимая проверка и измерение производительности алгоритма трассировки." alt="" coords="5,79,176,104"/>
+<area shape="poly" title=" " alt="" coords="209,39,117,81,115,76,207,34"/>
+<area shape="rect" href="main_8c.html" title="Инициализация приложения, главный цикл, обработка событий SDL2 и вывод кадров." alt="" coords="201,79,290,104"/>
+<area shape="poly" title=" " alt="" coords="248,44,248,79,243,79,243,44"/>
+<area shape="rect" href="worldgen_8c.html" title="Процедурная генерация рельефа и растительности." alt="" coords="314,79,430,104"/>
+<area shape="poly" title=" " alt="" coords="279,35,353,76,350,81,276,40"/>
 </map>
 </div>
 </div>
@@ -118,10 +120,10 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Функции</h2></td></tr>
-<tr class="memitem:a9f18c8b16820f1ce607153f09d3ca978" id="r_a9f18c8b16820f1ce607153f09d3ca978"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="worldgen_8h.html#a9f18c8b16820f1ce607153f09d3ca978">worldgen_terrain</a> (<a class="el" href="structWorld.html">World</a> *w, uint32_t seed)</td></tr>
+<tr class="memitem:a9f18c8b16820f1ce607153f09d3ca978" id="r_a9f18c8b16820f1ce607153f09d3ca978"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="worldgen_8h.html#a9f18c8b16820f1ce607153f09d3ca978">worldgen_terrain</a> (<a class="el" href="structWorld.html">World</a> *w, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">seed</a>)</td></tr>
 <tr class="memdesc:a9f18c8b16820f1ce607153f09d3ca978"><td class="mdescLeft">&#160;</td><td class="mdescRight">Генерирует мир: плавные холмы (симплекс-шум), коренная порода внизу, камень, земля, трава, песчаные пустоши, скалы на вершинах и леса. Мир должен быть пустым (после world_init). Один seed даёт один и тот же мир.  <br /></td></tr>
 <tr class="separator:a9f18c8b16820f1ce607153f09d3ca978"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab7e15225788c8305215a74c4628feaae" id="r_ab7e15225788c8305215a74c4628feaae"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="worldgen_8h.html#ab7e15225788c8305215a74c4628feaae">worldgen_surface_z</a> (const <a class="el" href="structWorld.html">World</a> *w, int x, int y)</td></tr>
+<tr class="memitem:ab7e15225788c8305215a74c4628feaae" id="r_ab7e15225788c8305215a74c4628feaae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="worldgen_8h.html#ab7e15225788c8305215a74c4628feaae">worldgen_surface_z</a> (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structWorld.html">World</a> *w, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> x, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> y)</td></tr>
 <tr class="memdesc:ab7e15225788c8305215a74c4628feaae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Высота поверхности в колонке (x, y).  <br /></td></tr>
 <tr class="separator:ab7e15225788c8305215a74c4628feaae"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -133,21 +135,21 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int worldgen_surface_z </td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> worldgen_surface_z </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structWorld.html">World</a> *&#160;</td>
           <td class="paramname"><em>w</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>x</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td>
           <td class="paramname"><em>y</em>&#160;</td>
         </tr>
         <tr>
@@ -186,14 +188,15 @@ $(function() {
 <div class="dyncontent">
 <div class="center"><img src="worldgen_8h_ab7e15225788c8305215a74c4628feaae_icgraph.png" border="0" usemap="#aworldgen_8h_ab7e15225788c8305215a74c4628feaae_icgraph" alt=""/></div>
 <map name="aworldgen_8h_ab7e15225788c8305215a74c4628feaae_icgraph" id="aworldgen_8h_ab7e15225788c8305215a74c4628feaae_icgraph">
-<area shape="rect" title="Высота поверхности в колонке (x, y)." alt="" coords="443,5,593,31"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
-<area shape="poly" title=" " alt="" coords="429,21,60,21,60,15,429,15"/>
-<area shape="rect" href="worldgen_8c.html#a10e0d96d1a8e5a14b70ff4187b2c3657" title="Расставляет деревья: по одному на клетку TREE_CELL x TREE_CELL с вероятностью, зависящей от &quot;лесистос..." alt="" coords="288,31,395,56"/>
-<area shape="poly" title=" " alt="" coords="429,33,396,38,395,33,428,28"/>
-<area shape="rect" href="worldgen_8c.html#a9f18c8b16820f1ce607153f09d3ca978" title="Генерирует мир: плавные холмы (симплекс&#45;шум), коренная порода внизу, камень, земля,..." alt="" coords="108,31,240,56"/>
-<area shape="poly" title=" " alt="" coords="274,46,240,46,240,41,274,41"/>
-<area shape="poly" title=" " alt="" coords="94,32,60,25,61,20,95,26"/>
+<area shape="rect" title="Высота поверхности в колонке (x, y)." alt="" coords="443,31,593,56"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="314,5,369,31"/>
+<area shape="poly" title=" " alt="" coords="428,33,368,24,369,19,429,28"/>
+<area shape="rect" href="worldgen_8c.html#a10e0d96d1a8e5a14b70ff4187b2c3657" title="Расставляет деревья: по одному на клетку TREE_CELL x TREE_CELL с вероятностью, зависящей от &quot;лесистос..." alt="" coords="288,55,395,80"/>
+<area shape="poly" title=" " alt="" coords="429,58,396,63,395,57,429,53"/>
+<area shape="rect" href="worldgen_8c.html#a9f18c8b16820f1ce607153f09d3ca978" title="Генерирует мир: плавные холмы (симплекс&#45;шум), коренная порода внизу, камень, земля,..." alt="" coords="108,55,240,80"/>
+<area shape="poly" title=" " alt="" coords="274,70,240,70,240,65,274,65"/>
+<area shape="rect" href="raycast__bench_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость." alt="" coords="5,55,60,80"/>
+<area shape="poly" title=" " alt="" coords="94,70,60,70,60,65,94,65"/>
 </map>
 </div>
 
@@ -206,7 +209,7 @@ $(function() {
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void worldgen_terrain </td>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a> worldgen_terrain </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structWorld.html">World</a> *&#160;</td>
           <td class="paramname"><em>w</em>, </td>
@@ -214,7 +217,7 @@ $(function() {
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint32_t</a>&#160;</td>
           <td class="paramname"><em>seed</em>&#160;</td>
         </tr>
         <tr>
@@ -290,7 +293,7 @@ $(function() {
 <div class="center"><img src="worldgen_8h_a9f18c8b16820f1ce607153f09d3ca978_icgraph.png" border="0" usemap="#aworldgen_8h_a9f18c8b16820f1ce607153f09d3ca978_icgraph" alt=""/></div>
 <map name="aworldgen_8h_a9f18c8b16820f1ce607153f09d3ca978_icgraph" id="aworldgen_8h_a9f18c8b16820f1ce607153f09d3ca978_icgraph">
 <area shape="rect" title="Генерирует мир: плавные холмы (симплекс&#45;шум), коренная порода внизу, камень, земля,..." alt="" coords="108,5,240,31"/>
-<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,5,60,31"/>
+<area shape="rect" href="raycast__bench_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость." alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
 </div>

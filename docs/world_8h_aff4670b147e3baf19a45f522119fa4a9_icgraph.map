@@ -1,28 +1,30 @@
 <map id="world_get" name="world_get">
-<area shape="rect" id="Node000001" title="Возвращает тип блока; вне границ мира &#45; 0 (воздух)." alt="" coords="780,116,867,141"/>
-<area shape="rect" id="Node000002" href="$interact_8c.html#aefbe95d91448c7c60f51eb0828318200" title="Ставит блок на ту грань целевого блока, в которую смотрит игрок." alt="" coords="117,17,231,43"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="800,107,770,78,731,55,665,34,595,20,525,12,456,9,329,13,232,23,231,18,329,7,456,3,525,7,596,15,666,29,733,50,773,74,804,103"/>
-<area shape="rect" id="Node000004" href="$player_8c.html#a31dc91eb8de7629547547323c6b931d7" title="true, если ячейка твёрдая. Боковые границы, пол и потолок мира считаются твёрдыми." alt="" coords="655,65,726,91"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="776,113,724,93,726,88,778,108"/>
-<area shape="rect" id="Node000007" href="$worldgen_8c.html#a10e0d96d1a8e5a14b70ff4187b2c3657" title="Расставляет деревья: по одному на клетку TREE_CELL x TREE_CELL с вероятностью, зависящей от &quot;лесистос..." alt="" coords="292,149,399,175"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="766,135,451,157,399,161,399,155,450,151,766,130"/>
-<area shape="rect" id="Node000009" href="$worldgen_8c.html#abd8ce0dd52fc009cdecde108847f4e5d" title="Ставит блок, только если ячейка пуста (листва не должна затирать стволы и землю)." alt="" coords="649,167,732,192"/>
-<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="778,149,726,169,724,164,776,144"/>
-<area shape="rect" id="Node000011" href="$worldgen_8c.html#ab7e15225788c8305215a74c4628feaae" title="Высота поверхности в колонке (x, y)." alt="" coords="451,216,601,241"/>
-<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="804,154,773,182,733,207,701,218,667,226,602,233,601,228,666,221,699,213,731,202,770,178,800,150"/>
-<area shape="rect" id="Node000003" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="5,112,60,137"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="139,52,110,71,52,114,48,110,106,66,136,48"/>
-<area shape="rect" id="Node000005" href="$player_8c.html#a643eb4bcf5e0e3b1acc08b65e1cd4764" title="true, если коробка тела с ногами в точке feet пересекается с твёрдым блоком. Перебираются все ячейки,..." alt="" coords="471,65,581,91"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="641,81,581,81,581,75,641,75"/>
-<area shape="rect" id="Node000006" href="$player_8c.html#abb963d125e569c970613bf5c17f0ea36" title="Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения." alt="" coords="288,72,403,97"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="457,83,403,85,403,80,456,78"/>
-<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="275,96,61,124,60,119,274,91"/>
-<area shape="rect" id="Node000008" href="$worldgen_8c.html#a9f18c8b16820f1ce607153f09d3ca978" title="Генерирует мир: плавные холмы (симплекс&#45;шум), коренная порода внизу, камень, земля,..." alt="" coords="108,137,240,163"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="278,160,240,157,240,152,278,155"/>
-<area shape="poly" id="edge9_Node000008_Node000003" title=" " alt="" coords="94,138,60,132,61,127,95,133"/>
-<area shape="rect" id="Node000010" href="$worldgen_8c.html#ab529f41d2774e865177d542dee1cc11c" title="Сажает дерево: ствол из блоков бревна и шапка из листвы." alt="" coords="482,167,570,192"/>
-<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="636,182,570,182,570,177,636,177"/>
-<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="468,176,399,170,399,164,468,171"/>
-<area shape="poly" id="edge14_Node000011_Node000003" title=" " alt="" coords="437,231,364,227,280,218,192,202,107,176,74,159,47,140,50,135,77,155,109,172,194,197,281,213,365,222,437,226"/>
-<area shape="poly" id="edge15_Node000011_Node000007" title=" " alt="" coords="470,214,450,207,375,177,377,172,452,202,471,209"/>
+<area shape="rect" id="Node000001" title="Возвращает тип блока; вне границ мира &#45; 0 (воздух)." alt="" coords="780,132,867,157"/>
+<area shape="rect" id="Node000002" href="$interact_8c.html#aefbe95d91448c7c60f51eb0828318200" title="Ставит блок на ту грань целевого блока, в которую смотрит игрок." alt="" coords="288,107,403,132"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="766,144,403,125,403,120,767,139"/>
+<area shape="rect" id="Node000004" href="$player_8c.html#a31dc91eb8de7629547547323c6b931d7" title="true, если ячейка твёрдая. Боковые границы, пол и потолок мира считаются твёрдыми." alt="" coords="655,5,726,31"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="800,123,730,52,707,33,711,29,734,48,803,120"/>
+<area shape="rect" id="Node000007" href="$raycast__bench_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость." alt="" coords="5,208,60,233"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="800,169,769,194,733,216,679,243,634,261,588,271,527,274,344,274,262,269,182,258,60,231,61,225,183,252,263,264,344,269,527,269,587,266,633,256,677,238,731,212,766,189,797,165"/>
+<area shape="rect" id="Node000008" href="$worldgen_8c.html#a10e0d96d1a8e5a14b70ff4187b2c3657" title="Расставляет деревья: по одному на клетку TREE_CELL x TREE_CELL с вероятностью, зависящей от &quot;лесистос..." alt="" coords="292,183,399,208"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="795,168,766,185,733,198,642,213,550,217,466,213,399,206,399,201,466,208,550,212,641,208,731,193,764,180,793,163"/>
+<area shape="rect" id="Node000010" href="$worldgen_8c.html#abd8ce0dd52fc009cdecde108847f4e5d" title="Ставит блок, только если ячейка пуста (листва не должна затирать стволы и землю)." alt="" coords="649,157,732,183"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="767,158,733,165,732,160,766,153"/>
+<area shape="rect" id="Node000012" href="$worldgen_8c.html#ab7e15225788c8305215a74c4628feaae" title="Высота поверхности в колонке (x, y)." alt="" coords="451,56,601,81"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="788,128,731,103,665,87,601,77,602,72,666,82,733,98,790,123"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="147,56,201,81"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="288,105,201,79,202,74,289,100"/>
+<area shape="rect" id="Node000005" href="$player_8c.html#a643eb4bcf5e0e3b1acc08b65e1cd4764" title="true, если коробка тела с ногами в точке feet пересекается с твёрдым блоком. Перебираются все ячейки,..." alt="" coords="471,5,581,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="641,21,581,21,581,15,641,15"/>
+<area shape="rect" id="Node000006" href="$player_8c.html#abb963d125e569c970613bf5c17f0ea36" title="Обновляет игрока и камеру: мышь, клавиши, гравитация, столкновения." alt="" coords="288,5,403,31"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="456,21,403,21,403,15,456,15"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="289,37,202,63,201,58,288,32"/>
+<area shape="rect" id="Node000009" href="$worldgen_8c.html#a9f18c8b16820f1ce607153f09d3ca978" title="Генерирует мир: плавные холмы (симплекс&#45;шум), коренная порода внизу, камень, земля,..." alt="" coords="108,195,240,220"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="278,203,240,205,240,200,278,197"/>
+<area shape="poly" id="edge10_Node000009_Node000007" title=" " alt="" coords="95,218,60,221,60,216,94,212"/>
+<area shape="rect" id="Node000011" href="$worldgen_8c.html#ab529f41d2774e865177d542dee1cc11c" title="Сажает дерево: ствол из блоков бревна и шапка из листвы." alt="" coords="482,157,570,183"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="636,173,570,173,570,167,636,167"/>
+<area shape="poly" id="edge13_Node000011_Node000008" title=" " alt="" coords="469,181,399,191,399,185,468,175"/>
+<area shape="poly" id="edge15_Node000012_Node000003" title=" " alt="" coords="437,71,201,71,201,66,437,66"/>
+<area shape="poly" id="edge16_Node000012_Node000008" title=" " alt="" coords="497,92,366,185,363,180,494,87"/>
 </map>

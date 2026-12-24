@@ -1,0 +1,1400 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>3D-render-3D-DDA: Файл bench/raycast_bench.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">3D-render-3D-DDA
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_a36c4719283424f51e58ca3678e5dea3.html">bench</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Структуры данных</a> &#124;
+<a href="#define-members">Макросы</a> &#124;
+<a href="#typedef-members">Определения типов</a> &#124;
+<a href="#func-members">Функции</a> &#124;
+<a href="#var-members">Переменные</a>  </div>
+  <div class="headertitle"><div class="title">Файл raycast_bench.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Независимая проверка и измерение производительности алгоритма трассировки.  
+<a href="#details">Подробнее...</a></p>
+<div class="textblock"><code>#include &lt;math.h&gt;</code><br />
+<code>#include &lt;stddef.h&gt;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &lt;time.h&gt;</code><br />
+<code>#include &lt;inttypes.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="raycast_8h_source.html">../src/include/raycast.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="worldgen_8h_source.html">../src/include/worldgen.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Граф включаемых заголовочных файлов для raycast_bench.c:</div>
+<div class="dyncontent">
+<div class="center"><img src="raycast__bench_8c__incl.png" border="0" usemap="#abench_2raycast__bench_8c" alt=""/></div>
+<map name="abench_2raycast__bench_8c" id="abench_2raycast__bench_8c">
+<area shape="rect" title="Независимая проверка и измерение производительности алгоритма трассировки." alt="" coords="419,5,590,31"/>
+<area shape="rect" title=" " alt="" coords="5,79,73,104"/>
+<area shape="poly" title=" " alt="" coords="420,33,267,53,93,81,87,82,86,77,92,76,266,48,419,27"/>
+<area shape="rect" title=" " alt="" coords="85,299,159,324"/>
+<area shape="poly" title=" " alt="" coords="419,24,340,29,256,39,184,56,157,67,139,81,123,103,112,129,106,157,104,186,108,241,117,285,112,286,103,242,99,186,101,157,107,128,118,101,135,77,154,62,182,51,255,34,339,24,419,19"/>
+<area shape="rect" title=" " alt="" coords="546,79,613,104"/>
+<area shape="poly" title=" " alt="" coords="518,29,559,67,555,71,515,33"/>
+<area shape="rect" title=" " alt="" coords="637,79,708,104"/>
+<area shape="poly" title=" " alt="" coords="533,28,634,71,632,76,531,33"/>
+<area shape="rect" title=" " alt="" coords="733,79,797,104"/>
+<area shape="poly" title=" " alt="" coords="547,28,720,75,719,80,546,33"/>
+<area shape="rect" title=" " alt="" coords="821,79,908,104"/>
+<area shape="poly" title=" " alt="" coords="564,28,809,76,808,81,563,33"/>
+<area shape="rect" href="raycast_8h.html" title=" " alt="" coords="149,79,317,104"/>
+<area shape="poly" title=" " alt="" coords="462,33,290,78,289,73,460,28"/>
+<area shape="rect" href="worldgen_8h.html" title=" " alt="" coords="341,79,521,104"/>
+<area shape="poly" title=" " alt="" coords="494,33,455,71,451,67,491,29"/>
+<area shape="rect" title=" " alt="" coords="194,299,277,324"/>
+<area shape="poly" title=" " alt="" coords="227,106,211,132,195,168,185,209,185,230,190,250,200,269,214,287,210,290,196,272,185,252,180,230,180,209,190,166,206,130,222,103"/>
+<area shape="rect" title=" " alt="" coords="349,299,420,324"/>
+<area shape="poly" title=" " alt="" coords="281,102,322,120,341,133,357,150,375,183,385,220,389,255,389,285,384,285,384,255,380,221,370,185,353,154,338,138,319,125,279,107"/>
+<area shape="rect" href="world_8h.html" title=" " alt="" coords="273,152,344,177"/>
+<area shape="poly" title=" " alt="" coords="247,102,288,141,284,144,243,106"/>
+<area shape="poly" title=" " alt="" coords="309,178,300,212,284,252,257,290,253,287,280,249,295,210,304,177"/>
+<area shape="poly" title=" " alt="" coords="317,177,375,285,370,288,313,179"/>
+<area shape="rect" href="arena_8h.html" title=" " alt="" coords="200,225,271,251"/>
+<area shape="poly" title=" " alt="" coords="298,180,259,218,255,214,295,176"/>
+<area shape="poly" title=" " alt="" coords="219,253,153,294,150,289,216,248"/>
+<area shape="poly" title=" " alt="" coords="238,251,238,285,233,285,233,251"/>
+<area shape="poly" title=" " alt="" coords="260,248,349,290,347,295,258,253"/>
+<area shape="poly" title=" " alt="" coords="436,104,442,168,440,210,431,252,421,272,408,290,404,287,416,269,426,250,435,209,437,168,431,104"/>
+<area shape="poly" title=" " alt="" coords="413,106,342,147,339,143,410,102"/>
+</map>
+</div>
+</div>
+<p><a href="raycast__bench_8c_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Структуры данных</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structRay.html">Ray</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Макросы</h2></td></tr>
+<tr class="memitem:a3024ccd4a9af5109d24e6c57565d74a1" id="r_a3024ccd4a9af5109d24e6c57565d74a1"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a3024ccd4a9af5109d24e6c57565d74a1">_POSIX_C_SOURCE</a>&#160;&#160;&#160;200809<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">L</a></td></tr>
+<tr class="separator:a3024ccd4a9af5109d24e6c57565d74a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95902dd0d67c95f2026e88eec1c77c08" id="r_a95902dd0d67c95f2026e88eec1c77c08"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a95902dd0d67c95f2026e88eec1c77c08">OFFSET</a>(<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">T</a>,  <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">F</a>,  <a class="el" href="raycast__bench_8c.html#a0240ac851181b84ac374872dc5434ee4">N</a>)&#160;&#160;&#160;<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">_Static_assert</a>(<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">offsetof</a>(<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">T</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">F</a>) == <a class="el" href="raycast__bench_8c.html#a0240ac851181b84ac374872dc5434ee4">N</a>, #<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">T</a> &quot;.&quot; #<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">F</a>)</td></tr>
+<tr class="separator:a95902dd0d67c95f2026e88eec1c77c08"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0240ac851181b84ac374872dc5434ee4" id="r_a0240ac851181b84ac374872dc5434ee4"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a0240ac851181b84ac374872dc5434ee4">N</a>&#160;&#160;&#160;200000</td></tr>
+<tr class="separator:a0240ac851181b84ac374872dc5434ee4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a96de703b1d261e201a5cbb65b4590f89" id="r_a96de703b1d261e201a5cbb65b4590f89"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a96de703b1d261e201a5cbb65b4590f89">REPEATS</a>&#160;&#160;&#160;1000</td></tr>
+<tr class="separator:a96de703b1d261e201a5cbb65b4590f89"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Определения типов</h2></td></tr>
+<tr class="memitem:ad2517ae7ab0c50670ed07914a1c443ba" id="r_ad2517ae7ab0c50670ed07914a1c443ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">typedef</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">bool</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#ad2517ae7ab0c50670ed07914a1c443ba">Cast</a>) (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structWorld.html">World</a> *, <a class="el" href="structVec3.html">Vec3</a>, <a class="el" href="structVec3.html">Vec3</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">float</a>, <a class="el" href="structHit.html">Hit</a> *)</td></tr>
+<tr class="separator:ad2517ae7ab0c50670ed07914a1c443ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a8a70d8d1eb5407516b4531be55c5a7e8" id="r_a8a70d8d1eb5407516b4531be55c5a7e8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a8a70d8d1eb5407516b4531be55c5a7e8">OFFSET</a> (<a class="el" href="structWorld.html">World</a>, sx, 0)</td></tr>
+<tr class="separator:a8a70d8d1eb5407516b4531be55c5a7e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73fdb58952782385b4eb99e3fab7cb41" id="r_a73fdb58952782385b4eb99e3fab7cb41"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a73fdb58952782385b4eb99e3fab7cb41">OFFSET</a> (<a class="el" href="structWorld.html">World</a>, sy, 2)</td></tr>
+<tr class="separator:a73fdb58952782385b4eb99e3fab7cb41"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab97dcb2924016e3c19ff3dc34c7c7575" id="r_ab97dcb2924016e3c19ff3dc34c7c7575"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#ab97dcb2924016e3c19ff3dc34c7c7575">OFFSET</a> (<a class="el" href="structWorld.html">World</a>, sz, 4)</td></tr>
+<tr class="separator:ab97dcb2924016e3c19ff3dc34c7c7575"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2cbfda2066bf09d06c41bfb5f1cafcb5" id="r_a2cbfda2066bf09d06c41bfb5f1cafcb5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a2cbfda2066bf09d06c41bfb5f1cafcb5">OFFSET</a> (<a class="el" href="structWorld.html">World</a>, bx, 6)</td></tr>
+<tr class="separator:a2cbfda2066bf09d06c41bfb5f1cafcb5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68d03ed98fde85a00e4ba3b69355d57e" id="r_a68d03ed98fde85a00e4ba3b69355d57e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a68d03ed98fde85a00e4ba3b69355d57e">OFFSET</a> (<a class="el" href="structWorld.html">World</a>, by, 8)</td></tr>
+<tr class="separator:a68d03ed98fde85a00e4ba3b69355d57e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5cd7a4be456fd0c1ba3e70731c687ee4" id="r_a5cd7a4be456fd0c1ba3e70731c687ee4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a5cd7a4be456fd0c1ba3e70731c687ee4">OFFSET</a> (<a class="el" href="structWorld.html">World</a>, bz, 10)</td></tr>
+<tr class="separator:a5cd7a4be456fd0c1ba3e70731c687ee4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e3ddaf549fa557bb76683c0c4a0f618" id="r_a5e3ddaf549fa557bb76683c0c4a0f618"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a5e3ddaf549fa557bb76683c0c4a0f618">OFFSET</a> (<a class="el" href="structWorld.html">World</a>, sbx, 12)</td></tr>
+<tr class="separator:a5e3ddaf549fa557bb76683c0c4a0f618"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a426281c3462539f9588370afc055385f" id="r_a426281c3462539f9588370afc055385f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a426281c3462539f9588370afc055385f">OFFSET</a> (<a class="el" href="structWorld.html">World</a>, sby, 14)</td></tr>
+<tr class="separator:a426281c3462539f9588370afc055385f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9deb9948dc7f8b76c45a2497e8499c17" id="r_a9deb9948dc7f8b76c45a2497e8499c17"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a9deb9948dc7f8b76c45a2497e8499c17">OFFSET</a> (<a class="el" href="structWorld.html">World</a>, sbz, 16)</td></tr>
+<tr class="separator:a9deb9948dc7f8b76c45a2497e8499c17"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d6362668db5e1572c0dc26098688ac8" id="r_a3d6362668db5e1572c0dc26098688ac8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a3d6362668db5e1572c0dc26098688ac8">OFFSET</a> (<a class="el" href="structWorld.html">World</a>, top, 18)</td></tr>
+<tr class="separator:a3d6362668db5e1572c0dc26098688ac8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9ccb7bffbf327cf431e4096692209ba8" id="r_a9ccb7bffbf327cf431e4096692209ba8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a9ccb7bffbf327cf431e4096692209ba8">OFFSET</a> (<a class="el" href="structWorld.html">World</a>, blocks, 24)</td></tr>
+<tr class="separator:a9ccb7bffbf327cf431e4096692209ba8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a19fed239905ee7e63cb7ac65fae8dd03" id="r_a19fed239905ee7e63cb7ac65fae8dd03"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a19fed239905ee7e63cb7ac65fae8dd03">OFFSET</a> (<a class="el" href="structWorld.html">World</a>, bricks, 32)</td></tr>
+<tr class="separator:a19fed239905ee7e63cb7ac65fae8dd03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af247a04a93fdda84c608ace9f6e30cde" id="r_af247a04a93fdda84c608ace9f6e30cde"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#af247a04a93fdda84c608ace9f6e30cde">OFFSET</a> (<a class="el" href="structWorld.html">World</a>, superbricks, 40)</td></tr>
+<tr class="separator:af247a04a93fdda84c608ace9f6e30cde"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d2a58a603e5ed72b685c00852adcd0b" id="r_a9d2a58a603e5ed72b685c00852adcd0b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a9d2a58a603e5ed72b685c00852adcd0b">OFFSET</a> (<a class="el" href="structHit.html">Hit</a>, block, 0)</td></tr>
+<tr class="separator:a9d2a58a603e5ed72b685c00852adcd0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7efa501e9e4ff5bf0917bec31a51e4cf" id="r_a7efa501e9e4ff5bf0917bec31a51e4cf"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a7efa501e9e4ff5bf0917bec31a51e4cf">OFFSET</a> (<a class="el" href="structHit.html">Hit</a>, axis, 4)</td></tr>
+<tr class="separator:a7efa501e9e4ff5bf0917bec31a51e4cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab91b8f88eb7e00b31f2d908b9920ac68" id="r_ab91b8f88eb7e00b31f2d908b9920ac68"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#ab91b8f88eb7e00b31f2d908b9920ac68">OFFSET</a> (<a class="el" href="structHit.html">Hit</a>, sign, 8)</td></tr>
+<tr class="separator:ab91b8f88eb7e00b31f2d908b9920ac68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8061cf1e14e37fdd0dca4072d270765" id="r_ae8061cf1e14e37fdd0dca4072d270765"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#ae8061cf1e14e37fdd0dca4072d270765">OFFSET</a> (<a class="el" href="structHit.html">Hit</a>, t, 12)</td></tr>
+<tr class="separator:ae8061cf1e14e37fdd0dca4072d270765"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea002f4f955957e6288b890d03cfc320" id="r_aea002f4f955957e6288b890d03cfc320"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#aea002f4f955957e6288b890d03cfc320">OFFSET</a> (<a class="el" href="structHit.html">Hit</a>, x, 16)</td></tr>
+<tr class="separator:aea002f4f955957e6288b890d03cfc320"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b492050d491e50816ff7eac86592230" id="r_a2b492050d491e50816ff7eac86592230"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a2b492050d491e50816ff7eac86592230">OFFSET</a> (<a class="el" href="structHit.html">Hit</a>, y, 20)</td></tr>
+<tr class="separator:a2b492050d491e50816ff7eac86592230"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae28c32655304198afcae7ea77806f44a" id="r_ae28c32655304198afcae7ea77806f44a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#ae28c32655304198afcae7ea77806f44a">OFFSET</a> (<a class="el" href="structHit.html">Hit</a>, z, 24)</td></tr>
+<tr class="separator:ae28c32655304198afcae7ea77806f44a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b21b0686963e7a48027a9cca7e8389b" id="r_a1b21b0686963e7a48027a9cca7e8389b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a1b21b0686963e7a48027a9cca7e8389b">OFFSET</a> (<a class="el" href="structHit.html">Hit</a>, steps, 28)</td></tr>
+<tr class="separator:a1b21b0686963e7a48027a9cca7e8389b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5ed00c37e67364408f3237e756e6081b" id="r_a5ed00c37e67364408f3237e756e6081b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a5ed00c37e67364408f3237e756e6081b">random01</a> (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a>)</td></tr>
+<tr class="memdesc:a5ed00c37e67364408f3237e756e6081b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Генерирует псевдослучайное число из диапазона [0, 1).  <br /></td></tr>
+<tr class="separator:a5ed00c37e67364408f3237e756e6081b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af130c05fb2215ded59052d140f202e33" id="r_af130c05fb2215ded59052d140f202e33"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">double</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#af130c05fb2215ded59052d140f202e33">now</a> (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a>)</td></tr>
+<tr class="memdesc:af130c05fb2215ded59052d140f202e33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает монотонное время в секундах для измерения длительности.  <br /></td></tr>
+<tr class="separator:af130c05fb2215ded59052d140f202e33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8cb21def321aad2cefacd4d32110c6da" id="r_a8cb21def321aad2cefacd4d32110c6da"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">double</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a8cb21def321aad2cefacd4d32110c6da">run</a> (<a class="el" href="raycast__bench_8c.html#ad2517ae7ab0c50670ed07914a1c443ba">Cast</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">cast</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structWorld.html">World</a> *w, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structRay.html">Ray</a> *<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">r</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint64_t</a> *<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">sum</a>)</td></tr>
+<tr class="memdesc:a8cb21def321aad2cefacd4d32110c6da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Измеряет время обработки одного набора лучей выбранной реализацией.  <br /></td></tr>
+<tr class="separator:a8cb21def321aad2cefacd4d32110c6da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d7ac58cf9ddeec7a4a3c73fabd297e6" id="r_a7d7ac58cf9ddeec7a4a3c73fabd297e6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a7d7ac58cf9ddeec7a4a3c73fabd297e6">compare_double</a> (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a> *<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">a</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a> *<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">b</a>)</td></tr>
+<tr class="memdesc:a7d7ac58cf9ddeec7a4a3c73fabd297e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сравнивает два значения double для сортировки замеров посредством qsort.  <br /></td></tr>
+<tr class="separator:a7d7ac58cf9ddeec7a4a3c73fabd297e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a840291bc02cba5474a4cb46a9b9566fe" id="r_a840291bc02cba5474a4cb46a9b9566fe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a840291bc02cba5474a4cb46a9b9566fe">main</a> (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a>)</td></tr>
+<tr class="memdesc:a840291bc02cba5474a4cb46a9b9566fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость.  <br /></td></tr>
+<tr class="separator:a840291bc02cba5474a4cb46a9b9566fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Переменные</h2></td></tr>
+<tr class="memitem:a97c679e43198726c3f13aa081f957f6d" id="r_a97c679e43198726c3f13aa081f957f6d"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">rng</a> = 12345u</td></tr>
+<tr class="separator:a97c679e43198726c3f13aa081f957f6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Независимая проверка и измерение производительности алгоритма трассировки. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="raycast__bench_8c_source.html">raycast_bench.c</a></p>
+</div><h2 class="groupheader">Макросы</h2>
+<a id="a3024ccd4a9af5109d24e6c57565d74a1" name="a3024ccd4a9af5109d24e6c57565d74a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3024ccd4a9af5109d24e6c57565d74a1">&#9670;&#160;</a></span>_POSIX_C_SOURCE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a> _POSIX_C_SOURCE&#160;&#160;&#160;200809<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">L</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="raycast__bench_8c_source.html">raycast_bench.c</a> строка <a class="el" href="raycast__bench_8c_source.html#l00005">5</a></p>
+
+</div>
+</div>
+<a id="a0240ac851181b84ac374872dc5434ee4" name="a0240ac851181b84ac374872dc5434ee4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0240ac851181b84ac374872dc5434ee4">&#9670;&#160;</a></span>N</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a> N&#160;&#160;&#160;200000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>количество лучей в одном наборе </p>
+
+<p class="definition">См. определение в файле <a class="el" href="raycast__bench_8c_source.html">raycast_bench.c</a> строка <a class="el" href="raycast__bench_8c_source.html#l00032">32</a></p>
+
+</div>
+</div>
+<a id="a95902dd0d67c95f2026e88eec1c77c08" name="a95902dd0d67c95f2026e88eec1c77c08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95902dd0d67c95f2026e88eec1c77c08">&#9670;&#160;</a></span>OFFSET</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a> OFFSET</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">T</a>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">F</a>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><a class="el" href="raycast__bench_8c.html#a0240ac851181b84ac374872dc5434ee4">N</a>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td>&#160;&#160;&#160;<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">_Static_assert</a>(<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">offsetof</a>(<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">T</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">F</a>) == <a class="el" href="raycast__bench_8c.html#a0240ac851181b84ac374872dc5434ee4">N</a>, #<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">T</a> &quot;.&quot; #<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">F</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="raycast__bench_8c_source.html">raycast_bench.c</a> строка <a class="el" href="raycast__bench_8c_source.html#l00016">16</a></p>
+
+</div>
+</div>
+<a id="a96de703b1d261e201a5cbb65b4590f89" name="a96de703b1d261e201a5cbb65b4590f89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96de703b1d261e201a5cbb65b4590f89">&#9670;&#160;</a></span>REPEATS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">define</a> REPEATS&#160;&#160;&#160;1000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>количество измерений для каждой реализации </p>
+
+<p class="definition">См. определение в файле <a class="el" href="raycast__bench_8c_source.html">raycast_bench.c</a> строка <a class="el" href="raycast__bench_8c_source.html#l00033">33</a></p>
+
+</div>
+</div>
+<h2 class="groupheader">Типы</h2>
+<a id="ad2517ae7ab0c50670ed07914a1c443ba" name="ad2517ae7ab0c50670ed07914a1c443ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2517ae7ab0c50670ed07914a1c443ba">&#9670;&#160;</a></span>Cast</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">typedef</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">bool</a>(* Cast) (<a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structWorld.html">World</a> *, <a class="el" href="structVec3.html">Vec3</a>, <a class="el" href="structVec3.html">Vec3</a>, <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">float</a>, <a class="el" href="structHit.html">Hit</a> *)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Тип указателя на любую из двух реализаций трассировки. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="raycast__bench_8c_source.html">raycast_bench.c</a> строка <a class="el" href="raycast__bench_8c_source.html#l00031">31</a></p>
+
+</div>
+</div>
+<h2 class="groupheader">Функции</h2>
+<a id="a7d7ac58cf9ddeec7a4a3c73fabd297e6" name="a7d7ac58cf9ddeec7a4a3c73fabd297e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d7ac58cf9ddeec7a4a3c73fabd297e6">&#9670;&#160;</a></span>compare_double()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> compare_double </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a> *&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a> *&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сравнивает два значения double для сортировки замеров посредством qsort. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Отрицательное число, ноль или положительное число по результату сравнения. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="raycast__bench_8c_source.html">raycast_bench.c</a> строка <a class="el" href="raycast__bench_8c_source.html#l00075">75</a></p>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="raycast__bench_8c_a7d7ac58cf9ddeec7a4a3c73fabd297e6_icgraph.png" border="0" usemap="#araycast__bench_8c_a7d7ac58cf9ddeec7a4a3c73fabd297e6_icgraph" alt=""/></div>
+<map name="araycast__bench_8c_a7d7ac58cf9ddeec7a4a3c73fabd297e6_icgraph" id="araycast__bench_8c_a7d7ac58cf9ddeec7a4a3c73fabd297e6_icgraph">
+<area shape="rect" title="Сравнивает два значения double для сортировки замеров посредством qsort." alt="" coords="108,5,239,31"/>
+<area shape="rect" href="raycast__bench_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость." alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a840291bc02cba5474a4cb46a9b9566fe" name="a840291bc02cba5474a4cb46a9b9566fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a840291bc02cba5474a4cb46a9b9566fe">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">int</a> main </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость. </p>
+<p>Сначала сравнивает наличие попадания и число шагов, а при попадании — координаты блока, его тип, грань и расстояние. Затем выполняет REPEATS измерений на одном и том же наборе, чередуя порядок вызовов реализаций. Для итоговой статистики использует центральный элемент упорядоченных замеров (при чётном количестве — верхнюю медиану). </p><dl class="section return"><dt>Возвращает</dt><dd>0 при успехе, 1 при ошибке выделения памяти или инициализации, 2 при несовпадении результатов трассировки. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="raycast__bench_8c_source.html">raycast_bench.c</a> строка <a class="el" href="raycast__bench_8c_source.html#l00089">89</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="raycast__bench_8c_a840291bc02cba5474a4cb46a9b9566fe_cgraph.png" border="0" usemap="#araycast__bench_8c_a840291bc02cba5474a4cb46a9b9566fe_cgraph" alt=""/></div>
+<map name="araycast__bench_8c_a840291bc02cba5474a4cb46a9b9566fe_cgraph" id="araycast__bench_8c_a840291bc02cba5474a4cb46a9b9566fe_cgraph">
+<area shape="rect" title="Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость." alt="" coords="5,229,60,255"/>
+<area shape="rect" href="arena_8c.html#a4080ee61ac1a0f9e510cb22e1caefbca" title="Освобождает блок памяти арены (все выданные из неё указатели становятся недействительными)." alt="" coords="117,5,231,31"/>
+<area shape="poly" title=" " alt="" coords="32,229,38,192,50,142,72,88,87,63,106,40,111,36,114,40,110,44,92,66,77,91,55,144,43,194,38,230"/>
+<area shape="rect" href="arena_8c.html#a052f39ab134c6c0cf3a171a119c1fb96" title="Создаёт арену: выделяет один обнулённый блок памяти." alt="" coords="131,55,217,80"/>
+<area shape="poly" title=" " alt="" coords="34,228,56,163,77,124,106,89,117,82,120,86,110,93,82,127,61,165,39,230"/>
+<area shape="rect" href="raycast__bench_8c.html#a7d7ac58cf9ddeec7a4a3c73fabd297e6" title="Сравнивает два значения double для сортировки замеров посредством qsort." alt="" coords="109,104,239,129"/>
+<area shape="poly" title=" " alt="" coords="38,228,64,185,83,160,106,139,114,133,117,138,110,143,87,164,68,188,42,231"/>
+<area shape="rect" href="raycast__bench_8c.html#a5ed00c37e67364408f3237e756e6081b" title="Генерирует псевдослучайное число из диапазона [0, 1)." alt="" coords="130,153,218,179"/>
+<area shape="poly" title=" " alt="" coords="53,227,107,196,132,182,135,187,109,200,56,232"/>
+<area shape="rect" href="raycast_8c.html#a22f619082f01ec01a2ea548f3e148068" title="Трассирует луч по трёхуровневой воксельной сетке (3D DDA)." alt="" coords="1028,181,1099,207"/>
+<area shape="poly" title=" " alt="" coords="60,233,294,177,420,150,494,138,674,138,770,142,864,153,1015,181,1014,186,863,159,769,148,674,143,495,143,421,155,296,182,61,238"/>
+<area shape="rect" href="raycast_8h.html#a181458e3e610af203a3cec7ae00850a9" title="Трассирует луч по трёхуровневой воксельной сетке (3D DDA)." alt="" coords="121,581,227,607"/>
+<area shape="poly" title=" " alt="" coords="36,255,36,309,44,390,53,434,66,479,85,522,110,560,123,572,120,576,106,564,80,524,61,481,48,435,39,390,31,310,31,255"/>
+<area shape="rect" href="raycast__bench_8c.html#a8cb21def321aad2cefacd4d32110c6da" title="Измеряет время обработки одного набора лучей выбранной реализацией." alt="" coords="153,631,195,656"/>
+<area shape="poly" title=" " alt="" coords="38,254,44,328,58,436,80,545,94,587,110,616,124,627,140,635,138,640,121,632,106,620,89,589,74,546,52,437,39,329,32,255"/>
+<area shape="rect" href="world_8h.html#aff4670b147e3baf19a45f522119fa4a9" title="Возвращает тип блока; вне границ мира &#45; 0 (воздух)." alt="" coords="827,481,913,507"/>
+<area shape="poly" title=" " alt="" coords="45,253,96,320,185,419,241,472,304,522,372,566,443,599,498,607,589,610,683,607,721,603,747,597,778,581,806,560,849,516,853,519,809,564,781,585,749,602,722,608,683,613,589,616,497,613,442,605,369,570,301,526,238,476,181,423,92,323,41,256"/>
+<area shape="rect" href="world_8c.html#aa8a0b753cec98ab9e83b248322bbc69e" title="Выделяет память под мир и маски заполненности в арене, инициализирует их нулями." alt="" coords="131,680,217,705"/>
+<area shape="poly" title=" " alt="" coords="37,255,42,337,55,461,77,585,92,634,110,667,120,676,116,680,106,670,87,636,71,586,49,462,37,338,32,255"/>
+<area shape="rect" href="worldgen_8c.html#a9f18c8b16820f1ce607153f09d3ca978" title="Генерирует мир: плавные холмы (симплекс&#45;шум), коренная порода внизу, камень, земля,..." alt="" coords="108,255,240,280"/>
+<area shape="poly" title=" " alt="" coords="61,244,95,250,94,256,60,249"/>
+<area shape="rect" href="raycast_8c.html#ac808b611f06f3eeb8034811c3ec89bba" title="Подготовка одной оси: направление шага и обратная величина компоненты направления." alt="" coords="1207,232,1299,257"/>
+<area shape="poly" title=" " alt="" coords="1100,201,1194,226,1193,232,1098,206"/>
+<area shape="rect" href="raycast_8c.html#a20053672d8e6fd427353e9ba7193dc1d" title="Момент t, когда луч пересечёт ближайшую границу ячейки по одной оси." alt="" coords="1193,281,1313,307"/>
+<area shape="poly" title=" " alt="" coords="1100,200,1136,216,1151,229,1161,242,1170,254,1184,266,1196,273,1194,278,1181,271,1166,258,1157,245,1148,232,1133,220,1098,205"/>
+<area shape="rect" href="raycast_8c.html#a720d69e8ef4bafa474fb048c0b0f07d9" title="Блок входа в кирпич по одной оси." alt="" coords="1209,131,1296,156"/>
+<area shape="poly" title=" " alt="" coords="1098,182,1195,156,1197,161,1100,187"/>
+<area shape="rect" href="world_8h.html#a1987a99858b5b7f5689ae5405dc9a2cb" title="Индекс кирпича по координатам кирпича (в пределах мира)." alt="" coords="1183,331,1323,356"/>
+<area shape="poly" title=" " alt="" coords="1100,197,1119,205,1137,216,1155,242,1161,267,1167,292,1185,316,1192,322,1188,326,1181,320,1163,294,1156,268,1150,244,1133,220,1116,209,1098,202"/>
+<area shape="rect" href="world_8h.html#a313afaa27ed0e2ebb409f48858d38d8b" title="Локальный индекс в группе 4³ элементов; Z изменяется быстрее всего." alt="" coords="1379,307,1517,332"/>
+<area shape="poly" title=" " alt="" coords="1099,189,1145,188,1202,190,1264,199,1324,217,1355,233,1383,253,1428,295,1425,298,1380,257,1352,238,1322,222,1262,204,1201,195,1145,193,1099,194"/>
+<area shape="poly" title=" " alt="" coords="1323,332,1364,327,1365,332,1323,337"/>
+<area shape="rect" href="world_8h.html#a9472647b8112f443a7ad04aec0197481" title="Индекс секции по координатам секции (в пределах мира)." alt="" coords="1371,356,1525,381"/>
+<area shape="poly" title=" " alt="" coords="1323,350,1357,354,1357,360,1323,355"/>
+<area shape="rect" href="raycast__bench_8c.html#af130c05fb2215ded59052d140f202e33" title="Возвращает монотонное время в секундах для измерения длительности." alt="" coords="317,631,366,656"/>
+<area shape="poly" title=" " alt="" coords="196,641,303,641,303,646,196,646"/>
+<area shape="rect" href="world_8h.html#a896ad1ee13622c87e9fb348a64c86c5f" title="Индекс блока по координатам блока (в пределах мира)." alt="" coords="992,381,1135,407"/>
+<area shape="poly" title=" " alt="" coords="895,479,1024,411,1027,416,897,483"/>
+<area shape="poly" title=" " alt="" coords="1111,379,1190,357,1192,362,1112,384"/>
+<area shape="poly" title=" " alt="" coords="1135,391,1225,384,1274,376,1322,365,1346,354,1370,341,1388,334,1390,339,1372,346,1348,359,1324,370,1275,381,1226,389,1135,396"/>
+<area shape="rect" href="arena_8c.html#a94ab311abb21741fd345802118a2771b" title="Выделяет n байт из арены с заданным выравниванием." alt="" coords="293,680,390,705"/>
+<area shape="poly" title=" " alt="" coords="218,690,279,690,279,695,218,695"/>
+<area shape="rect" href="worldgen_8c.html#a107c743cd0e88c926b3a37694ea5ce6c" title="Несколько слоёв симплекс&#45;шума: крупные холмы плюс мелкие неровности. Результат около &#45;1...." alt="" coords="443,229,549,255"/>
+<area shape="poly" title=" " alt="" coords="240,260,429,245,429,250,241,265"/>
+<area shape="rect" href="worldgen_8c.html#ae17b7fa71d0a8cfdc518d65c40455425" title="Перемешивает координаты узла и зерно в псевдослучайное 32&#45;битное число." alt="" coords="1017,231,1109,256"/>
+<area shape="poly" title=" " alt="" coords="206,252,260,233,331,212,412,196,495,189,674,189,810,194,944,214,1004,226,1003,231,944,219,809,200,674,194,495,194,412,201,332,217,261,238,208,257"/>
+<area shape="rect" href="worldgen_8c.html#a10e0d96d1a8e5a14b70ff4187b2c3657" title="Расставляет деревья: по одному на клетку TREE_CELL x TREE_CELL с вероятностью, зависящей от &quot;лесистос..." alt="" coords="288,405,395,431"/>
+<area shape="poly" title=" " alt="" coords="191,278,318,394,314,398,188,282"/>
+<area shape="rect" href="world_8c.html#ab225d2cefffbb5105cb799aa7eefa75a" title="Записывает блок и поддерживает согласованность масок заполненности." alt="" coords="827,381,913,407"/>
+<area shape="poly" title=" " alt="" coords="241,277,814,381,813,387,240,282"/>
+<area shape="rect" href="worldgen_8c.html#a915757566509b6c7ec86186ba02cb4eb" title="Двумерный симплекс&#45;шум. Плоскость делится на равносторонние треугольники, в каждой вершине свой случа..." alt="" coords="615,229,731,255"/>
+<area shape="poly" title=" " alt="" coords="550,239,601,239,601,245,550,245"/>
+<area shape="rect" href="worldgen_8c.html#a79f92df4bb7ba0636117e53bad8c17a8" title="Вклад одной вершины треугольника в значение шума." alt="" coords="796,229,944,255"/>
+<area shape="poly" title=" " alt="" coords="731,239,782,239,782,245,731,245"/>
+<area shape="poly" title=" " alt="" coords="945,240,1003,240,1003,246,944,245"/>
+<area shape="poly" title=" " alt="" coords="349,430,360,460,380,499,407,537,424,553,444,566,495,586,549,593,605,590,660,580,712,565,760,547,834,511,837,516,762,552,714,570,661,586,606,596,549,598,494,591,441,571,421,557,403,540,375,501,355,462,344,432"/>
+<area shape="poly" title=" " alt="" coords="352,403,473,264,477,267,356,407"/>
+<area shape="poly" title=" " alt="" coords="363,403,399,384,442,366,677,317,1004,252,1005,257,678,322,443,371,401,389,365,408"/>
+<area shape="rect" href="worldgen_8c.html#ab00225c776aaffa6658c5b4d4325afcc" title="Ограничивает значение диапазоном [0, 1]." alt="" coords="457,532,535,557"/>
+<area shape="poly" title=" " alt="" coords="357,429,395,467,444,511,461,522,458,527,441,515,391,471,353,433"/>
+<area shape="rect" href="worldgen_8c.html#ab529f41d2774e865177d542dee1cc11c" title="Сажает дерево: ствол из блоков бревна и шапка из листвы." alt="" coords="452,431,540,456"/>
+<area shape="poly" title=" " alt="" coords="395,424,439,431,438,437,395,429"/>
+<area shape="rect" href="worldgen_8c.html#abd74f237e561cbc33c8cb059b20eb019" title="Плавное преобразование t из [0, 1] с нулевой производной на концах." alt="" coords="443,381,549,407"/>
+<area shape="poly" title=" " alt="" coords="395,407,429,402,430,407,395,412"/>
+<area shape="rect" href="worldgen_8c.html#ab7e15225788c8305215a74c4628feaae" title="Высота поверхности в колонке (x, y)." alt="" coords="597,481,748,507"/>
+<area shape="poly" title=" " alt="" coords="365,428,401,448,443,465,514,480,584,488,583,493,513,485,442,470,398,453,362,433"/>
+<area shape="rect" href="worldgen_8c.html#abd8ce0dd52fc009cdecde108847f4e5d" title="Ставит блок, только если ячейка пуста (листва не должна затирать стволы и землю)." alt="" coords="631,432,714,457"/>
+<area shape="poly" title=" " alt="" coords="540,441,618,442,618,447,540,446"/>
+<area shape="poly" title=" " alt="" coords="540,429,597,417,712,402,813,394,814,400,713,407,598,422,541,434"/>
+<area shape="poly" title=" " alt="" coords="715,452,814,477,813,483,714,457"/>
+<area shape="poly" title=" " alt="" coords="714,432,813,406,815,411,715,437"/>
+<area shape="poly" title=" " alt="" coords="913,391,978,391,978,397,913,397"/>
+<area shape="poly" title=" " alt="" coords="748,491,813,491,813,497,748,497"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="af130c05fb2215ded59052d140f202e33" name="af130c05fb2215ded59052d140f202e33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af130c05fb2215ded59052d140f202e33">&#9670;&#160;</a></span>now()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">double</a> now </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает монотонное время в секундах для измерения длительности. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="raycast__bench_8c_source.html">raycast_bench.c</a> строка <a class="el" href="raycast__bench_8c_source.html#l00046">46</a></p>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="raycast__bench_8c_af130c05fb2215ded59052d140f202e33_icgraph.png" border="0" usemap="#araycast__bench_8c_af130c05fb2215ded59052d140f202e33_icgraph" alt=""/></div>
+<map name="araycast__bench_8c_af130c05fb2215ded59052d140f202e33_icgraph" id="araycast__bench_8c_af130c05fb2215ded59052d140f202e33_icgraph">
+<area shape="rect" title="Возвращает монотонное время в секундах для измерения длительности." alt="" coords="211,31,260,56"/>
+<area shape="rect" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Инициализирует SDL2, память, мир, игрока и пул потоков." alt="" coords="108,5,163,31"/>
+<area shape="poly" title=" " alt="" coords="197,36,162,27,163,22,198,31"/>
+<area shape="rect" href="raycast__bench_8c.html#a8cb21def321aad2cefacd4d32110c6da" title="Измеряет время обработки одного набора лучей выбранной реализацией." alt="" coords="114,55,157,80"/>
+<area shape="poly" title=" " alt="" coords="198,55,157,65,156,60,197,50"/>
+<area shape="rect" href="raycast__bench_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость." alt="" coords="5,55,60,80"/>
+<area shape="poly" title=" " alt="" coords="100,70,60,70,60,65,100,65"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a7efa501e9e4ff5bf0917bec31a51e4cf" name="a7efa501e9e4ff5bf0917bec31a51e4cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7efa501e9e4ff5bf0917bec31a51e4cf">&#9670;&#160;</a></span>OFFSET() <span class="overload">[1/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structHit.html">Hit</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">axis&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">4&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9d2a58a603e5ed72b685c00852adcd0b" name="a9d2a58a603e5ed72b685c00852adcd0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d2a58a603e5ed72b685c00852adcd0b">&#9670;&#160;</a></span>OFFSET() <span class="overload">[2/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structHit.html">Hit</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">block&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">0&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab91b8f88eb7e00b31f2d908b9920ac68" name="ab91b8f88eb7e00b31f2d908b9920ac68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab91b8f88eb7e00b31f2d908b9920ac68">&#9670;&#160;</a></span>OFFSET() <span class="overload">[3/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structHit.html">Hit</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">sign&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">8&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1b21b0686963e7a48027a9cca7e8389b" name="a1b21b0686963e7a48027a9cca7e8389b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b21b0686963e7a48027a9cca7e8389b">&#9670;&#160;</a></span>OFFSET() <span class="overload">[4/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structHit.html">Hit</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">steps&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">28&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae8061cf1e14e37fdd0dca4072d270765" name="ae8061cf1e14e37fdd0dca4072d270765"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8061cf1e14e37fdd0dca4072d270765">&#9670;&#160;</a></span>OFFSET() <span class="overload">[5/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structHit.html">Hit</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">t&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">12&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aea002f4f955957e6288b890d03cfc320" name="aea002f4f955957e6288b890d03cfc320"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea002f4f955957e6288b890d03cfc320">&#9670;&#160;</a></span>OFFSET() <span class="overload">[6/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structHit.html">Hit</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">x&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">16&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2b492050d491e50816ff7eac86592230" name="a2b492050d491e50816ff7eac86592230"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b492050d491e50816ff7eac86592230">&#9670;&#160;</a></span>OFFSET() <span class="overload">[7/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structHit.html">Hit</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">y&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">20&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae28c32655304198afcae7ea77806f44a" name="ae28c32655304198afcae7ea77806f44a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae28c32655304198afcae7ea77806f44a">&#9670;&#160;</a></span>OFFSET() <span class="overload">[8/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structHit.html">Hit</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">z&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">24&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9ccb7bffbf327cf431e4096692209ba8" name="a9ccb7bffbf327cf431e4096692209ba8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ccb7bffbf327cf431e4096692209ba8">&#9670;&#160;</a></span>OFFSET() <span class="overload">[9/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">blocks&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">24&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a19fed239905ee7e63cb7ac65fae8dd03" name="a19fed239905ee7e63cb7ac65fae8dd03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19fed239905ee7e63cb7ac65fae8dd03">&#9670;&#160;</a></span>OFFSET() <span class="overload">[10/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bricks&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">32&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2cbfda2066bf09d06c41bfb5f1cafcb5" name="a2cbfda2066bf09d06c41bfb5f1cafcb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cbfda2066bf09d06c41bfb5f1cafcb5">&#9670;&#160;</a></span>OFFSET() <span class="overload">[11/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bx&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">6&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a68d03ed98fde85a00e4ba3b69355d57e" name="a68d03ed98fde85a00e4ba3b69355d57e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68d03ed98fde85a00e4ba3b69355d57e">&#9670;&#160;</a></span>OFFSET() <span class="overload">[12/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">by&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">8&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5cd7a4be456fd0c1ba3e70731c687ee4" name="a5cd7a4be456fd0c1ba3e70731c687ee4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cd7a4be456fd0c1ba3e70731c687ee4">&#9670;&#160;</a></span>OFFSET() <span class="overload">[13/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bz&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">10&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5e3ddaf549fa557bb76683c0c4a0f618" name="a5e3ddaf549fa557bb76683c0c4a0f618"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e3ddaf549fa557bb76683c0c4a0f618">&#9670;&#160;</a></span>OFFSET() <span class="overload">[14/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">sbx&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">12&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a426281c3462539f9588370afc055385f" name="a426281c3462539f9588370afc055385f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a426281c3462539f9588370afc055385f">&#9670;&#160;</a></span>OFFSET() <span class="overload">[15/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">sby&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">14&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9deb9948dc7f8b76c45a2497e8499c17" name="a9deb9948dc7f8b76c45a2497e8499c17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9deb9948dc7f8b76c45a2497e8499c17">&#9670;&#160;</a></span>OFFSET() <span class="overload">[16/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">sbz&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">16&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af247a04a93fdda84c608ace9f6e30cde" name="af247a04a93fdda84c608ace9f6e30cde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af247a04a93fdda84c608ace9f6e30cde">&#9670;&#160;</a></span>OFFSET() <span class="overload">[17/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">superbricks&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">40&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8a70d8d1eb5407516b4531be55c5a7e8" name="a8a70d8d1eb5407516b4531be55c5a7e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a70d8d1eb5407516b4531be55c5a7e8">&#9670;&#160;</a></span>OFFSET() <span class="overload">[18/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">sx&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">0&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a73fdb58952782385b4eb99e3fab7cb41" name="a73fdb58952782385b4eb99e3fab7cb41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73fdb58952782385b4eb99e3fab7cb41">&#9670;&#160;</a></span>OFFSET() <span class="overload">[19/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">sy&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">2&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab97dcb2924016e3c19ff3dc34c7c7575" name="ab97dcb2924016e3c19ff3dc34c7c7575"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab97dcb2924016e3c19ff3dc34c7c7575">&#9670;&#160;</a></span>OFFSET() <span class="overload">[20/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">sz&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">4&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3d6362668db5e1572c0dc26098688ac8" name="a3d6362668db5e1572c0dc26098688ac8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d6362668db5e1572c0dc26098688ac8">&#9670;&#160;</a></span>OFFSET() <span class="overload">[21/21]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">OFFSET </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structWorld.html">World</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">top&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">18&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5ed00c37e67364408f3237e756e6081b" name="a5ed00c37e67364408f3237e756e6081b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ed00c37e67364408f3237e756e6081b">&#9670;&#160;</a></span>random01()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">float</a> random01 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">void</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Генерирует псевдослучайное число из диапазона [0, 1). </p>
+<p>Использует Xorshift32 с фиксированным начальным состоянием rng для воспроизводимости набора лучей. </p><dl class="section return"><dt>Возвращает</dt><dd>Число от 0 включительно до 1 исключительно </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="raycast__bench_8c_source.html">raycast_bench.c</a> строка <a class="el" href="raycast__bench_8c_source.html#l00041">41</a></p>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="raycast__bench_8c_a5ed00c37e67364408f3237e756e6081b_icgraph.png" border="0" usemap="#araycast__bench_8c_a5ed00c37e67364408f3237e756e6081b_icgraph" alt=""/></div>
+<map name="araycast__bench_8c_a5ed00c37e67364408f3237e756e6081b_icgraph" id="araycast__bench_8c_a5ed00c37e67364408f3237e756e6081b_icgraph">
+<area shape="rect" title="Генерирует псевдослучайное число из диапазона [0, 1)." alt="" coords="108,5,196,31"/>
+<area shape="rect" href="raycast__bench_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость." alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a8cb21def321aad2cefacd4d32110c6da" name="a8cb21def321aad2cefacd4d32110c6da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cb21def321aad2cefacd4d32110c6da">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">static</a> <a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">double</a> run </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#ad2517ae7ab0c50670ed07914a1c443ba">Cast</a>&#160;</td>
+          <td class="paramname"><em>cast</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structWorld.html">World</a> *&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">const</a> <a class="el" href="structRay.html">Ray</a> *&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">uint64_t</a> *&#160;</td>
+          <td class="paramname"><em>sum</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Измеряет время обработки одного набора лучей выбранной реализацией. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cast</td><td>функция трассировки (raycast или raycast_asm) </td></tr>
+    <tr><td class="paramname">w</td><td>мир </td></tr>
+    <tr><td class="paramname">r</td><td>массив из N тестовых лучей </td></tr>
+    <tr><td class="paramname">sum</td><td>[out] контрольная сумма шагов DDA и типов найденных блоков </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Время обработки всего набора в секундах. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="raycast__bench_8c_source.html">raycast_bench.c</a> строка <a class="el" href="raycast__bench_8c_source.html#l00059">59</a></p>
+<div class="dynheader">
+Граф вызовов:</div>
+<div class="dyncontent">
+<div class="center"><img src="raycast__bench_8c_a8cb21def321aad2cefacd4d32110c6da_cgraph.png" border="0" usemap="#araycast__bench_8c_a8cb21def321aad2cefacd4d32110c6da_cgraph" alt=""/></div>
+<map name="araycast__bench_8c_a8cb21def321aad2cefacd4d32110c6da_cgraph" id="araycast__bench_8c_a8cb21def321aad2cefacd4d32110c6da_cgraph">
+<area shape="rect" title="Измеряет время обработки одного набора лучей выбранной реализацией." alt="" coords="5,5,48,31"/>
+<area shape="rect" href="raycast__bench_8c.html#af130c05fb2215ded59052d140f202e33" title="Возвращает монотонное время в секундах для измерения длительности." alt="" coords="96,5,145,31"/>
+<area shape="poly" title=" " alt="" coords="48,15,82,15,82,21,48,21"/>
+</map>
+</div>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="raycast__bench_8c_a8cb21def321aad2cefacd4d32110c6da_icgraph.png" border="0" usemap="#araycast__bench_8c_a8cb21def321aad2cefacd4d32110c6da_icgraph" alt=""/></div>
+<map name="araycast__bench_8c_a8cb21def321aad2cefacd4d32110c6da_icgraph" id="araycast__bench_8c_a8cb21def321aad2cefacd4d32110c6da_icgraph">
+<area shape="rect" title="Измеряет время обработки одного набора лучей выбранной реализацией." alt="" coords="108,5,151,31"/>
+<area shape="rect" href="raycast__bench_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title="Генерирует мир и набор лучей, проверяет совпадение C и NASM, затем измеряет их скорость." alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<h2 class="groupheader">Переменные</h2>
+<a id="a97c679e43198726c3f13aa081f957f6d" name="a97c679e43198726c3f13aa081f957f6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97c679e43198726c3f13aa081f957f6d">&#9670;&#160;</a></span>rng</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t rng = 12345u</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="raycast__bench_8c_source.html">raycast_bench.c</a> строка <a class="el" href="raycast__bench_8c_source.html#l00034">34</a></p>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

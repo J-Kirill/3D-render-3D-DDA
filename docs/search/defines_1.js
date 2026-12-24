@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['desert_5flevel_0',['DESERT_LEVEL',['../worldgen_8c.html#a92fb5f85d385f33eb01e3c7dd82ba407',1,'worldgen.c']]],
-  ['desert_5fscale_1',['DESERT_SCALE',['../worldgen_8c.html#a9cc27fc15719ca01458e935703f02176',1,'worldgen.c']]]
+  ['brick_5fshift_0',['BRICK_SHIFT',['../world_8h.html#a2e5cb935f0af95b785dae2e3e63b96ae',1,'world.h']]],
+  ['brick_5fsize_1',['BRICK_SIZE',['../world_8h.html#a2b14d25860b0d1e261112065268b47c5',1,'world.h']]]
 ];

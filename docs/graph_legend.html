@@ -74,39 +74,40 @@ $(function() {
 <div class="contents">
 <p>Обозначения, используемые в графах.</p>
 <p>Рассмотрим следующий пример: </p><div class="fragment"><div class="line"><span class="comment">/*! Невидимый класс из-за усечения */</span></div>
-<div class="line"><span class="keyword">class </span>Invisible { };</div>
+<div class="line"><span class="keyword">class </span><a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">Invisible</a> { };</div>
 <div class="line"><span class="comment"></span> </div>
 <div class="line"><span class="comment">/*! Усеченный класс, отношение наследования скрыто */</span></div>
-<div class="line"><span class="keyword">class </span>Truncated : <span class="keyword">public</span> Invisible { };</div>
+<div class="line"><span class="keyword">class </span><a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">Truncated</a> : <span class="keyword">public</span> <a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">Invisible</a> { };</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">/* Недокументированный класс */</span></div>
-<div class="line"><span class="keyword">class </span>Undocumented { };</div>
+<div class="line"><span class="keyword">class </span><a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">Undocumented</a> { };</div>
 <div class="line"><span class="comment"></span> </div>
 <div class="line"><span class="comment">/*! Открытое наследование */</span></div>
-<div class="line"><span class="keyword">class </span>PublicBase : <span class="keyword">public</span> Truncated { };</div>
+<div class="line"><span class="keyword">class </span><a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">PublicBase</a> : <span class="keyword">public</span> <a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">Truncated</a> { };</div>
 <div class="line"><span class="comment"></span> </div>
 <div class="line"><span class="comment">/*! Шаблон класса */</span></div>
-<div class="line"><span class="keyword">template</span>&lt;<span class="keyword">class</span> T&gt; <span class="keyword">class </span>Templ {};</div>
+<div class="line"><span class="keyword">template</span>&lt;<span class="keyword">class</span> T&gt; <span class="keyword">class </span><a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">Templ</a> {};</div>
 <div class="line"><span class="comment"></span> </div>
 <div class="line"><span class="comment">/*! Защищенное наследование */</span></div>
-<div class="line"><span class="keyword">class </span>ProtectedBase { };</div>
+<div class="line"><span class="keyword">class </span><a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">ProtectedBase</a> { };</div>
 <div class="line"><span class="comment"></span> </div>
 <div class="line"><span class="comment">/*! Закрытое наследование */</span></div>
-<div class="line"><span class="keyword">class </span>PrivateBase { };</div>
+<div class="line"><span class="keyword">class </span><a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">PrivateBase</a> { };</div>
 <div class="line"><span class="comment"></span> </div>
 <div class="line"><span class="comment">/*! Класс, используемый классом Inherited */</span></div>
-<div class="line"><span class="keyword">class </span>Used { };</div>
+<div class="line"><span class="keyword">class </span><a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">Used</a> { };</div>
 <div class="line"><span class="comment"></span> </div>
 <div class="line"><span class="comment">/*! Класс, порожденный от других классов */</span></div>
-<div class="line"><span class="keyword">class </span>Inherited : <span class="keyword">public</span> PublicBase,</div>
-<div class="line">                  <span class="keyword">protected</span> ProtectedBase,</div>
-<div class="line">                  <span class="keyword">private</span> PrivateBase,</div>
-<div class="line">                  <span class="keyword">public</span> Undocumented,</div>
-<div class="line">                  <span class="keyword">public</span> Templ&lt;int&gt;</div>
+<div class="line"><span class="keyword">class </span><a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">Inherited</a> : <span class="keyword">public</span> <a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">PublicBase</a>,</div>
+<div class="line">                  <span class="keyword">protected</span> <a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">ProtectedBase</a>,</div>
+<div class="line">                  <span class="keyword">private</span> <a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">PrivateBase</a>,</div>
+<div class="line">                  <span class="keyword">public</span> <a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">Undocumented</a>,</div>
+<div class="line">                  <span class="keyword">public</span> <a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">Templ</a>&lt;int&gt;</div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">private</span>:</div>
-<div class="line">    Used *m_usedClass;</div>
+<div class="line">    <a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">Used</a> *<a class="code hl_variable" href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">m_usedClass</a>;</div>
 <div class="line">};</div>
+<div class="ttc" id="araycast__bench_8c_html_a97c679e43198726c3f13aa081f957f6d"><div class="ttname"><a href="raycast__bench_8c.html#a97c679e43198726c3f13aa081f957f6d">rng</a></div><div class="ttdeci">static uint32_t rng</div><div class="ttdef"><b>Definition</b> <a href="raycast__bench_8c_source.html#l00034">raycast_bench.c:34</a></div></div>
 </div><!-- fragment --><p> Если <code>MAX_DOT_GRAPH_HEIGHT</code> в конфигурационном файле установлен в 240, получится следующий граф:</p>
 <center><img src="graph_legend.png" alt="" class="inline"/></center> <p>Прямоугольники в этом графе имеют следующее значение: </p><ul>
 <li>
